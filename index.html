@@ -1215,7 +1215,15 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "trc_app_state_v14";
+    const STORAGE_KEY = "trc_app_state_v15";
+    const SUPABASE_URL = "https://dzlfmelddyqvecfagc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_lgQFPiZhcQL6_Ug7j7whxg_XdnqqhGb";
+    const TRC_STATE_ROW_ID = "main";
+    const sbHeaders = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json"
+    };
     const OWNER_KEY = "trc_my_runner_id_v1";
     const REGISTERED_FLAG_KEY = "trc_registered_v1";
 
@@ -1305,6 +1313,58 @@
       } catch (e) {
         showToast("Memoria llena. Usa una foto más pequeña.");
       }
+      fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+        method: "POST",
+        headers: {
+          ...sbHeaders,
+          "Prefer": "resolution=merge-duplicates,return=minimal"
+        },
+        body: JSON.stringify([{
+          id: TRC_STATE_ROW_ID,
+          data: state,
+          updated_at: new Date().toISOString()
+        }])
+      }).catch(err => console.warn("Error guardando en Supabase:", err));
+    }
+
+    async function loadSharedState() {
+      let localState = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localState = JSON.parse(raw);
+      } catch (e) {}
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/club_state?id=eq.${TRC_STATE_ROW_ID}&select=data,updated_at`,
+          { headers: sbHeaders, cache: "no-store" }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          const remoteData = rows && rows[0] && rows[0].data;
+          if (remoteData && Array.isArray(remoteData.runners)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData));
+            return remoteData;
+          }
+          const seed = (localState && Array.isArray(localState.runners)) ? localState : state;
+          await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              ...sbHeaders,
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify([{
+              id: TRC_STATE_ROW_ID,
+              data: seed,
+              updated_at: new Date().toISOString()
+            }])
+          });
+          return seed;
+        }
+      } catch (err) {
+        console.warn("Sin conexión a Supabase, usando respaldo local:", err);
+      }
+      return (localState && Array.isArray(localState.runners)) ? localState : state;
     }
 
     function showToast(msg) {
@@ -1840,28 +1900,32 @@
     }
 
     function editRunner(id) {
-      if (id !== myRunnerId) {
-        showToast("🔒 Solo puedes editar tu propio perfil");
+      const isOwner = id === myRunnerId;
+      const isAdmin = isAdminModerator();
+      if (!isOwner && !isAdmin) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
         return;
       }
       const r = state.runners.find(x => x.id === id);
       if (!r) return;
-      const pinInput = prompt("1/2 - Ingresa tu número de cédula (PIN):");
-      if (pinInput === null) return;
-      const cleanPin = pinInput.replace(/\D/g, "");
-      if (r.cedula && cleanPin !== r.cedula) {
-        showToast("❌ Cédula/PIN incorrecto");
-        return;
-      }
-      if (r.password) {
-        const passInput = prompt("2/2 - Ingresa tu contraseña privada:");
-        if (passInput === null) return;
-        if (passInput !== r.password) {
-          showToast("❌ Contraseña privada incorrecta");
+      if (isOwner) {
+        const pinInput = prompt("1/2 - Ingresa tu número de cédula (PIN):");
+        if (pinInput === null) return;
+        const cleanPin = pinInput.replace(/\D/g, "");
+        if (r.cedula && cleanPin !== r.cedula) {
+          showToast("❌ Cédula/PIN incorrecto");
           return;
         }
+        if (r.password) {
+          const passInput = prompt("2/2 - Ingresa tu contraseña privada:");
+          if (passInput === null) return;
+          if (passInput !== r.password) {
+            showToast("❌ Contraseña privada incorrecta");
+            return;
+          }
+        }
       }
-      document.getElementById("modalRunnerTitle").textContent = "Editar Mi Perfil";
+      document.getElementById("modalRunnerTitle").textContent = isOwner ? "Editar Mi Perfil" : `Editar Perfil (${r.name})`;
       document.getElementById("rEditId").value = r.id;
       document.getElementById("cedulaGroup").style.display = "none";
       document.getElementById("rCedula").value = r.cedula || "";
@@ -1903,8 +1967,8 @@
       const cartoon = getCartoonConfigFromUI();
 
       if (editId) {
-        if (editId !== myRunnerId) {
-          showToast("🔒 Solo puedes editar tu propio perfil");
+        if (editId !== myRunnerId && !isAdminModerator()) {
+          showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
           return;
         }
         const r = state.runners.find(x => x.id === editId);
@@ -1964,21 +2028,28 @@
     }
 
     function deleteRunner(id) {
-      if (id !== myRunnerId) {
-        showToast("🔒 Solo puedes eliminar tu propio perfil");
+      const isOwner = id === myRunnerId;
+      const isAdmin = isAdminModerator();
+      if (!isOwner && !isAdmin) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede eliminar perfiles ajenos");
         return;
       }
       const r = state.runners.find(x => x.id === id);
       if (!r) return;
-      if (!confirm(`¿Seguro que deseas eliminar tu perfil "${r.name}"?`)) return;
+      const msg = isOwner
+        ? `¿Seguro que deseas eliminar tu perfil "${r.name}"?`
+        : `¿Seguro que deseas eliminar el perfil ajeno de "${r.name}"?`;
+      if (!confirm(msg)) return;
       state.runners = state.runners.filter(x => x.id !== id);
       state.activities = state.activities.filter(a => a.runnerId !== id);
-      myRunnerId = state.runners[0] ? state.runners[0].id : "";
-      localStorage.setItem(OWNER_KEY, myRunnerId);
+      if (isOwner) {
+        myRunnerId = state.runners[0] ? state.runners[0].id : "";
+        localStorage.setItem(OWNER_KEY, myRunnerId);
+      }
       saveState();
       renderAll();
       initFloatingAvatars();
-      showToast("🗑️ Tu perfil fue eliminado");
+      showToast(isOwner ? "🗑️ Tu perfil fue eliminado" : `🗑️ Perfil de ${r.name} eliminado`);
     }
 
     function openNewWorkoutModal() {
@@ -2049,12 +2120,17 @@
         .trim();
     }
 
-    function canManageRaces(promptUser = true) {
+    function isAdminModerator() {
       const me = state.runners.find(r => r.id === myRunnerId);
-      const isMatch = me &&
-        (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA &&
-        normalizeName(me.name) === normalizeName(RACE_ADMIN_NAME);
-      if (isMatch) return true;
+      if (!me) return false;
+      const cedulaOk = (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA;
+      const normName = normalizeName(me.name);
+      const nameOk = normName === "j f bravo" || normName === "jf bravo" || normName === normalizeName(RACE_ADMIN_NAME);
+      return cedulaOk && nameOk;
+    }
+
+    function canManageRaces(promptUser = true) {
+      if (isAdminModerator()) return true;
       if (promptUser) {
         showToast("🔒 Solo J. F. Bravo (CI 29860797) puede gestionar carreras");
       }
@@ -2368,6 +2444,7 @@
       const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
       const timeMs = r.bestTimeMs ?? r.lastTimeMs;
       const isOwner = r.id === myRunnerId;
+      const canEditOrDelete = isOwner || isAdminModerator();
       const g = normalizeGender(r.gender);
       const gLabel = getGenderLabel(g);
       const gBadge = g === "F" ? "badge-orange" : "badge-blue";
@@ -2390,10 +2467,10 @@
                 <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
               </div>
             </div>
-            ${isOwner ? `
+            ${canEditOrDelete ? `
               <div class="action-row">
-                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="Editar Mi Perfil">✎</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="Eliminar Mi Perfil">🗑️</button>
+                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="${isOwner ? 'Editar Mi Perfil' : 'Editar Perfil (Admin)'}">✎</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="${isOwner ? 'Eliminar Mi Perfil' : 'Eliminar Perfil (Admin)'}">🗑️</button>
               </div>
             ` : ""}
           </div>
@@ -2539,77 +2616,24 @@
     renderAll();
     initFloatingAvatars();
     setInterval(updateVenezuelaClock, 1000);
+
+    (async function syncBoot() {
+      const latest = await loadSharedState();
+      if (latest && JSON.stringify(latest) !== JSON.stringify(state)) {
+        state = latest;
+        renderAll();
+        initFloatingAvatars();
+      }
+      setInterval(async () => {
+        if (document.querySelector(".modal-backdrop.open")) return;
+        const remote = await loadSharedState();
+        if (remote && JSON.stringify(remote) !== JSON.stringify(state)) {
+          state = remote;
+          renderAll();
+          initFloatingAvatars();
+        }
+      }, 10000);
+    })();
   </script>
 </body>
 </html>
-const SUPABASE_URL = "https://dzlfmelddyqvecfagc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_lgQFPiZhcQL6_Ug7j7whxg_XdnqqhGb";
-const TRC_STORAGE_KEY = "trc_app_state_v15";
-const TRC_STATE_ROW_ID = "main";
-
-const sbHeaders = {
-  "apikey": SUPABASE_KEY,
-  "Authorization": `Bearer ${SUPABASE_KEY}`,
-  "Content-Type": "application/json"
-};
-
-async function loadSharedState() {
-  let localState = null;
-  try {
-    const raw = localStorage.getItem(TRC_STORAGE_KEY);
-    if (raw) localState = JSON.parse(raw);
-  } catch (_) {}
-
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/club_state?id=eq.${TRC_STATE_ROW_ID}&select=data,updated_at`,
-      { headers: sbHeaders, cache: "no-store" }
-    );
-    if (res.ok) {
-      const rows = await res.json();
-      const remoteData = rows?.[0]?.data;
-      if (remoteData && Object.keys(remoteData).length > 0) {
-        localStorage.setItem(TRC_STORAGE_KEY, JSON.stringify(remoteData));
-        return remoteData;
-      }
-      // Migración inicial: si la nube está vacía y hay datos locales, súbelos una vez
-      if (localState && Object.keys(localState).length > 0) {
-        await saveSharedState(localState);
-        return localState;
-      }
-    }
-  } catch (err) {
-    console.warn("Sin conexión a Supabase, usando respaldo local:", err);
-  }
-
-  return localState || {};
-}
-
-async function saveSharedState(nextState) {
-  try {
-    localStorage.setItem(TRC_STORAGE_KEY, JSON.stringify(nextState));
-  } catch (_) {}
-
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`,
-      {
-        method: "POST",
-        headers: {
-          ...sbHeaders,
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify([{
-          id: TRC_STATE_ROW_ID,
-          data: nextState,
-          updated_at: new Date().toISOString()
-        }])
-      }
-    );
-    if (!res.ok) {
-      console.warn("Error guardando en Supabase:", res.status);
-    }
-  } catch (err) {
-    console.warn("Error de red al guardar en Supabase:", err);
-  }
-}
