@@ -171,6 +171,51 @@
       margin-bottom: 16px;
     }
 
+    .vet-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 10px 0 6px;
+      flex-wrap: wrap;
+    }
+
+    .vet-date {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .vet-time {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-type-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 168, 255, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(0, 168, 255, 0.35);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .hero-type-tag.race {
+      background: rgba(255, 46, 76, 0.16);
+      color: #fda4af;
+      border-color: rgba(255, 46, 76, 0.45);
+    }
+
     .hero-card::before {
       content: "";
       position: absolute;
@@ -790,11 +835,16 @@
 
     <section id="view-inicio" class="view active">
       <div class="hero-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <span class="badge badge-blue">100% Gratis • Sin fines de lucro</span>
-          <span class="badge badge-orange">Próxima Salida</span>
+          <span class="badge badge-orange" id="heroBadgeKind">Próxima Salida</span>
         </div>
-        <div class="hero-title" id="heroTitle">Martes 22 de Dic</div>
+        <div class="vet-clock-bar">
+          <span class="vet-date" id="vetCalendar">📅 Hora Legal VE</span>
+          <span class="vet-time" id="vetClock">--:--:-- VET</span>
+        </div>
+        <div id="heroTypeTag" class="hero-type-tag">Entreno</div>
+        <div class="hero-title" id="heroTitle">Cargando...</div>
         <div class="hero-sub" id="heroDesc">Velocidad • Series de pista y técnica de carrera</div>
         <div class="meta-row">
           <span id="heroTime">🕕 06:00 AM</span>
@@ -1165,7 +1215,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "trc_app_state_v13";
+    const STORAGE_KEY = "trc_app_state_v14";
     const OWNER_KEY = "trc_my_runner_id_v1";
     const REGISTERED_FLAG_KEY = "trc_registered_v1";
 
@@ -2075,16 +2125,206 @@
       showToast("🗑️ Actividad eliminada");
     }
 
+    const MONTHS_ES = {
+      ene: 0, enero: 0,
+      feb: 1, febrero: 1,
+      mar: 2, marzo: 2,
+      abr: 3, abril: 3,
+      may: 4, mayo: 4,
+      jun: 5, junio: 5,
+      jul: 6, julio: 6,
+      ago: 7, agosto: 7,
+      sep: 8, sept: 8, septiembre: 8, setiembre: 8,
+      oct: 9, octubre: 9,
+      nov: 10, noviembre: 10,
+      dic: 11, diciembre: 11
+    };
+
+    function getVenezuelaNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Caracas",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      const map = {};
+      parts.forEach(p => { if (p.type !== "literal") map[p.type] = p.value; });
+      return {
+        year: Number(map.year),
+        month: Number(map.month) - 1,
+        day: Number(map.day),
+        hour: Number(map.hour),
+        minute: Number(map.minute),
+        second: Number(map.second),
+        startOfDayMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day)),
+        nowMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), Number(map.hour), Number(map.minute), Number(map.second))
+      };
+    }
+
+    function updateVenezuelaClock() {
+      const now = new Date();
+      const calEl = document.getElementById("vetCalendar");
+      const clkEl = document.getElementById("vetClock");
+      if (calEl) {
+        const dateStr = new Intl.DateTimeFormat("es-VE", {
+          timeZone: "America/Caracas",
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+        calEl.textContent = "📅 " + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      }
+      if (clkEl) {
+        const timeStr = new Intl.DateTimeFormat("es-VE", {
+          timeZone: "America/Caracas",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+        clkEl.textContent = "🕒 " + timeStr.toUpperCase() + " VET";
+      }
+    }
+
+    function parseEventDateToUtcMs(dateStr, timeStr = "") {
+      if (!dateStr) return null;
+      const clean = dateStr.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+      const vet = getVenezuelaNow();
+
+      let year = vet.year;
+      const yearMatch = clean.match(/\b(20\d{2})\b/);
+      if (yearMatch) year = Number(yearMatch[1]);
+
+      let month = null;
+      let day = null;
+
+      // ISO YYYY-MM-DD
+      const isoMatch = clean.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
+      if (isoMatch) {
+        year = Number(isoMatch[1]);
+        month = Number(isoMatch[2]) - 1;
+        day = Number(isoMatch[3]);
+      }
+
+      // DD/MM or DD-MM
+      if (month === null) {
+        const slashMatch = clean.match(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](20\d{2}))?\b/);
+        if (slashMatch) {
+          day = Number(slashMatch[1]);
+          month = Number(slashMatch[2]) - 1;
+          if (slashMatch[3]) year = Number(slashMatch[3]);
+        }
+      }
+
+      // Spanish text: "20 de diciembre" or "20 dic"
+      if (month === null) {
+        const dayMatch = clean.match(/\b(\d{1,2})\b/);
+        if (dayMatch) day = Number(dayMatch[1]);
+        for (const [k, v] of Object.entries(MONTHS_ES)) {
+          if (new RegExp(`\b${k}\b`).test(clean)) {
+            month = v;
+            break;
+          }
+        }
+      }
+
+      if (month === null || day === null || month < 0 || month > 11 || day < 1 || day > 31) {
+        return null;
+      }
+
+      let hour = 23;
+      let minute = 59;
+      const tClean = (timeStr || "").toLowerCase().trim();
+      const tMatch = tClean.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+      if (tMatch) {
+        let h = Number(tMatch[1]);
+        const m = tMatch[2] ? Number(tMatch[2]) : 0;
+        const mer = tMatch[3];
+        if (mer === "pm" && h < 12) h += 12;
+        if (mer === "am" && h === 12) h = 0;
+        if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+          hour = h;
+          minute = m;
+        }
+      }
+
+      return Date.UTC(year, month, day, hour, minute, 0);
+    }
+
+    function getNextUpcomingEvent() {
+      const vet = getVenezuelaNow();
+      const candidates = [];
+
+      for (const r of (state.races || [])) {
+        const ts = parseEventDateToUtcMs(r.date, r.time || "");
+        candidates.push({
+          kind: "race",
+          ts,
+          title: r.date,
+          desc: `${r.name} • ${r.dist}`,
+          time: r.time || "Por confirmar",
+          place: r.place,
+          tag: "Carrera"
+        });
+      }
+
+      for (const w of (state.workouts || [])) {
+        const ts = parseEventDateToUtcMs(w.date, w.time || "");
+        candidates.push({
+          kind: "workout",
+          ts,
+          title: w.date,
+          desc: `${w.type} • ${w.desc}`,
+          time: w.time || "06:00 AM",
+          place: w.place,
+          tag: "Entreno"
+        });
+      }
+
+      const datedUpcoming = candidates
+        .filter(c => c.ts !== null && c.ts >= vet.startOfDayMs)
+        .sort((a, b) => a.ts - b.ts);
+
+      if (datedUpcoming.length > 0) {
+        return datedUpcoming[0];
+      }
+
+      // If all dated events are in the past, pick the most recent one or fallback
+      const datedAll = candidates.filter(c => c.ts !== null).sort((a, b) => b.ts - a.ts);
+      if (datedAll.length > 0) return datedAll[0];
+
+      return candidates[0] || null;
+    }
+
     function renderHero() {
-      const next = state.workouts[0];
+      updateVenezuelaClock();
+      const next = getNextUpcomingEvent();
+      const tagEl = document.getElementById("heroTypeTag");
+      const badgeEl = document.getElementById("heroBadgeKind");
+
       if (next) {
-        document.getElementById("heroTitle").textContent = next.date;
-        document.getElementById("heroDesc").textContent = `${next.type} • ${next.desc}`;
+        const isRace = next.kind === "race";
+        if (tagEl) {
+          tagEl.textContent = isRace ? "🏁 Próxima Carrera" : "🏃 Próximo Entreno";
+          tagEl.className = "hero-type-tag" + (isRace ? " race" : "");
+        }
+        if (badgeEl) {
+          badgeEl.textContent = isRace ? "Próxima Carrera" : "Próxima Salida";
+        }
+        document.getElementById("heroTitle").textContent = next.title;
+        document.getElementById("heroDesc").textContent = next.desc;
         document.getElementById("heroTime").textContent = `🕕 ${next.time}`;
         document.getElementById("heroPlace").textContent = `📍 ${next.place}`;
       } else {
-        document.getElementById("heroTitle").textContent = "Sin próxima salida";
-        document.getElementById("heroDesc").textContent = "Agrega un nuevo entreno para comenzar";
+        if (tagEl) {
+          tagEl.textContent = "Sin agenda";
+          tagEl.className = "hero-type-tag";
+        }
+        if (badgeEl) badgeEl.textContent = "Próxima Salida";
+        document.getElementById("heroTitle").textContent = "Sin próxima actividad";
+        document.getElementById("heroDesc").textContent = "Agrega una carrera o entreno para comenzar";
         document.getElementById("heroTime").textContent = "🕕 --:--";
         document.getElementById("heroPlace").textContent = "📍 Maracay, VE";
       }
@@ -2298,6 +2538,7 @@
 
     renderAll();
     initFloatingAvatars();
+    setInterval(updateVenezuelaClock, 1000);
   </script>
 </body>
 </html>
