@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* Header */
     .header {
       position: sticky;
       top: 0;
@@ -82,7 +81,6 @@
       flex-shrink: 0;
     }
 
-    /* Container & Views */
     .container {
       max-width: 600px;
       margin: 0 auto;
@@ -103,7 +101,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating Running Avatars Layer */
     #floating-stage {
       position: fixed;
       inset: 0;
@@ -114,9 +111,8 @@
 
     .floating-runner {
       position: fixed;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
+      width: 104px;
+      height: 106px;
       pointer-events: auto;
       touch-action: none;
       user-select: none;
@@ -124,8 +120,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+      justify-content: flex-end;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
       transition: transform 0.08s ease;
     }
 
@@ -134,33 +130,22 @@
       transform: scale(1.08);
     }
 
-    .floating-runner .runner-bubble {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 2px solid var(--blue);
-      background: #0f1626;
-      overflow: hidden;
+    .floating-runner .runner-body {
+      width: 104px;
+      height: 88px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .floating-runner.is-jf .runner-bubble {
-      border-color: var(--orange);
-      box-shadow: 0 0 14px rgba(255, 107, 0, 0.6);
-    }
-
-    .floating-runner .runner-bubble img,
-    .floating-runner .runner-bubble svg {
+    .floating-runner .runner-body svg {
       width: 100%;
       height: 100%;
       display: block;
-      object-fit: cover;
     }
 
     .floating-runner .runner-tag {
-      margin-top: -6px;
+      margin-top: -4px;
       background: rgba(7, 11, 20, 0.92);
       border: 1px solid var(--border);
       color: #fff;
@@ -176,7 +161,6 @@
       color: #fdba74;
     }
 
-    /* Cards & Buttons */
     .hero-card {
       background: linear-gradient(145deg, #101d36 0%, #0d1322 100%);
       border: 1px solid var(--border);
@@ -284,7 +268,6 @@
       flex-shrink: 0;
     }
 
-    /* Stats grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -312,7 +295,6 @@
       margin-top: 2px;
     }
 
-    /* Section Header */
     .section-head {
       display: flex;
       align-items: center;
@@ -331,7 +313,6 @@
       color: var(--muted);
     }
 
-    /* Quick actions */
     .quick-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -353,7 +334,6 @@
     .quick-card strong { font-size: 14px; }
     .quick-card span { font-size: 11px; color: var(--muted); }
 
-    /* List Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -377,12 +357,11 @@
       display: block;
     }
 
-    /* Avatars */
     .avatar {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--blue), var(--orange));
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -417,7 +396,6 @@
       margin-bottom: 14px;
     }
 
-    /* Modal dual Photo + Cartoon section */
     .dual-avatar-box {
       background: rgba(7, 11, 20, 0.55);
       border: 1px solid var(--border);
@@ -447,8 +425,8 @@
     }
 
     .avatar-picker-circle {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       background: var(--bg);
       border: 2px dashed var(--blue);
@@ -462,11 +440,35 @@
       cursor: pointer;
     }
 
-    .avatar-picker-circle img,
-    .avatar-picker-circle svg {
+    .avatar-picker-circle img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
+    }
+
+    .fullbody-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(0, 168, 255, 0.14), rgba(7, 11, 20, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .fullbody-preview {
+      width: 120px;
+      height: 110px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fullbody-preview svg {
+      width: 100%;
+      height: 100%;
       display: block;
     }
 
@@ -477,7 +479,6 @@
       margin-top: 10px;
     }
 
-    /* GPS Stopwatch */
     .timer-card {
       background: linear-gradient(160deg, #0f1b33, #090e1a);
       border: 1px solid var(--blue);
@@ -585,7 +586,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Ranking Row */
     .runner-row {
       display: flex;
       align-items: center;
@@ -645,7 +645,6 @@
       background: rgba(16, 185, 129, 0.1);
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -676,7 +675,6 @@
     .nav-btn .ico { font-size: 18px; }
     .nav-btn.active { color: var(--blue); }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -748,7 +746,6 @@
       font-family: inherit;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 72px;
@@ -787,14 +784,11 @@
 
   <div id="toast" class="toast">Acción realizada</div>
 
-  <!-- Capa de Avatares Running flotantes e interactivos (Solo en Inicio) -->
   <div id="floating-stage"></div>
 
   <main class="container">
 
-    <!-- INICIO -->
     <section id="view-inicio" class="view active">
-
       <div class="hero-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span class="badge badge-blue">100% Gratis • Sin fines de lucro</span>
@@ -835,7 +829,7 @@
           <span>Distancia, ritmo y splits</span>
         </div>
         <div class="quick-card" onclick="openNewRunnerModal()">
-          <span style="font-size:22px;">🎨</span>
+          <span style="font-size:22px;">🏃</span>
           <strong>Foto y Avatar</strong>
           <span>Crea tu perfil completo</span>
         </div>
@@ -851,11 +845,10 @@
         </div>
       </div>
       <p style="font-size:11px; color:var(--muted); text-align:center;">
-        Tip: Toca y arrastra los avatares running que se mueven por la pantalla.
+        Tip: Toca y arrastra los corredores de cuerpo completo que se mueven por la pantalla.
       </p>
     </section>
 
-    <!-- CRONÓMETRO GPS / RITMO POR KM -->
     <section id="view-cronometro" class="view">
       <div class="section-head">
         <div>
@@ -906,7 +899,6 @@
       <div id="activitiesList"></div>
     </section>
 
-    <!-- ENTRENOS -->
     <section id="view-entrenos" class="view">
       <div class="section-head">
         <div>
@@ -918,19 +910,17 @@
       <div id="workoutsList"></div>
     </section>
 
-    <!-- RANKING -->
     <section id="view-ranking" class="view">
       <div class="section-head">
         <div>
           <h2>Ranking General</h2>
-          <p>Edita foto/avatar o elimina corredores con un toque</p>
+          <p>Cada corredor edita o elimina solo su propio perfil</p>
         </div>
         <button class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">+ Perfil</button>
       </div>
       <div id="rankingList"></div>
     </section>
 
-    <!-- CARRERAS -->
     <section id="view-carreras" class="view">
       <div class="section-head">
         <div>
@@ -945,7 +935,6 @@
     <div class="footer-note">Top Running Club • Maracay, VE • Gratis y sin fines de lucro</div>
   </main>
 
-  <!-- Navegación Inferior -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-view="inicio" onclick="switchView('inicio')">
       <span class="ico">🏠</span><span>Inicio</span>
@@ -964,7 +953,6 @@
     </button>
   </nav>
 
-  <!-- MODAL: Crear/Editar Entreno -->
   <div id="modalWorkout" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalWorkout')">
     <div class="modal">
       <div class="modal-head">
@@ -1003,7 +991,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Crear / Editar Runner (FOTO Y AVATAR AMBOS DISPONIBLES) -->
   <div id="modalRunner" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalRunner')">
     <div class="modal">
       <div class="modal-head">
@@ -1013,7 +1000,6 @@
       <form onsubmit="saveRunner(event)">
         <input type="hidden" id="rEditId" value="" />
 
-        <!-- SECCIÓN 1: FOTO REAL -->
         <div class="dual-avatar-box">
           <div class="dual-avatar-title">
             <span>📸 Foto Real de Perfil</span>
@@ -1023,38 +1009,31 @@
             <div class="avatar-picker-circle" id="rPhotoCircle" onclick="document.getElementById('rPhoto').click()">📸</div>
             <div style="font-size:12px; color:var(--muted);">
               <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rPhoto').click()">Subir / Cambiar foto</button>
-              <div style="margin-top:4px; font-size:11px;">Se guarda junto con tu avatar animado.</div>
+              <div style="margin-top:4px; font-size:11px;">Se guarda junto con tu avatar de cuerpo completo.</div>
             </div>
           </div>
           <input type="file" id="rPhoto" accept="image/*" style="display:none;" onchange="previewPhoto(event)" />
         </div>
 
-        <!-- SECCIÓN 2: AVATAR CARICATURESCO -->
         <div class="dual-avatar-box">
           <div class="dual-avatar-title orange">
-            <span>🎨 Avatar Caricaturesco (Personaje Animado)</span>
+            <span>🏃 Avatar de Cuerpo Completo (Corredor)</span>
           </div>
-          <div class="avatar-picker-row">
-            <div class="avatar-picker-circle" id="cartoonPreview" style="border-style:solid; border-color:var(--orange); cursor:default;"></div>
-            <div style="font-size:11px; color:var(--muted);">Personaliza tu personaje animado. Para <strong>JF Bravo</strong>, este avatar corre y se mueve en la pantalla de Inicio.</div>
+          <div class="fullbody-preview-wrap">
+            <div class="fullbody-preview" id="cartoonPreview"></div>
+            <div style="font-size:11px; color:var(--muted); line-height:1.45;">
+              Pose de salida explosiva: <strong>gorra, lentes, singlet, reloj GPS, short, medias blancas y zapatos running</strong>.
+            </div>
           </div>
+
           <div class="cartoon-grid">
             <div class="form-group" style="margin-bottom:0;">
               <label>Tono de piel</label>
               <select id="cSkin" onchange="updateCartoonPreview()">
                 <option value="#f1c27d">Claro cálido</option>
-                <option value="#e0ac69" selected>Trigueño</option>
-                <option value="#c68642">Moreno</option>
+                <option value="#e0ac69">Trigueño</option>
+                <option value="#b57644" selected>Moreno atlético</option>
                 <option value="#8d5524">Oscuro</option>
-              </select>
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label>Cabello / Estilo</label>
-              <select id="cHairStyle" onchange="updateCartoonPreview()">
-                <option value="short" selected>Corto deportivo</option>
-                <option value="spiky">De punta</option>
-                <option value="curly">Rizado</option>
-                <option value="buzz">Rapado</option>
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
@@ -1067,9 +1046,9 @@
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Camiseta running</label>
+              <label>Singlet / Camiseta</label>
               <select id="cShirt" onchange="updateCartoonPreview()">
-                <option value="#00a8ff" selected>Azul eléctrico</option>
+                <option value="#0026e6" selected>Azul eléctrico</option>
                 <option value="#ff6b00">Naranja TRC</option>
                 <option value="#ff2e4c">Rojo velocista</option>
                 <option value="#10b981">Verde neón</option>
@@ -1077,20 +1056,45 @@
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Accesorio</label>
-              <select id="cAcc" onchange="updateCartoonPreview()">
-                <option value="none" selected>Ninguno</option>
-                <option value="cap">Gorra running</option>
-                <option value="glasses">Lentes deportivos</option>
-                <option value="headband">Cinta de cabeza</option>
+              <label>Short running</label>
+              <select id="cShorts" onchange="updateCartoonPreview()">
+                <option value="#0026e6" selected>Azul eléctrico</option>
+                <option value="#0f172a">Negro pro</option>
+                <option value="#475569">Gris deportivo</option>
+                <option value="#dc2626">Rojo</option>
               </select>
             </div>
             <div class="form-group" style="margin-bottom:0;">
-              <label>Expresión</label>
-              <select id="cMood" onchange="updateCartoonPreview()">
-                <option value="smile" selected>Sonrisa</option>
-                <option value="focus">Enfocado</option>
-                <option value="wink">Guiño</option>
+              <label>Zapatos running</label>
+              <select id="cShoes" onchange="updateCartoonPreview()">
+                <option value="#111827" selected>Negro / Blanco</option>
+                <option value="#ff6b00">Naranja Neón</option>
+                <option value="#00a8ff">Azul Carbono</option>
+                <option value="#10b981">Verde Volt</option>
+                <option value="#ff2e4c">Rojo Racing</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Gorra</label>
+              <select id="cCap" onchange="updateCartoonPreview()">
+                <option value="black" selected>Gorra negra</option>
+                <option value="white">Gorra blanca</option>
+                <option value="match">Color camiseta</option>
+                <option value="none">Sin gorra</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Lentes deportivos</label>
+              <select id="cGlasses" onchange="updateCartoonPreview()">
+                <option value="no" selected>Sin lentes</option>
+                <option value="yes">Con lentes</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Reloj GPS</label>
+              <select id="cWatch" onchange="updateCartoonPreview()">
+                <option value="yes" selected>Con reloj GPS</option>
+                <option value="no">Sin reloj</option>
               </select>
             </div>
           </div>
@@ -1109,7 +1113,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Crear / Editar Carrera -->
   <div id="modalRace" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalRace')">
     <div class="modal">
       <div class="modal-head">
@@ -1140,7 +1143,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "trc_app_state_v7";
+    const STORAGE_KEY = "trc_app_state_v9";
+    const OWNER_KEY = "trc_my_runner_id_v1";
 
     const defaultState = {
       runners: [
@@ -1149,7 +1153,16 @@
           name: "JF Bravo",
           ig: "@jfbravo.run",
           photo: "",
-          cartoon: { skin: "#e0ac69", hairStyle: "short", hairColor: "#1a1a1a", shirt: "#ff6b00", acc: "glasses", mood: "focus" },
+          cartoon: {
+            skin: "#b57644",
+            hairColor: "#1a1a1a",
+            shirt: "#0026e6",
+            shorts: "#0026e6",
+            shoes: "#111827",
+            cap: "black",
+            glasses: "no",
+            watch: "yes"
+          },
           lastTimeMs: null,
           bestTimeMs: null,
           totalKm: 0,
@@ -1166,896 +1179,4 @@
     };
 
     let state = loadState();
-    let tempPhotoData = "";
-
-    let timerInterval = null;
-    let startTime = 0;
-    let elapsedMs = 0;
-    let running = false;
-    let watchId = null;
-    let lastPos = null;
-    let distanceKm = 0;
-    let nextKmSplit = 1;
-    let lastSplitMs = 0;
-    let kmSplits = [];
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(defaultState));
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast("Memoria llena. Usa una foto más pequeña.");
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
-    }
-
-    function switchView(name) {
-      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("view-" + name).classList.add("active");
-      const btn = document.querySelector(`.nav-btn[data-view="${name}"]`);
-      if (btn) btn.classList.add("active");
-      document.getElementById("floating-stage").style.display = (name === "inicio") ? "block" : "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function getInitials(name) {
-      return name.split(" ").filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("") || "RC";
-    }
-
-    function buildCartoonSVG(cfg = {}) {
-      const skin = cfg.skin || "#e0ac69";
-      const hairStyle = cfg.hairStyle || "short";
-      const hairColor = cfg.hairColor || "#1a1a1a";
-      const shirt = cfg.shirt || "#00a8ff";
-      const acc = cfg.acc || "none";
-      const mood = cfg.mood || "smile";
-
-      let hairPath = "";
-      if (hairStyle === "short") {
-        hairPath = `<path d="M24 38 C24 20, 76 20, 76 38 C70 28, 30 28, 24 38 Z" fill="${hairColor}"/>`;
-      } else if (hairStyle === "spiky") {
-        hairPath = `<path d="M22 40 L28 22 L40 28 L50 14 L60 28 L72 20 L78 40 C70 28, 30 28, 22 40 Z" fill="${hairColor}"/>`;
-      } else if (hairStyle === "curly") {
-        hairPath = `<circle cx="32" cy="26" r="10" fill="${hairColor}"/><circle cx="50" cy="20" r="12" fill="${hairColor}"/><circle cx="68" cy="26" r="10" fill="${hairColor}"/>`;
-      } else {
-        hairPath = `<path d="M28 34 C34 24, 66 24, 72 34" stroke="${hairColor}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
-      }
-
-      let accSvg = "";
-      if (acc === "cap") {
-        accSvg = `<path d="M22 34 C24 14, 76 14, 78 34 Z" fill="${shirt}"/><rect x="20" y="32" width="60" height="5" rx="2.5" fill="#0f172a"/><path d="M55 32 L85 37 L55 39 Z" fill="#0f172a"/>`;
-      } else if (acc === "glasses") {
-        accSvg = `<rect x="29" y="42" width="17" height="10" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="54" y="42" width="17" height="10" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><line x1="46" y1="46" x2="54" y2="46" stroke="#38bdf8" stroke-width="2"/>`;
-      } else if (acc === "headband") {
-        accSvg = `<rect x="23" y="29" width="54" height="6" rx="3" fill="#ff6b00"/>`;
-      }
-
-      let eyesSvg = `<circle cx="38" cy="46" r="3.2" fill="#111"/><circle cx="62" cy="46" r="3.2" fill="#111"/>`;
-      if (mood === "wink") {
-        eyesSvg = `<circle cx="38" cy="46" r="3.2" fill="#111"/><path d="M57 46 Q62 42 67 46" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-      }
-
-      let mouthSvg = `<path d="M40 60 Q50 68 60 60" stroke="#7c2d12" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      if (mood === "focus") {
-        mouthSvg = `<path d="M42 62 Q50 60 58 62" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
-      }
-
-      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bgG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" fill="url(#bgG)"/>
-        <path d="M18 100 C20 76, 80 76, 82 100 Z" fill="${shirt}"/>
-        <circle cx="50" cy="48" r="26" fill="${skin}"/>
-        ${hairPath}
-        ${acc === "glasses" ? "" : eyesSvg}
-        ${mouthSvg}
-        ${accSvg}
-      </svg>`;
-    }
-
-    function renderAvatar(runner, small = false) {
-      const cls = small ? "avatar avatar-sm" : "avatar";
-      if (runner.photo) {
-        return `<div class="${cls}"><img src="${runner.photo}" alt="${runner.name}" /></div>`;
-      }
-      if (runner.cartoon) {
-        return `<div class="${cls}">${buildCartoonSVG(runner.cartoon)}</div>`;
-      }
-      return `<div class="${cls}">${getInitials(runner.name)}</div>`;
-    }
-
-    const floatingActors = [];
-    let floatAnimId = null;
-
-    function getFloatingAvatarConfigs() {
-      const jfRunner = state.runners.find(r =>
-        r.name.toLowerCase().includes("jf bravo") ||
-        r.name.toLowerCase().includes("josé bravo") ||
-        r.name.toLowerCase().includes("jose bravo")
-      );
-
-      const list = [
-        {
-          id: "fic-1",
-          label: "Turbo Bot",
-          isJf: false,
-          svg: buildCartoonSVG({ skin: "#f1c27d", hairStyle: "spiky", hairColor: "#7c3f00", shirt: "#00a8ff", acc: "headband", mood: "smile" })
-        },
-        {
-          id: "fic-2",
-          label: "Nitro Runner",
-          isJf: false,
-          svg: buildCartoonSVG({ skin: "#c68642", hairStyle: "curly", hairColor: "#1a1a1a", shirt: "#10b981", acc: "cap", mood: "wink" })
-        }
-      ];
-
-      if (jfRunner) {
-        list.push({
-          id: "jf-main",
-          label: "JF Bravo",
-          isJf: true,
-          svg: jfRunner.cartoon ? buildCartoonSVG(jfRunner.cartoon) : buildCartoonSVG({ skin: "#e0ac69", hairStyle: "short", hairColor: "#1a1a1a", shirt: "#ff6b00", acc: "glasses", mood: "focus" })
-        });
-      }
-      return list;
-    }
-
-    function initFloatingAvatars() {
-      const stage = document.getElementById("floating-stage");
-      stage.innerHTML = "";
-      floatingActors.length = 0;
-
-      const configs = getFloatingAvatarConfigs();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const size = 58;
-
-      configs.forEach((cfg, idx) => {
-        const el = document.createElement("div");
-        el.className = "floating-runner" + (cfg.isJf ? " is-jf" : "");
-        el.innerHTML = `
-          <div class="runner-bubble">${cfg.svg}</div>
-          <div class="runner-tag">${cfg.label}</div>
-        `;
-        stage.appendChild(el);
-
-        const startX = Math.max(8, Math.min(vw - size - 8, 24 + idx * (vw / 3.4)));
-        const startY = Math.max(76, Math.min(vh - 150, 140 + (idx % 2) * 160));
-
-        const actor = {
-          el,
-          x: startX,
-          y: startY,
-          vx: (idx % 2 === 0 ? 0.55 : -0.55),
-          vy: (idx % 2 === 0 ? 0.35 : -0.45),
-          size,
-          dragging: false,
-          offsetX: 0,
-          offsetY: 0
-        };
-
-        const onStart = (clientX, clientY) => {
-          actor.dragging = true;
-          actor.offsetX = clientX - actor.x;
-          actor.offsetY = clientY - actor.y;
-        };
-
-        const onMove = (clientX, clientY) => {
-          if (!actor.dragging) return;
-          const maxX = window.innerWidth - actor.size;
-          const maxY = window.innerHeight - 92;
-          actor.x = Math.max(0, Math.min(maxX, clientX - actor.offsetX));
-          actor.y = Math.max(66, Math.min(maxY, clientY - actor.offsetY));
-          el.style.left = actor.x + "px";
-          el.style.top = actor.y + "px";
-        };
-
-        const onEnd = () => { actor.dragging = false; };
-
-        el.addEventListener("touchstart", (e) => {
-          const t = e.touches[0];
-          onStart(t.clientX, t.clientY);
-        }, { passive: true });
-        el.addEventListener("touchmove", (e) => {
-          const t = e.touches[0];
-          onMove(t.clientX, t.clientY);
-          e.preventDefault();
-        }, { passive: false });
-        el.addEventListener("touchend", onEnd);
-
-        el.addEventListener("mousedown", (e) => onStart(e.clientX, e.clientY));
-        window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-        window.addEventListener("mouseup", onEnd);
-
-        el.style.left = actor.x + "px";
-        el.style.top = actor.y + "px";
-        floatingActors.push(actor);
-      });
-
-      if (floatAnimId) cancelAnimationFrame(floatAnimId);
-      const step = () => {
-        const maxX = window.innerWidth - 58;
-        const maxY = window.innerHeight - 92;
-        for (const a of floatingActors) {
-          if (!a.dragging) {
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x <= 0 || a.x >= maxX) {
-              a.vx *= -1;
-              a.x = Math.max(0, Math.min(maxX, a.x));
-            }
-            if (a.y <= 66 || a.y >= maxY) {
-              a.vy *= -1;
-              a.y = Math.max(66, Math.min(maxY, a.y));
-            }
-            a.el.style.left = a.x + "px";
-            a.el.style.top = a.y + "px";
-          }
-        }
-        floatAnimId = requestAnimationFrame(step);
-      };
-      floatAnimId = requestAnimationFrame(step);
-    }
-
-    function formatTime(ms) {
-      if (!ms && ms !== 0) return "--:--:--";
-      const totalSec = Math.floor(ms / 1000);
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
-    }
-
-    function formatCompactTime(ms) {
-      if (!ms) return "--:--";
-      const totalSec = Math.floor(ms / 1000);
-      const h = Math.floor(totalSec / 3600);
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
-    }
-
-    function formatPace(ms, km) {
-      if (km < 0.02 || ms < 1000) return "--:-- /km";
-      const paceSec = (ms / 1000) / km;
-      if (paceSec > 1800) return "--:-- /km";
-      const m = Math.floor(paceSec / 60);
-      const s = String(Math.floor(paceSec % 60)).padStart(2, "0");
-      return `${m}:${s} /km`;
-    }
-
-    function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
-    }
-
-    function setGpsStatus(text, type = "") {
-      const el = document.getElementById("gpsStatus");
-      el.textContent = text;
-      el.className = "gps-status" + (type ? " " + type : "");
-    }
-
-    function startGpsTracking() {
-      if (!("geolocation" in navigator)) {
-        setGpsStatus("❌ GPS no disponible en este navegador", "err");
-        return;
-      }
-      setGpsStatus("📡 Buscando señal GPS...", "");
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const { latitude, longitude, accuracy } = pos.coords;
-          if (accuracy > 45) {
-            setGpsStatus(`📡 Señal débil (±${Math.round(accuracy)}m)`, "");
-            return;
-          }
-          setGpsStatus(`✅ GPS conectado (±${Math.round(accuracy)}m)`, "ok");
-
-          if (lastPos) {
-            const deltaKm = haversineKm(lastPos.lat, lastPos.lon, latitude, longitude);
-            if (deltaKm >= 0.003 && deltaKm < 0.15) {
-              distanceKm += deltaKm;
-              const currentMs = elapsedMs + (running ? Date.now() - startTime : 0);
-
-              while (distanceKm >= nextKmSplit) {
-                const splitMs = currentMs - lastSplitMs;
-                kmSplits.push({ km: nextKmSplit, splitMs, totalMs: currentMs });
-                lastSplitMs = currentMs;
-                nextKmSplit++;
-                renderSplits();
-                showToast(`🔔 Km ${kmSplits[kmSplits.length - 1].km}: ${formatCompactTime(splitMs)}`);
-              }
-              updateTimerUI();
-            }
-          }
-          lastPos = { lat: latitude, lon: longitude };
-        },
-        () => {
-          setGpsStatus("❌ Activa el permiso de ubicación en tu teléfono", "err");
-        },
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
-      );
-    }
-
-    function stopGpsTracking() {
-      if (watchId !== null) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-      }
-      lastPos = null;
-    }
-
-    function renderSplits() {
-      const box = document.getElementById("splitsBox");
-      const list = document.getElementById("splitsList");
-      if (kmSplits.length === 0) {
-        box.classList.remove("visible");
-        list.innerHTML = "";
-        return;
-      }
-      box.classList.add("visible");
-      list.innerHTML = kmSplits.map(s => `
-        <div class="split-row">
-          <span><strong>Km ${s.km}</strong></span>
-          <span style="color:var(--orange); font-weight:700;">${formatCompactTime(s.splitMs)} /km</span>
-          <span style="color:var(--muted);">Total: ${formatTime(s.totalMs)}</span>
-        </div>
-      `).join("");
-    }
-
-    function updateTimerUI() {
-      const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
-      document.getElementById("timerDisplay").textContent = formatTime(totalMs);
-      document.getElementById("distanceDisplay").textContent = `${distanceKm.toFixed(2)} km`;
-      document.getElementById("paceDisplay").textContent = formatPace(totalMs, distanceKm);
-      document.getElementById("btnFinishSave").disabled = totalMs < 1000;
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById("btnStartPause");
-      if (!running) {
-        running = true;
-        startTime = Date.now();
-        timerInterval = setInterval(updateTimerUI, 250);
-        startGpsTracking();
-        btn.textContent = "⏸ Pausar";
-        btn.classList.remove("btn-primary");
-        btn.classList.add("btn-danger");
-      } else {
-        running = false;
-        elapsedMs += Date.now() - startTime;
-        clearInterval(timerInterval);
-        stopGpsTracking();
-        setGpsStatus("⏸ GPS en pausa", "");
-        btn.textContent = "▶ Reanudar";
-        btn.classList.remove("btn-danger");
-        btn.classList.add("btn-primary");
-        updateTimerUI();
-      }
-    }
-
-    function resetTimer() {
-      running = false;
-      clearInterval(timerInterval);
-      stopGpsTracking();
-      elapsedMs = 0;
-      distanceKm = 0;
-      nextKmSplit = 1;
-      lastSplitMs = 0;
-      kmSplits = [];
-      renderSplits();
-      setGpsStatus("📡 GPS en espera", "");
-      const btn = document.getElementById("btnStartPause");
-      btn.textContent = "▶ Iniciar GPS";
-      btn.classList.remove("btn-danger");
-      btn.classList.add("btn-primary");
-      updateTimerUI();
-    }
-
-    function finishAndSaveActivity() {
-      if (running) toggleTimer();
-      const totalMs = elapsedMs;
-      if (totalMs < 1000) return;
-
-      const runnerId = document.getElementById("timerRunner").value;
-      const runner = state.runners.find(r => r.id === runnerId);
-      if (!runner) {
-        showToast("Crea tu perfil primero");
-        return;
-      }
-
-      runner.totalKm = (runner.totalKm || 0) + distanceKm;
-      runner.lastTimeMs = totalMs;
-      if (!runner.bestTimeMs || totalMs < runner.bestTimeMs) {
-        runner.bestTimeMs = totalMs;
-      }
-
-      const paceStr = formatPace(totalMs, distanceKm);
-      state.activities.unshift({
-        id: "a" + Date.now(),
-        runnerId: runner.id,
-        runnerName: runner.name,
-        distanceKm: Number(distanceKm.toFixed(2)),
-        pace: paceStr,
-        durationMs: totalMs,
-        splits: kmSplits.slice(),
-        date: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-      });
-
-      resetTimer();
-      saveState();
-      renderAll();
-      showToast("✅ Tiempo guardado en el Ranking");
-    }
-
-    function confirmarAsistencia() {
-      if (state.runners.length === 0) {
-        openNewRunnerModal();
-        return;
-      }
-      state.runners[0].confirmed = true;
-      saveState();
-      renderAll();
-      showToast("✅ Asistencia confirmada");
-    }
-
-    function getCartoonConfigFromUI() {
-      return {
-        skin: document.getElementById("cSkin").value,
-        hairStyle: document.getElementById("cHairStyle").value,
-        hairColor: document.getElementById("cHairColor").value,
-        shirt: document.getElementById("cShirt").value,
-        acc: document.getElementById("cAcc").value,
-        mood: document.getElementById("cMood").value
-      };
-    }
-
-    function updateCartoonPreview() {
-      document.getElementById("cartoonPreview").innerHTML = buildCartoonSVG(getCartoonConfigFromUI());
-    }
-
-    function updateModalPhotoPreview() {
-      const circle = document.getElementById("rPhotoCircle");
-      const removeBtn = document.getElementById("btnRemovePhoto");
-      if (tempPhotoData) {
-        circle.innerHTML = `<img src="${tempPhotoData}" alt="Foto" />`;
-        removeBtn.style.display = "inline-flex";
-      } else {
-        circle.innerHTML = "📸";
-        removeBtn.style.display = "none";
-      }
-    }
-
-    function removeTempPhoto() {
-      tempPhotoData = "";
-      document.getElementById("rPhoto").value = "";
-      updateModalPhotoPreview();
-    }
-
-    function previewPhoto(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const size = 200;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minDim = Math.min(img.width, img.height);
-          const sx = (img.width - minDim) / 2;
-          const sy = (img.height - minDim) / 2;
-          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
-          tempPhotoData = canvas.toDataURL("image/jpeg", 0.78);
-          updateModalPhotoPreview();
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function openNewRunnerModal() {
-      document.getElementById("modalRunnerTitle").textContent = "Crear Perfil (Foto y Avatar)";
-      document.getElementById("rEditId").value = "";
-      document.getElementById("rName").value = "";
-      document.getElementById("rIg").value = "";
-      document.getElementById("rPhoto").value = "";
-      tempPhotoData = "";
-      updateModalPhotoPreview();
-      updateCartoonPreview();
-      openModal("modalRunner");
-    }
-
-    function editRunner(id) {
-      const r = state.runners.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById("modalRunnerTitle").textContent = "Editar Perfil (Foto y Avatar)";
-      document.getElementById("rEditId").value = r.id;
-      document.getElementById("rName").value = r.name;
-      document.getElementById("rIg").value = r.ig || "";
-      document.getElementById("rPhoto").value = "";
-      tempPhotoData = r.photo || "";
-      updateModalPhotoPreview();
-
-      const c = r.cartoon || {};
-      document.getElementById("cSkin").value = c.skin || "#e0ac69";
-      document.getElementById("cHairStyle").value = c.hairStyle || "short";
-      document.getElementById("cHairColor").value = c.hairColor || "#1a1a1a";
-      document.getElementById("cShirt").value = c.shirt || "#00a8ff";
-      document.getElementById("cAcc").value = c.acc || "none";
-      document.getElementById("cMood").value = c.mood || "smile";
-      updateCartoonPreview();
-
-      openModal("modalRunner");
-    }
-
-    function saveRunner(e) {
-      e.preventDefault();
-      const editId = document.getElementById("rEditId").value;
-      const name = document.getElementById("rName").value.trim();
-      const ig = document.getElementById("rIg").value.trim();
-      if (!name) return;
-
-      const photo = tempPhotoData;
-      const cartoon = getCartoonConfigFromUI();
-
-      if (editId) {
-        const r = state.runners.find(x => x.id === editId);
-        if (r) {
-          r.name = name;
-          r.ig = ig;
-          r.photo = photo;
-          r.cartoon = cartoon;
-        }
-        showToast("✏️ Perfil actualizado");
-      } else {
-        state.runners.push({
-          id: "r" + Date.now(),
-          name, ig,
-          photo,
-          cartoon,
-          lastTimeMs: null,
-          bestTimeMs: null,
-          totalKm: 0,
-          joinedAt: Date.now(),
-          confirmed: true
-        });
-        showToast("👤 Runner registrado");
-      }
-
-      tempPhotoData = "";
-      saveState();
-      renderAll();
-      initFloatingAvatars();
-      closeModal("modalRunner");
-    }
-
-    function deleteRunner(id) {
-      const r = state.runners.find(x => x.id === id);
-      if (!r) return;
-      if (!confirm(`¿Seguro que deseas eliminar a "${r.name}"?`)) return;
-      state.runners = state.runners.filter(x => x.id !== id);
-      state.activities = state.activities.filter(a => a.runnerId !== id);
-      saveState();
-      renderAll();
-      initFloatingAvatars();
-      showToast("🗑️ Runner eliminado");
-    }
-
-    function openNewWorkoutModal() {
-      document.getElementById("modalWorkoutTitle").textContent = "Nuevo Entreno";
-      document.getElementById("wEditId").value = "";
-      document.getElementById("wDate").value = "";
-      document.getElementById("wTime").value = "";
-      document.getElementById("wPlace").value = "";
-      document.getElementById("wType").value = "Velocidad";
-      document.getElementById("wDesc").value = "";
-      openModal("modalWorkout");
-    }
-
-    function editWorkout(id) {
-      const w = state.workouts.find(x => x.id === id);
-      if (!w) return;
-      document.getElementById("modalWorkoutTitle").textContent = "Editar Entreno";
-      document.getElementById("wEditId").value = w.id;
-      document.getElementById("wDate").value = w.date;
-      document.getElementById("wTime").value = w.time;
-      document.getElementById("wPlace").value = w.place;
-      document.getElementById("wType").value = w.type;
-      document.getElementById("wDesc").value = w.desc;
-      openModal("modalWorkout");
-    }
-
-    function saveWorkout(e) {
-      e.preventDefault();
-      const editId = document.getElementById("wEditId").value;
-      const data = {
-        date: document.getElementById("wDate").value.trim(),
-        time: document.getElementById("wTime").value.trim(),
-        place: document.getElementById("wPlace").value.trim(),
-        type: document.getElementById("wType").value,
-        desc: document.getElementById("wDesc").value.trim()
-      };
-      if (editId) {
-        const w = state.workouts.find(x => x.id === editId);
-        if (w) Object.assign(w, data);
-        showToast("✏️ Entreno actualizado");
-      } else {
-        state.workouts.unshift({ id: "w" + Date.now(), ...data });
-        showToast("🗓️ Entreno agregado");
-      }
-      saveState();
-      renderAll();
-      closeModal("modalWorkout");
-    }
-
-    function deleteWorkout(id) {
-      if (!confirm("¿Eliminar este entreno?")) return;
-      state.workouts = state.workouts.filter(w => w.id !== id);
-      saveState();
-      renderAll();
-      showToast("🗑️ Entreno eliminado");
-    }
-
-    function openNewRaceModal() {
-      document.getElementById("modalRaceTitle").textContent = "Agregar Carrera";
-      document.getElementById("raceEditId").value = "";
-      document.getElementById("raceName").value = "";
-      document.getElementById("raceDate").value = "";
-      document.getElementById("raceDist").value = "";
-      document.getElementById("racePlace").value = "";
-      openModal("modalRace");
-    }
-
-    function editRace(id) {
-      const r = state.races.find(x => x.id === id);
-      if (!r) return;
-      document.getElementById("modalRaceTitle").textContent = "Editar Carrera";
-      document.getElementById("raceEditId").value = r.id;
-      document.getElementById("raceName").value = r.name;
-      document.getElementById("raceDate").value = r.date;
-      document.getElementById("raceDist").value = r.dist;
-      document.getElementById("racePlace").value = r.place;
-      openModal("modalRace");
-    }
-
-    function saveRace(e) {
-      e.preventDefault();
-      const editId = document.getElementById("raceEditId").value;
-      const data = {
-        name: document.getElementById("raceName").value.trim(),
-        date: document.getElementById("raceDate").value.trim(),
-        dist: document.getElementById("raceDist").value.trim(),
-        place: document.getElementById("racePlace").value.trim()
-      };
-      if (editId) {
-        const r = state.races.find(x => x.id === editId);
-        if (r) Object.assign(r, data);
-        showToast("✏️ Carrera actualizada");
-      } else {
-        state.races.unshift({ id: "c" + Date.now(), ...data });
-        showToast("🏁 Carrera publicada");
-      }
-      saveState();
-      renderAll();
-      closeModal("modalRace");
-    }
-
-    function deleteRace(id) {
-      if (!confirm("¿Eliminar esta carrera?")) return;
-      state.races = state.races.filter(r => r.id !== id);
-      saveState();
-      renderAll();
-      showToast("🗑️ Carrera eliminada");
-    }
-
-    function deleteActivity(id) {
-      if (!confirm("¿Eliminar esta actividad del historial?")) return;
-      state.activities = state.activities.filter(a => a.id !== id);
-      saveState();
-      renderAll();
-      showToast("🗑️ Actividad eliminada");
-    }
-
-    function renderHero() {
-      const next = state.workouts[0];
-      if (next) {
-        document.getElementById("heroTitle").textContent = next.date;
-        document.getElementById("heroDesc").textContent = `${next.type} • ${next.desc}`;
-        document.getElementById("heroTime").textContent = `🕕 ${next.time}`;
-        document.getElementById("heroPlace").textContent = `📍 ${next.place}`;
-      } else {
-        document.getElementById("heroTitle").textContent = "Sin próxima salida";
-        document.getElementById("heroDesc").textContent = "Agrega un nuevo entreno para comenzar";
-        document.getElementById("heroTime").textContent = "🕕 --:--";
-        document.getElementById("heroPlace").textContent = "📍 Maracay, VE";
-      }
-      const confirmed = state.runners.filter(r => r.confirmed);
-      const avatarsHtml = confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("");
-      document.getElementById("heroAvatars").innerHTML = `
-        <div style="display:flex; align-items:center;">${avatarsHtml}</div>
-        <span style="font-size:13px; color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>
-      `;
-    }
-
-    function renderStats() {
-      document.getElementById("statMembers").textContent = state.runners.length;
-      document.getElementById("statWorkouts").textContent = state.workouts.length;
-      document.getElementById("statRaces").textContent = state.races.length;
-    }
-
-    function renderWorkouts() {
-      const el = document.getElementById("workoutsList");
-      if (state.workouts.length === 0) {
-        el.innerHTML = `<div class="empty-state"><span class="emoji">🗓️</span>No hay entrenos programados.</div>`;
-        return;
-      }
-      el.innerHTML = state.workouts.map(w => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-            <strong>${w.date}</strong>
-            <div class="action-row">
-              <span class="badge badge-orange">${w.type}</span>
-              <button class="btn btn-secondary btn-sm" onclick="editWorkout('${w.id}')" title="Editar">✎</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteWorkout('${w.id}')" title="Eliminar">🗑️</button>
-            </div>
-          </div>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">${w.desc}</p>
-          <div style="font-size:12px; color:#cbd5e1;">🕕 ${w.time} • 📍 ${w.place}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderRanking() {
-      const el = document.getElementById("rankingList");
-      const list = [...state.runners].sort((a, b) => {
-        const aTime = a.bestTimeMs ?? a.lastTimeMs ?? Infinity;
-        const bTime = b.bestTimeMs ?? b.lastTimeMs ?? Infinity;
-        if (aTime !== bTime) return aTime - bTime;
-        return (a.joinedAt || 0) - (b.joinedAt || 0);
-      });
-
-      if (list.length === 0) {
-        el.innerHTML = `<div class="empty-state"><span class="emoji">🏆</span>Aún no hay runners registrados.</div>`;
-        return;
-      }
-
-      el.innerHTML = list.map((r, i) => {
-        const pos = i + 1;
-        const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
-        const timeMs = r.bestTimeMs ?? r.lastTimeMs;
-        return `
-          <div class="card">
-            <div class="runner-row">
-              <div class="rank-num ${posClass}">#${pos}</div>
-              ${renderAvatar(r)}
-              <div class="runner-info">
-                <div class="runner-name">
-                  <span>${r.name}</span>
-                  ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
-                </div>
-                <div class="runner-meta">Runner ${r.ig ? "• " + r.ig : ""}</div>
-                <div class="runner-times">
-                  <span class="time-pill ${timeMs ? 'highlight' : ''}">Tiempo: ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
-                  <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
-                </div>
-              </div>
-              <div class="action-row">
-                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="Editar Foto y Avatar">✎</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="Eliminar">🗑️</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderRaces() {
-      const el = document.getElementById("racesList");
-      if (state.races.length === 0) {
-        el.innerHTML = `
-          <div class="empty-state">
-            <span class="emoji">🏁</span>
-            <strong style="color:var(--text); display:block; margin-bottom:4px;">Sin carreras registradas</strong>
-            <span>Usa el botón <strong>+ Agregar</strong> para publicar la próxima competencia del club.</span>
-          </div>`;
-        return;
-      }
-      el.innerHTML = state.races.map(r => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-            <div>
-              <strong style="font-size:15px;">${r.name}</strong>
-              <div style="font-size:12px; color:var(--orange); font-weight:700; margin:4px 0;">📅 ${r.date} • ${r.dist}</div>
-              <div style="font-size:12px; color:var(--muted);">📍 ${r.place}</div>
-            </div>
-            <div class="action-row">
-              <button class="btn btn-secondary btn-sm" onclick="editRace('${r.id}')" title="Editar">✎</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteRace('${r.id}')" title="Eliminar">🗑️</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderTimerSelect() {
-      const sel = document.getElementById("timerRunner");
-      const current = sel.value;
-      sel.innerHTML = state.runners.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-      if (current && state.runners.some(r => r.id === current)) sel.value = current;
-    }
-
-    function renderActivities() {
-      const el = document.getElementById("activitiesList");
-      if (state.activities.length === 0) {
-        el.innerHTML = `<div class="empty-state"><span class="emoji">📡</span>Aún no hay actividades grabadas con GPS.</div>`;
-        return;
-      }
-      el.innerHTML = state.activities.map(a => {
-        const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
-        return `
-          <div class="card">
-            <div class="runner-row">
-              ${renderAvatar(runner)}
-              <div class="runner-info">
-                <div class="runner-name">
-                  <span>${a.runnerName}</span>
-                  <span class="badge badge-blue" style="font-size:10px;">${a.distanceKm.toFixed(2)} km</span>
-                </div>
-                <div class="runner-meta">🔒 GPS • ${a.pace} • ${a.date}</div>
-              </div>
-              <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-                <div style="font-weight:900; font-size:15px; color:var(--green); font-variant-numeric:tabular-nums;">
-                  ${formatTime(a.durationMs)}
-                </div>
-                <button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderAll() {
-      renderHero();
-      renderStats();
-      renderWorkouts();
-      renderRanking();
-      renderRaces();
-      renderTimerSelect();
-      renderActivities();
-    }
-
-    renderAll();
-    initFloatingAvatars();
-  </script>
-</body>
-</html>
+    let myRunnerId = localStorage.get
