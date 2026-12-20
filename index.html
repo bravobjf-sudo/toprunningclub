@@ -105,8 +105,14 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 35;
+      z-index: 5;
       overflow: hidden;
+      opacity: 0.72;
+    }
+
+    main.container {
+      position: relative;
+      z-index: 10;
     }
 
     .floating-runner {
@@ -376,8 +382,9 @@
       gap: 6px;
     }
 
-    .quick-card strong { font-size: 14px; }
-    .quick-card span { font-size: 11px; color: var(--muted); }
+    .quick-card .quick-ico { font-size: 22px; line-height: 1.1; }
+    .quick-card strong { font-size: 14px; line-height: 1.25; }
+    .quick-card .quick-sub { font-size: 11px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
 
     .card {
       background: var(--surface);
@@ -874,24 +881,24 @@
       </div>
       <div class="quick-grid">
         <div class="quick-card" onclick="switchView('cronometro')">
-          <span style="font-size:22px;">📡</span>
+          <span class="quick-ico">📡</span>
           <strong>Correr con GPS</strong>
-          <span>Distancia, ritmo y splits</span>
+          <span class="quick-sub">Distancia, ritmo y splits</span>
         </div>
         <div class="quick-card" id="quickCreateProfile" onclick="hasRegisteredProfile() ? editRunner(myRunnerId) : openNewRunnerModal()">
-          <span style="font-size:22px;">🏃</span>
+          <span class="quick-ico">🏃</span>
           <strong>Foto y Avatar</strong>
-          <span>Crea tu perfil completo</span>
+          <span class="quick-sub">Crea tu perfil completo</span>
         </div>
         <div class="quick-card" onclick="openNewWorkoutModal()">
-          <span style="font-size:22px;">🗓️</span>
+          <span class="quick-ico">🗓️</span>
           <strong>Nuevo Entreno</strong>
-          <span>Agenda una salida</span>
+          <span class="quick-sub">Agenda una salida</span>
         </div>
         <div class="quick-card" onclick="openNewRaceModal()">
-          <span style="font-size:22px;">🏁</span>
+          <span class="quick-ico">🏁</span>
           <strong>Agregar Carrera</strong>
-          <span>Publica competencia</span>
+          <span class="quick-sub">Publica competencia</span>
         </div>
       </div>
       <p style="font-size:11px; color:var(--muted); text-align:center;">
@@ -1307,24 +1314,32 @@
       return JSON.parse(JSON.stringify(defaultState));
     }
 
-    function saveState() {
+    async function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         showToast("Memoria llena. Usa una foto más pequeña.");
       }
-      fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
-        method: "POST",
-        headers: {
-          ...sbHeaders,
-          "Prefer": "resolution=merge-duplicates,return=minimal"
-        },
-        body: JSON.stringify([{
-          id: TRC_STATE_ROW_ID,
-          data: state,
-          updated_at: new Date().toISOString()
-        }])
-      }).catch(err => console.warn("Error guardando en Supabase:", err));
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            ...sbHeaders,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{
+            id: TRC_STATE_ROW_ID,
+            data: state,
+            updated_at: new Date().toISOString()
+          }])
+        });
+        if (!res.ok) {
+          console.warn("Error HTTP guardando en Supabase:", res.status);
+          showToast("⚠️ Error sincronizando con la nube (" + res.status + ")");
+        }
+      } catch (err) {
+        console.warn("Error guardando en Supabase:", err);
+      }
     }
 
     async function loadSharedState() {
@@ -2597,8 +2612,10 @@
       const quickCard = document.getElementById("quickCreateProfile");
       if (btnRanking) btnRanking.style.display = registered ? "none" : "inline-flex";
       if (quickCard) {
-        quickCard.querySelector("strong").textContent = registered ? "Editar Mi Perfil" : "Foto y Avatar";
-        quickCard.querySelector("span").textContent = registered ? "Usa tu cédula como PIN" : "Crea tu perfil con cédula";
+        const strongEl = quickCard.querySelector("strong");
+        const subEl = quickCard.querySelector(".quick-sub");
+        if (strongEl) strongEl.textContent = registered ? "Editar Mi Perfil" : "Foto y Avatar";
+        if (subEl) subEl.textContent = registered ? "Usa tu cédula como PIN" : "Crea tu perfil con cédula";
       }
     }
 
