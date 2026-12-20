@@ -1,226 +1,2656 @@
-<!DOCTYPE html
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Top Running Club | Made For Running Time</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f1626;
+      --surface-2: #161f35;
+      --border: #23304d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #00a8ff;
+      --orange: #ff6b00;
+      --red: #ff2e4c;
+      --green: #10b981;
+      --radius: 16px;
+    }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  padding-bottom: 92px;
-  line-height: 1.4;
-  overflow-x: hidden;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(7, 11, 20, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
 
-.brand {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-}
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-.brand-logo-img {
-  height: 46px;
-  width: auto;
-  max-width: 100%;
-  border-radius: 10px;
-  object-fit: contain;
-  display: block;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
 
-.location-pill {
-  font-size: 11px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  padding: 5px 10px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 10px;
+      object-fit: contain;
+      display: block;
+    }
 
-.container {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 16px;
-}
+    .location-pill {
+      font-size: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
-.view {
-  display: none;
-  animation: fadeIn 0.2s ease;
-}
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
 
-.view.active {
-  display: block;
-}
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    .view.active {
+      display: block;
+    }
 
-#floating-stage {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  overflow: hidden;
-  opacity: 0.72;
-}
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-main.container {
-  position: relative;
-  z-index: 10;
-}
+    #floating-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+      opacity: 0.72;
+    }
 
-.floating-runner {
-  position: fixed;
-  width: 104px;
-  height: 106px;
-  pointer-events: auto;
-  touch-action: none;
-  user-select: none;
-  cursor: grab;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
-  transition: transform 0.08s ease;
-}
+    main.container {
+      position: relative;
+      z-index: 10;
+    }
 
-.floating-runner:active {
-  cursor: grabbing;
-  transform: scale(1.08);
-}
+    .floating-runner {
+      position: fixed;
+      width: 104px;
+      height: 106px;
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
+      transition: transform 0.08s ease;
+    }
 
-.floating-runner .runner-body {
-  width: 104px;
-  height: 88px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .floating-runner:active {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
 
-.floating-runner .runner-body svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
+    .floating-runner .runner-body {
+      width: 104px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.floating-runner .runner-tag {
-  margin-top: -4px;
-  background: rgba(7, 11, 20, 0.92);
-  border: 1px solid var(--border);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 1px 6px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
+    .floating-runner .runner-body svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
-.floating-runner.is-jf .runner-tag {
-  border-color: var(--orange);
-  color: #fdba74;
-}
+    .floating-runner .runner-tag {
+      margin-top: -4px;
+      background: rgba(7, 11, 20, 0.92);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-.hero-card {
-  background: linear-gradient(145deg, #101d36 0%, #0d1322 100%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 16px;
-}
+    .floating-runner.is-jf .runner-tag {
+      border-color: var(--orange);
+      color: #fdba74;
+    }
 
-.vet-clock-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(7, 11, 20, 0.72);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px 12px;
-  margin: 10px 0 6px;
-  flex-wrap: wrap;
-}
+    .hero-card {
+      background: linear-gradient(145deg, #101d36 0%, #0d1322 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
 
-.vet-date {
-  font-size: 12px;
-  color: #cbd5e1;
-  font-weight: 700;
-}
+    .vet-clock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 10px 0 6px;
+      flex-wrap: wrap;
+    }
 
-.vet-time {
-  font-size: 13px;
-  color: var(--blue);
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-}
+    .vet-date {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
 
-.hero-type-tag {
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(0, 168, 255, 0.14);
-  color: var(--blue);
-  border: 1px solid rgba(0, 168, 255, 0.35);
-  display: inline-block;
-  margin-bottom: 6px;
-}
+    .vet-time {
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
 
-.hero-type-tag.race {
-  background: rgba(255, 46, 76, 0.16);
-  color: #fda4af;
-  border-color: rgba(255, 46, 76, 0.45);
-}
+    .hero-type-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 168, 255, 0.14);
+      color: var(--blue);
+      border: 1px solid rgba(0, 168, 255, 0.35);
+      display: inline-block;
+      margin-bottom: 6px;
+    }
 
-.hero-card::before {
-  content: "";
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.28), transparent 70%);
-  pointer-events: none;
-}
+    .hero-type-tag.race {
+      background: rgba(255, 46, 76, 0.16);
+      color: #fda4af;
+      border-color: rgba(255, 46, 76, 0.45);
+    }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  text-transform: uppercase;
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-blue { background: rgba(0, 168, 255, 0.15); color: var(--blue); border: 1px solid rgba(0, 168, 255, 0.35); }
+    .badge-orange { background: rgba(255, 107, 0, 0.15); color: var(--orange); border: 1px solid rgba(255, 107, 0, 0.35); }
+    .badge-red { background: rgba(255, 46, 76, 0.15); color: var(--red); border: 1px solid rgba(255, 46, 76, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 10px 0 4px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--blue), #0077ff);
+      color: #fff;
+      width: 100%;
+    }
+    .btn-orange {
+      background: linear-gradient(90deg, var(--orange), var(--red));
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: rgba(255, 46, 76, 0.15);
+      color: var(--red);
+      border: 1px solid rgba(255, 46, 76, 0.4);
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quick-card .quick-ico { font-size: 22px; line-height: 1.1; }
+    .quick-card strong { font-size: 14px; line-height: 1.25; }
+    .quick-card .quick-sub { font-size: 11px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state .emoji {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+    }
+
+    .avatar img, .avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-sm {
+      width: 28px;
+      height: 28px;
+      font-size: 11px;
+      margin-left: -6px;
+      border: 2px solid var(--bg);
+    }
+    .avatar-sm:first-child { margin-left: 0; }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .dual-avatar-box {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dual-avatar-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dual-avatar-title.orange {
+      color: var(--orange);
+    }
+
+    .avatar-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-picker-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px dashed var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 24px;
+      color: var(--blue);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .avatar-picker-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fullbody-preview-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(0, 168, 255, 0.14), rgba(7, 11, 20, 0.85));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .fullbody-preview {
+      width: 120px;
+      height: 110px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fullbody-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cartoon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .timer-card {
+      background: linear-gradient(160deg, #0f1b33, #090e1a);
+      border: 1px solid var(--blue);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 30px rgba(0, 168, 255, 0.12);
+    }
+
+    .gps-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .gps-status.ok {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .gps-status.err {
+      color: var(--red);
+      border-color: rgba(255, 46, 76, 0.45);
+      background: rgba(255, 46, 76, 0.12);
+    }
+
+    .timer-display {
+      font-size: 46px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      margin: 8px 0 4px;
+      background: linear-gradient(90deg, #fff, var(--blue), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gps-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .metric-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+    }
+
+    .metric-val.blue { color: var(--blue); }
+    .metric-val.orange { color: var(--orange); }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .splits-box {
+      text-align: left;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: none;
+    }
+
+    .splits-box.visible { display: block; }
+
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .runner-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-num {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--orange);
+      min-width: 26px;
+      text-align: center;
+    }
+
+    .rank-num.top1 { color: #fbbf24; font-size: 17px; }
+    .rank-num.top2 { color: #cbd5e1; font-size: 16px; }
+    .rank-num.top3 { color: #f97316; font-size: 16px; }
+
+    .runner-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .runner-name {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .runner-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .runner-times {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .time-pill {
+      font-size: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .time-pill.highlight {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: var(--green);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px 16px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico { font-size: 18px; }
+    .nav-btn.active { color: var(--blue); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px 18px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 { font-size: 17px; font-weight: 800; }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <img src="banner.jpg" alt="Top Running Club - Made For Running Time" class="brand-logo-img" />
+    </div>
+    <div class="location-pill">Maracay, VE 🇻🇪</div>
+  </header>
+
+  <div id="toast" class="toast">Acción realizada</div>
+
+  <div id="floating-stage"></div>
+
+  <main class="container">
+
+    <section id="view-inicio" class="view active">
+      <div class="hero-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-blue">100% Gratis • Sin fines de lucro</span>
+          <span class="badge badge-orange" id="heroBadgeKind">Próxima Salida</span>
+        </div>
+        <div class="vet-clock-bar">
+          <span class="vet-date" id="vetCalendar">📅 Hora Legal VE</span>
+          <span class="vet-time" id="vetClock">--:--:-- VET</span>
+        </div>
+        <div id="heroTypeTag" class="hero-type-tag">Entreno</div>
+        <div class="hero-title" id="heroTitle">Cargando...</div>
+        <div class="hero-sub" id="heroDesc">Velocidad • Series de pista y técnica de carrera</div>
+        <div class="meta-row">
+          <span id="heroTime">🕕 06:00 AM</span>
+          <span id="heroPlace">📍 Torre Sindoni</span>
+        </div>
+        <div class="avatar-row" id="heroAvatars"></div>
+        <button class="btn btn-primary" onclick="confirmarAsistencia()">✅ Confirmar Asistencia</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statMembers">0</div>
+          <div class="stat-label">Runners</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statWorkouts" style="color:var(--orange)">0</div>
+          <div class="stat-label">Entrenos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statRaces" style="color:var(--red)">0</div>
+          <div class="stat-label">Carreras</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Accesos Rápidos</h2>
+      </div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="switchView('cronometro')">
+          <span class="quick-ico">📡</span>
+          <strong>Correr con GPS</strong>
+          <span class="quick-sub">Distancia, ritmo y splits</span>
+        </div>
+        <div class="quick-card" id="quickCreateProfile" onclick="hasRegisteredProfile() ? editRunner(myRunnerId) : openNewRunnerModal()">
+          <span class="quick-ico">🏃</span>
+          <strong>Foto y Avatar</strong>
+          <span class="quick-sub">Crea tu perfil completo</span>
+        </div>
+        <div class="quick-card" onclick="openNewWorkoutModal()">
+          <span class="quick-ico">🗓️</span>
+          <strong>Nuevo Entreno</strong>
+          <span class="quick-sub">Agenda una salida</span>
+        </div>
+        <div class="quick-card" onclick="openNewRaceModal()">
+          <span class="quick-ico">🏁</span>
+          <strong>Agregar Carrera</strong>
+          <span class="quick-sub">Publica competencia</span>
+        </div>
+      </div>
+      <p style="font-size:11px; color:var(--muted); text-align:center;">
+        Tip: Toca y arrastra los corredores de cuerpo completo que se mueven por la pantalla.
+      </p>
+    </section>
+
+    <section id="view-cronometro" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Cronómetro GPS</h2>
+          <p>Mide distancia real y ritmo (min/km)</p>
+        </div>
+        <span class="badge badge-green">🔒 Verificado</span>
+      </div>
+
+      <div class="timer-card">
+        <div id="gpsStatus" class="gps-status">📡 GPS en espera</div>
+
+        <div class="form-group" style="text-align:left;">
+          <label>Runner</label>
+          <select id="timerRunner"></select>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+        <div class="gps-metrics">
+          <div class="metric-box">
+            <div class="metric-val blue" id="distanceDisplay">0.00 km</div>
+            <div class="metric-lbl">Distancia GPS</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val orange" id="paceDisplay">--:-- /km</div>
+            <div class="metric-lbl">Ritmo Promedio</div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="btnStartPause" class="btn btn-primary" onclick="toggleTimer()">▶ Iniciar GPS</button>
+          <button class="btn btn-secondary" onclick="resetTimer()">↺ Reiniciar</button>
+        </div>
+        <button id="btnFinishSave" class="btn btn-orange" style="width:100%; margin-top:10px;" onclick="finishAndSaveActivity()" disabled>
+          💾 Finalizar y Guardar en Ranking
+        </button>
+
+        <div id="splitsBox" class="splits-box">
+          <div style="font-size:12px; font-weight:800; color:var(--blue); margin-bottom:6px;">Parciales por kilómetro (Splits)</div>
+          <div id="splitsList"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Historial Verificado</h2>
+      </div>
+      <div id="activitiesList"></div>
+    </section>
+
+    <section id="view-entrenos" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Entrenos</h2>
+          <p>Calendario semanal del club</p>
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openNewWorkoutModal()">+ Nuevo</button>
+      </div>
+      <div id="workoutsList"></div>
+    </section>
+
+    <section id="view-ranking" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Ranking General</h2>
+          <p>Cada corredor edita o elimina solo su propio perfil</p>
+        </div>
+        <button id="btnAddProfileRanking" class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">+ Perfil</button>
+      </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-gender-filter="ALL" onclick="setRankingGenderFilter('ALL')">Todos</button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="M" onclick="setRankingGenderFilter('M')">👨 Masculino</button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="F" onclick="setRankingGenderFilter('F')">👩 Femenino</button>
+      </div>
+      <div id="rankingList"></div>
+    </section>
+
+    <section id="view-carreras" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Carreras</h2>
+          <p>Competencias para ir en bloque</p>
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="openNewRaceModal()">+ Agregar</button>
+      </div>
+      <div id="racesList"></div>
+    </section>
+
+    <div class="footer-note">Top Running Club • Maracay, VE • Gratis y sin fines de lucro</div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="inicio" onclick="switchView('inicio')">
+      <span class="ico">🏠</span><span>Inicio</span>
+    </button>
+    <button class="nav-btn" data-view="entrenos" onclick="switchView('entrenos')">
+      <span class="ico">🏃</span><span>Entrenos</span>
+    </button>
+    <button class="nav-btn" data-view="cronometro" onclick="switchView('cronometro')">
+      <span class="ico">📡</span><span>Correr</span>
+    </button>
+    <button class="nav-btn" data-view="ranking" onclick="switchView('ranking')">
+      <span class="ico">🏆</span><span>Ranking</span>
+    </button>
+    <button class="nav-btn" data-view="carreras" onclick="switchView('carreras')">
+      <span class="ico">🏁</span><span>Carreras</span>
+    </button>
+  </nav>
+
+  <div id="modalWorkout" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalWorkout')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalWorkoutTitle">Nuevo Entreno</h3>
+        <button class="close-btn" onclick="closeModal('modalWorkout')">×</button>
+      </div>
+      <form onsubmit="saveWorkout(event)">
+        <input type="hidden" id="wEditId" value="" />
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="text" id="wDate" placeholder="Ej: Jueves 24 de Dic" required />
+        </div>
+        <div class="form-group">
+          <label>Hora</label>
+          <input type="text" id="wTime" placeholder="Ej: 06:00 AM" required />
+        </div>
+        <div class="form-group">
+          <label>Lugar</label>
+          <input type="text" id="wPlace" placeholder="Ej: Torre Sindoni" required />
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="wType">
+            <option value="Velocidad">Velocidad</option>
+            <option value="Fondo">Fondo</option>
+            <option value="Técnico">Técnico</option>
+            <option value="Regenerativo">Regenerativo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="wDesc" rows="2" placeholder="Ej: Series de 400m y técnica" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Entreno</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalRunner" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalRunner')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalRunnerTitle">Crear Perfil (Foto y Avatar)</h3>
+        <button class="close-btn" onclick="closeModal('modalRunner')">×</button>
+      </div>
+      <form onsubmit="saveRunner(event)">
+        <input type="hidden" id="rEditId" value="" />
+        <div class="form-group" id="cedulaGroup">
+          <label>Número de cédula (PIN único)</label>
+          <input type="text" id="rCedula" inputmode="numeric" pattern="[0-9]{6,10}" placeholder="Ej: 28123456" required />
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Solo números (sin puntos). Se usa para bloquear registros duplicados.</div>
+        </div>
+        <div class="form-group" id="passwordGroup">
+          <label>Contraseña privada (aparte de tu cédula)</label>
+          <input type="password" id="rPassword" minlength="4" placeholder="Crea una contraseña privada" required />
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">Mínimo 4 caracteres. Se pedirá junto con tu cédula para ingresar y editar tu perfil.</div>
+        </div>
+
+        <div class="dual-avatar-box">
+          <div class="dual-avatar-title">
+            <span>📸 Foto Real de Perfil</span>
+            <button type="button" id="btnRemovePhoto" class="btn btn-secondary btn-sm" style="display:none; padding:3px 8px; font-size:11px;" onclick="removeTempPhoto()">Quitar</button>
+          </div>
+          <div class="avatar-picker-row">
+            <div class="avatar-picker-circle" id="rPhotoCircle" onclick="document.getElementById('rPhoto').click()">📸</div>
+            <div style="font-size:12px; color:var(--muted);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('rPhoto').click()">Subir / Cambiar foto</button>
+              <div style="margin-top:4px; font-size:11px;">Se guarda junto con tu avatar de cuerpo completo.</div>
+            </div>
+          </div>
+          <input type="file" id="rPhoto" accept="image/*" style="display:none;" onchange="previewPhoto(event)" />
+        </div>
+
+        <div class="dual-avatar-box">
+          <div class="dual-avatar-title orange">
+            <span>🏃 Avatar de Cuerpo Completo (Corredor)</span>
+          </div>
+          <div class="fullbody-preview-wrap">
+            <div class="fullbody-preview" id="cartoonPreview"></div>
+            <div style="font-size:11px; color:var(--muted); line-height:1.45;">
+              Pose de salida explosiva: <strong>gorra, lentes, singlet, reloj GPS, short, medias blancas y zapatos running</strong>.
+            </div>
+          </div>
+
+          <div class="cartoon-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Tono de piel</label>
+              <select id="cSkin" onchange="updateCartoonPreview()">
+                <option value="#f1c27d">Claro cálido</option>
+                <option value="#e0ac69">Trigueño</option>
+                <option value="#b57644" selected>Moreno atlético</option>
+                <option value="#8d5524">Oscuro</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Color de cabello</label>
+              <select id="cHairColor" onchange="updateCartoonPreview()">
+                <option value="#1a1a1a" selected>Negro</option>
+                <option value="#4a2e16">Castaño</option>
+                <option value="#7c3f00">Castaño claro</option>
+                <option value="#d97706">Rubio</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Singlet / Camiseta</label>
+              <select id="cShirt" onchange="updateCartoonPreview()">
+                <option value="#0026e6" selected>Azul eléctrico</option>
+                <option value="#ff6b00">Naranja TRC</option>
+                <option value="#ff2e4c">Rojo velocista</option>
+                <option value="#10b981">Verde neón</option>
+                <option value="#1e293b">Negro pro</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Short running</label>
+              <select id="cShorts" onchange="updateCartoonPreview()">
+                <option value="#0026e6" selected>Azul eléctrico</option>
+                <option value="#0f172a">Negro pro</option>
+                <option value="#475569">Gris deportivo</option>
+                <option value="#dc2626">Rojo</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Zapatos running</label>
+              <select id="cShoes" onchange="updateCartoonPreview()">
+                <option value="#111827" selected>Negro / Blanco</option>
+                <option value="#ff6b00">Naranja Neón</option>
+                <option value="#00a8ff">Azul Carbono</option>
+                <option value="#10b981">Verde Volt</option>
+                <option value="#ff2e4c">Rojo Racing</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Gorra</label>
+              <select id="cCap" onchange="updateCartoonPreview()">
+                <option value="black" selected>Gorra negra</option>
+                <option value="white">Gorra blanca</option>
+                <option value="match">Color camiseta</option>
+                <option value="none">Sin gorra</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Lentes deportivos</label>
+              <select id="cGlasses" onchange="updateCartoonPreview()">
+                <option value="no" selected>Sin lentes</option>
+                <option value="yes">Con lentes</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Reloj GPS</label>
+              <select id="cWatch" onchange="updateCartoonPreview()">
+                <option value="yes" selected>Con reloj GPS</option>
+                <option value="no">Sin reloj</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="rName" placeholder="Ej: José Bravo" required />
+        </div>
+        <div class="form-group">
+          <label>Sexo / Categoría</label>
+          <select id="rGender" required>
+            <option value="M">Masculino (Hombre)</option>
+            <option value="F">Femenino (Mujer)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Instagram (opcional)</label>
+          <input type="text" id="rIg" placeholder="Ej: @jfbravo.run" />
+        </div>
+        <button type="submit" class="btn btn-orange" style="width:100%;">Guardar Perfil (Foto + Avatar)</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalRace" class="modal-backdrop" onclick="if(event.target===this) closeModal('modalRace')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalRaceTitle">Agregar Carrera</h3>
+        <button class="close-btn" onclick="closeModal('modalRace')">×</button>
+      </div>
+      <form onsubmit="saveRace(event)">
+        <input type="hidden" id="raceEditId" value="" />
+        <div class="form-group">
+          <label>Nombre de la carrera</label>
+          <input type="text" id="raceName" placeholder="Ej: Carrera 10K Maracay" required />
+        </div>
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="text" id="raceDate" placeholder="Ej: 15 de Enero 2027" required />
+        </div>
+        <div class="form-group">
+          <label>Distancias</label>
+          <input type="text" id="raceDist" placeholder="Ej: 5K y 10K" required />
+        </div>
+        <div class="form-group">
+          <label>Lugar</label>
+          <input type="text" id="racePlace" placeholder="Ej: Parque El Ejército" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar Carrera</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "trc_app_state_v15";
+    const SUPABASE_URL = "https://dzlfnmelddyqveqcfagc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_lgQFPiZhcQL6_Ug7j7whxg_XdnqqhGb";
+    const TRC_STATE_ROW_ID = "main";
+    const sbHeaders = {
+      "apikey": SUPABASE_KEY,
+      "Authorization": `Bearer ${SUPABASE_KEY}`,
+      "Content-Type": "application/json"
+    };
+    const OWNER_KEY = "trc_my_runner_id_v1";
+    const REGISTERED_FLAG_KEY = "trc_registered_v1";
+
+    const defaultState = {
+      runners: [
+        {
+          id: "r1",
+          cedula: "00000000",
+          password: "",
+          name: "JF Bravo",
+          gender: "M",
+          ig: "@jfbravo.run",
+          photo: "",
+          cartoon: {
+            skin: "#b57644",
+            hairColor: "#1a1a1a",
+            shirt: "#0026e6",
+            shorts: "#0026e6",
+            shoes: "#111827",
+            cap: "black",
+            glasses: "no",
+            watch: "yes"
+          },
+          lastTimeMs: null,
+          bestTimeMs: null,
+          totalKm: 0,
+          joinedAt: 1,
+          confirmed: true
+        }
+      ],
+      workouts: [
+        { id: "w1", date: "Martes 22 de Dic", time: "06:00 AM", place: "Torre Sindoni", type: "Velocidad", desc: "Series de pista y técnica de carrera" },
+        { id: "w2", date: "Sábado 26 de Dic", time: "06:30 AM", place: "Parque El Ejército", type: "Fondo", desc: "Rodaje suave aeróbico en grupo" }
+      ],
+      races: [],
+      activities: []
+    };
+
+    let state = loadState();
+    let myRunnerId = localStorage.getItem(OWNER_KEY) || "r1";
+    let rankingGenderFilter = "ALL";
+
+    function normalizeGender(g) {
+      const val = (g || "").toString().trim().toUpperCase();
+      if (val === "F" || val === "FEMENINO" || val === "MUJER") return "F";
+      return "M";
+    }
+
+    function getGenderLabel(g) {
+      return normalizeGender(g) === "F" ? "Femenino" : "Masculino";
+    }
+
+    function setRankingGenderFilter(filter) {
+      rankingGenderFilter = filter;
+      document.querySelectorAll("[data-gender-filter]").forEach(btn => {
+        const active = btn.getAttribute("data-gender-filter") === filter;
+        btn.classList.toggle("btn-primary", active);
+        btn.classList.toggle("btn-secondary", !active);
+      });
+      renderRanking();
+    }
+    localStorage.setItem(OWNER_KEY, myRunnerId);
+    let tempPhotoData = "";
+
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedMs = 0;
+    let running = false;
+    let watchId = null;
+    let lastPos = null;
+    let distanceKm = 0;
+    let nextKmSplit = 1;
+    let lastSplitMs = 0;
+    let kmSplits = [];
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    async function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Memoria llena. Usa una foto más pequeña.");
+      }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+          method: "POST",
+          headers: {
+            ...sbHeaders,
+            "Prefer": "resolution=merge-duplicates,return=minimal"
+          },
+          body: JSON.stringify([{
+            id: TRC_STATE_ROW_ID,
+            data: state,
+            updated_at: new Date().toISOString()
+          }])
+        });
+        if (!res.ok) {
+          console.warn("Error HTTP guardando en Supabase:", res.status);
+          showToast("⚠️ Error sincronizando con la nube (" + res.status + ")");
+        }
+      } catch (err) {
+        console.warn("Error guardando en Supabase:", err);
+      }
+    }
+
+    async function loadSharedState() {
+      let localState = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) localState = JSON.parse(raw);
+      } catch (e) {}
+
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/club_state?id=eq.${TRC_STATE_ROW_ID}&select=data,updated_at`,
+          { headers: sbHeaders, cache: "no-store" }
+        );
+        if (res.ok) {
+          const rows = await res.json();
+          const remoteData = rows && rows[0] && rows[0].data;
+          if (remoteData && Array.isArray(remoteData.runners)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData));
+            return remoteData;
+          }
+          const seed = (localState && Array.isArray(localState.runners)) ? localState : state;
+          await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+            method: "POST",
+            headers: {
+              ...sbHeaders,
+              "Prefer": "resolution=merge-duplicates,return=minimal"
+            },
+            body: JSON.stringify([{
+              id: TRC_STATE_ROW_ID,
+              data: seed,
+              updated_at: new Date().toISOString()
+            }])
+          });
+          return seed;
+        }
+      } catch (err) {
+        console.warn("Sin conexión a Supabase, usando respaldo local:", err);
+      }
+      return (localState && Array.isArray(localState.runners)) ? localState : state;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      const btn = document.querySelector(`.nav-btn[data-view="${name}"]`);
+      if (btn) btn.classList.add("active");
+      document.getElementById("floating-stage").style.display = (name === "inicio") ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function getInitials(name) {
+      return name.split(" ").filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("") || "RC";
+    }
+
+    function buildFullBodySVG(cfg = {}) {
+      const skin = cfg.skin || "#b57644";
+      const hairColor = cfg.hairColor || "#1a1a1a";
+      const shirt = cfg.shirt || "#0026e6";
+      const shorts = cfg.shorts || "#0026e6";
+      const shoes = cfg.shoes || "#111827";
+      const cap = cfg.cap || "black";
+      const glasses = cfg.glasses || "no";
+      const watch = cfg.watch || "yes";
+
+      const capColor = cap === "match" ? shirt : (cap === "white" ? "#e2e8f0" : "#111827");
+      const capSvg = cap !== "none"
+        ? `<g>
+             <path d="M124 49 C129 34, 151 36, 154 53 L130 54 Z" fill="${capColor}"/>
+             <path d="M135 52 L162 59 L136 57 Z" fill="#090d16"/>
+             <path d="M129 47 Q141 42 151 49" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" fill="none"/>
+           </g>`
+        : `<path d="M124 50 C129 36, 148 39, 149 52 Z" fill="${hairColor}"/>`;
+
+      const glassesSvg = glasses === "yes"
+        ? `<g>
+             <rect x="136" y="54" width="11" height="5" rx="2" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" stroke-width="1.3"/>
+             <line x1="133" y1="56" x2="136" y2="56" stroke="#38bdf8" stroke-width="1.2"/>
+           </g>`
+        : "";
+
+      const watchSvg = watch === "yes"
+        ? `<g>
+             <rect x="75" y="43" width="6" height="9" rx="1.5" fill="#0f172a" stroke="#00a8ff" stroke-width="1.2"/>
+             <rect x="76.5" y="45" width="3" height="5" rx="0.6" fill="#38bdf8"/>
+           </g>`
+        : "";
+
+      return `<svg viewBox="0 0 185 160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="trcSkinGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+          </linearGradient>
+          <linearGradient id="trcKitGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="92" cy="148" rx="56" ry="5.5" fill="rgba(0,0,0,0.48)"/>
+        <!-- Back leg (extended drive) -->
+        <path d="M85 95 L56 116 L31 136" stroke="${skin}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M85 95 L56 116 L31 136" stroke="url(#trcSkinGrad)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M43 126 L30 137" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
+        <path d="M21 131 L36 141 L30 147 L16 136 Z" fill="${shoes}"/>
+        <path d="M18 134 L33 144 L30 147 L16 136 Z" fill="#f8fafc"/>
+        <!-- Back arm -->
+        <path d="M108 61 L90 42 L66 47" stroke="${skin}" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="65" cy="47" r="4.5" fill="${skin}"/>
+        ${watchSvg}
+        <!-- Running shorts with contour -->
+        <path d="M80 81 L109 86 L104 108 L84 104 L76 96 Z" fill="${shorts}"/>
+        <path d="M80 81 L109 86 L104 108 L84 104 L76 96 Z" fill="url(#trcKitGrad)"/>
+        <line x1="94" y1="84" x2="92" y2="105" stroke="rgba(0,0,0,0.28)" stroke-width="1.5"/>
+        <!-- Front leg (high knee drive) -->
+        <path d="M97 94 L125 103 L99 119" stroke="${skin}" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M97 94 L125 103 L99 119" stroke="url(#trcSkinGrad)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M111 112 L98 120" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
+        <path d="M90 114 L103 125 L96 131 L84 119 Z" fill="${shoes}"/>
+        <path d="M87 117 L100 128 L96 131 L84 119 Z" fill="#f8fafc"/>
+        <!-- Torso singlet -->
+        <path d="M81 84 C91 65, 108 53, 125 57 L131 69 C116 77, 107 85, 101 93 Z" fill="${shirt}"/>
+        <path d="M81 84 C91 65, 108 53, 125 57 L131 69 C116 77, 107 85, 101 93 Z" fill="url(#trcKitGrad)"/>
+        <!-- Head & features -->
+        <ellipse cx="139" cy="57" rx="11" ry="12.5" transform="rotate(22 139 57)" fill="${skin}"/>
+        <ellipse cx="139" cy="57" rx="11" ry="12.5" transform="rotate(22 139 57)" fill="url(#trcSkinGrad)"/>
+        ${capSvg}
+        ${glassesSvg}
+        <!-- Front arm -->
+        <path d="M124 64 L141 79 L152 58" stroke="${skin}" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="153" cy="57" r="4.5" fill="${skin}"/>
+      </svg>`;
+    }
+
+    function renderAvatar(runner, small = false) {
+      const cls = small ? "avatar avatar-sm" : "avatar";
+      if (runner.photo) {
+        return `<div class="${cls}"><img src="${runner.photo}" alt="${runner.name}" /></div>`;
+      }
+      if (runner.cartoon) {
+        return `<div class="${cls}" style="background:#0f172a;">${buildFullBodySVG(runner.cartoon)}</div>`;
+      }
+      return `<div class="${cls}">${getInitials(runner.name)}</div>`;
+    }
+
+    const floatingActors = [];
+    let floatAnimId = null;
+
+    function getFloatingAvatarConfigs() {
+      const jfRunner = state.runners.find(r =>
+        normalizeName(r.name).includes("jf bravo") ||
+        normalizeName(r.name).includes("jose bravo")
+      );
+      const jfCfg = (jfRunner && jfRunner.cartoon) || {
+        skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes"
+      };
+
+      return [
+        { id: "fl-jf", label: "JF Bravo", isJf: true, svg: buildFullBodySVG(jfCfg) },
+        { id: "fl-leader", label: "Leader", isJf: false, svg: buildFullBodySVG({ skin: "#c68642", shirt: "#ff6b00", shorts: "#0f172a", shoes: "#111827", cap: "black", glasses: "yes", watch: "yes" }) },
+        { id: "fl-ares", label: "Ares", isJf: false, svg: buildFullBodySVG({ skin: "#8d5524", shirt: "#ff2e4c", shorts: "#0f172a", shoes: "#111827", cap: "match", watch: "yes" }) },
+        { id: "fl-jefferson", label: "Jefferson", isJf: false, svg: buildFullBodySVG({ skin: "#e0ac69", shirt: "#10b981", shorts: "#1e293b", shoes: "#111827", cap: "white", watch: "yes" }) },
+        { id: "fl-yosmari", label: "Yosmari", isJf: false, svg: buildFullBodySVG({ skin: "#f1c27d", shirt: "#00a8ff", shorts: "#0f172a", shoes: "#111827", cap: "none", hairColor: "#4a2e16", watch: "yes" }) },
+        { id: "fl-lizz", label: "Lizz", isJf: false, svg: buildFullBodySVG({ skin: "#b57644", shirt: "#f59e0b", shorts: "#1e293b", shoes: "#111827", cap: "none", hairColor: "#1a1a1a", watch: "yes" }) }
+      ];
+    }
+
+    function initFloatingAvatars() {
+      const stage = document.getElementById("floating-stage");
+      stage.innerHTML = "";
+      floatingActors.length = 0;
+
+      const configs = getFloatingAvatarConfigs();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const w = 104;
+      const h = 106;
+
+      configs.forEach((cfg, idx) => {
+        const el = document.createElement("div");
+        el.className = "floating-runner" + (cfg.isJf ? " is-jf" : "");
+        el.style.width = w + "px";
+        el.style.height = h + "px";
+        el.innerHTML = `
+          <div class="runner-body" style="width:${w}px; height:88px;">${cfg.svg}</div>
+          ${cfg.label ? `<div class="runner-tag">${cfg.label}</div>` : ""}
+        `;
+        stage.appendChild(el);
+
+        const startX = Math.max(8, Math.min(vw - w - 8, 12 + (idx % 3) * (vw / 3.15)));
+        const startY = Math.max(76, Math.min(vh - 190, 110 + Math.floor(idx / 3) * 210));
+
+        const actor = {
+          el,
+          x: startX,
+          y: startY,
+          vx: (idx % 2 === 0 ? 0.65 : -0.65),
+          vy: (idx % 2 === 0 ? 0.3 : -0.35),
+          w, h,
+          dragging: false,
+          offsetX: 0,
+          offsetY: 0
+        };
+
+        const onStart = (clientX, clientY) => {
+          actor.dragging = true;
+          actor.offsetX = clientX - actor.x;
+          actor.offsetY = clientY - actor.y;
+        };
+
+        const onMove = (clientX, clientY) => {
+          if (!actor.dragging) return;
+          const maxX = window.innerWidth - actor.w;
+          const maxY = window.innerHeight - 92 - 20;
+          actor.x = Math.max(0, Math.min(maxX, clientX - actor.offsetX));
+          actor.y = Math.max(66, Math.min(maxY, clientY - actor.offsetY));
+          el.style.left = actor.x + "px";
+          el.style.top = actor.y + "px";
+        };
+
+        const onEnd = () => { actor.dragging = false; };
+
+        el.addEventListener("touchstart", (e) => {
+          const t = e.touches[0];
+          onStart(t.clientX, t.clientY);
+        }, { passive: true });
+        el.addEventListener("touchmove", (e) => {
+          const t = e.touches[0];
+          onMove(t.clientX, t.clientY);
+          e.preventDefault();
+        }, { passive: false });
+        el.addEventListener("touchend", onEnd);
+
+        el.addEventListener("mousedown", (e) => onStart(e.clientX, e.clientY));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+        window.addEventListener("mouseup", onEnd);
+
+        el.style.left = actor.x + "px";
+        el.style.top = actor.y + "px";
+        floatingActors.push(actor);
+      });
+
+      if (floatAnimId) cancelAnimationFrame(floatAnimId);
+      const step = () => {
+        const maxX = window.innerWidth - w;
+        const maxY = window.innerHeight - h - 84;
+        for (const a of floatingActors) {
+          if (!a.dragging) {
+            a.x += a.vx;
+            a.y += a.vy;
+            if (a.x <= 0 || a.x >= maxX) {
+              a.vx *= -1;
+              a.x = Math.max(0, Math.min(maxX, a.x));
+            }
+            if (a.y <= 66 || a.y >= maxY) {
+              a.vy *= -1;
+              a.y = Math.max(66, Math.min(maxY, a.y));
+            }
+            a.el.style.left = a.x + "px";
+            a.el.style.top = a.y + "px";
+          }
+        }
+        floatAnimId = requestAnimationFrame(step);
+      };
+      floatAnimId = requestAnimationFrame(step);
+    }
+
+    function formatTime(ms) {
+      if (!ms && ms !== 0) return "--:--:--";
+      const totalSec = Math.floor(ms / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function formatCompactTime(ms) {
+      if (!ms) return "--:--";
+      const totalSec = Math.floor(ms / 1000);
+      const h = Math.floor(totalSec / 3600);
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+    }
+
+    function formatPace(ms, km) {
+      if (km < 0.02 || ms < 1000) return "--:-- /km";
+      const paceSec = (ms / 1000) / km;
+      if (paceSec > 1800) return "--:-- /km";
+      const m = Math.floor(paceSec / 60);
+      const s = String(Math.floor(paceSec % 60)).padStart(2, "0");
+      return `${m}:${s} /km`;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function setGpsStatus(text, type = "") {
+      const el = document.getElementById("gpsStatus");
+      el.textContent = text;
+      el.className = "gps-status" + (type ? " " + type : "");
+    }
+
+    function startGpsTracking() {
+      if (!("geolocation" in navigator)) {
+        setGpsStatus("❌ GPS no disponible en este navegador", "err");
+        return;
+      }
+      setGpsStatus("📡 Buscando señal GPS...", "");
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const { latitude, longitude, accuracy } = pos.coords;
+          if (accuracy > 45) {
+            setGpsStatus(`📡 Señal débil (±${Math.round(accuracy)}m)`, "");
+            return;
+          }
+          setGpsStatus(`✅ GPS conectado (±${Math.round(accuracy)}m)`, "ok");
+
+          if (lastPos) {
+            const deltaKm = haversineKm(lastPos.lat, lastPos.lon, latitude, longitude);
+            if (deltaKm >= 0.003 && deltaKm < 0.15) {
+              distanceKm += deltaKm;
+              const currentMs = elapsedMs + (running ? Date.now() - startTime : 0);
+
+              while (distanceKm >= nextKmSplit) {
+                const splitMs = currentMs - lastSplitMs;
+                kmSplits.push({ km: nextKmSplit, splitMs, totalMs: currentMs });
+                lastSplitMs = currentMs;
+                nextKmSplit++;
+                renderSplits();
+                showToast(`🔔 Km ${kmSplits[kmSplits.length - 1].km}: ${formatCompactTime(splitMs)}`);
+              }
+              updateTimerUI();
+            }
+          }
+          lastPos = { lat: latitude, lon: longitude };
+        },
+        () => {
+          setGpsStatus("❌ Activa el permiso de ubicación en tu teléfono", "err");
+        },
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+      );
+    }
+
+    function stopGpsTracking() {
+      if (watchId !== null) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      lastPos = null;
+    }
+
+    function renderSplits() {
+      const box = document.getElementById("splitsBox");
+      const list = document.getElementById("splitsList");
+      if (kmSplits.length === 0) {
+        box.classList.remove("visible");
+        list.innerHTML = "";
+        return;
+      }
+      box.classList.add("visible");
+      list.innerHTML = kmSplits.map(s => `
+        <div class="split-row">
+          <span><strong>Km ${s.km}</strong></span>
+          <span style="color:var(--orange); font-weight:700;">${formatCompactTime(s.splitMs)} /km</span>
+          <span style="color:var(--muted);">Total: ${formatTime(s.totalMs)}</span>
+        </div>
+      `).join("");
+    }
+
+    function updateTimerUI() {
+      const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
+      document.getElementById("timerDisplay").textContent = formatTime(totalMs);
+      document.getElementById("distanceDisplay").textContent = `${distanceKm.toFixed(2)} km`;
+      document.getElementById("paceDisplay").textContent = formatPace(totalMs, distanceKm);
+      document.getElementById("btnFinishSave").disabled = totalMs < 1000;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("btnStartPause");
+      if (!running) {
+        running = true;
+        startTime = Date.now();
+        timerInterval = setInterval(updateTimerUI, 250);
+        startGpsTracking();
+        btn.textContent = "⏸ Pausar";
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-danger");
+      } else {
+        running = false;
+        elapsedMs += Date.now() - startTime;
+        clearInterval(timerInterval);
+        stopGpsTracking();
+        setGpsStatus("⏸ GPS en pausa", "");
+        btn.textContent = "▶ Reanudar";
+        btn.classList.remove("btn-danger");
+        btn.classList.add("btn-primary");
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      running = false;
+      clearInterval(timerInterval);
+      stopGpsTracking();
+      elapsedMs = 0;
+      distanceKm = 0;
+      nextKmSplit = 1;
+      lastSplitMs = 0;
+      kmSplits = [];
+      renderSplits();
+      setGpsStatus("📡 GPS en espera", "");
+      const btn = document.getElementById("btnStartPause");
+      btn.textContent = "▶ Iniciar GPS";
+      btn.classList.remove("btn-danger");
+      btn.classList.add("btn-primary");
+      updateTimerUI();
+    }
+
+    function finishAndSaveActivity() {
+      if (running) toggleTimer();
+      const totalMs = elapsedMs;
+      if (totalMs < 1000) return;
+
+      const runnerId = document.getElementById("timerRunner").value;
+      const runner = state.runners.find(r => r.id === runnerId);
+      if (!runner) {
+        showToast("Crea tu perfil primero");
+        return;
+      }
+
+      runner.totalKm = (runner.totalKm || 0) + distanceKm;
+      runner.lastTimeMs = totalMs;
+      if (!runner.bestTimeMs || totalMs < runner.bestTimeMs) {
+        runner.bestTimeMs = totalMs;
+      }
+
+      const paceStr = formatPace(totalMs, distanceKm);
+      state.activities.unshift({
+        id: "a" + Date.now(),
+        runnerId: runner.id,
+        runnerName: runner.name,
+        distanceKm: Number(distanceKm.toFixed(2)),
+        pace: paceStr,
+        durationMs: totalMs,
+        splits: kmSplits.slice(),
+        date: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
+      });
+
+      resetTimer();
+      saveState();
+      renderAll();
+      showToast("✅ Tiempo guardado en el Ranking");
+    }
+
+    function confirmarAsistencia() {
+      const me = state.runners.find(r => r.id === myRunnerId) || state.runners[0];
+      if (!me) {
+        openNewRunnerModal();
+        return;
+      }
+      me.confirmed = true;
+      saveState();
+      renderAll();
+      showToast("✅ Asistencia confirmada");
+    }
+
+    function getCartoonConfigFromUI() {
+      return {
+        skin: document.getElementById("cSkin").value,
+        hairColor: document.getElementById("cHairColor").value,
+        shirt: document.getElementById("cShirt").value,
+        shorts: document.getElementById("cShorts").value,
+        shoes: document.getElementById("cShoes").value,
+        cap: document.getElementById("cCap").value,
+        glasses: document.getElementById("cGlasses").value,
+        watch: document.getElementById("cWatch").value
+      };
+    }
+
+    function updateCartoonPreview() {
+      document.getElementById("cartoonPreview").innerHTML = buildFullBodySVG(getCartoonConfigFromUI());
+    }
+
+    function updateModalPhotoPreview() {
+      const circle = document.getElementById("rPhotoCircle");
+      const removeBtn = document.getElementById("btnRemovePhoto");
+      if (tempPhotoData) {
+        circle.innerHTML = `<img src="${tempPhotoData}" alt="Foto" />`;
+        removeBtn.style.display = "inline-flex";
+      } else {
+        circle.innerHTML = "📸";
+        removeBtn.style.display = "none";
+      }
+    }
+
+    function removeTempPhoto() {
+      tempPhotoData = "";
+      document.getElementById("rPhoto").value = "";
+      updateModalPhotoPreview();
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const size = 200;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          tempPhotoData = canvas.toDataURL("image/jpeg", 0.78);
+          updateModalPhotoPreview();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function hasRegisteredProfile() {
+      return localStorage.getItem(REGISTERED_FLAG_KEY) === "1" &&
+        state.runners.some(r => r.id === myRunnerId);
+    }
+
+    function openNewRunnerModal() {
+      if (hasRegisteredProfile()) {
+        showToast("🔒 Ya registraste tu perfil. Edítalo con tu cédula/PIN.");
+        editRunner(myRunnerId);
+        return;
+      }
+      document.getElementById("modalRunnerTitle").textContent = "Crear Perfil (Cédula como PIN)";
+      document.getElementById("rEditId").value = "";
+      document.getElementById("cedulaGroup").style.display = "block";
+      document.getElementById("rCedula").value = "";
+      document.getElementById("rCedula").disabled = false;
+      document.getElementById("passwordGroup").style.display = "block";
+      document.getElementById("rPassword").value = "";
+      document.getElementById("rPassword").required = true;
+      document.getElementById("rName").value = "";
+      document.getElementById("rGender").value = "M";
+      document.getElementById("rIg").value = "";
+      document.getElementById("rPhoto").value = "";
+      tempPhotoData = "";
+      updateModalPhotoPreview();
+      updateCartoonPreview();
+      openModal("modalRunner");
+    }
+
+    function editRunner(id) {
+      const isOwner = id === myRunnerId;
+      const isAdmin = isAdminModerator();
+      if (!isOwner && !isAdmin) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
+        return;
+      }
+      const r = state.runners.find(x => x.id === id);
+      if (!r) return;
+      if (isOwner) {
+        const pinInput = prompt("1/2 - Ingresa tu número de cédula (PIN):");
+        if (pinInput === null) return;
+        const cleanPin = pinInput.replace(/\D/g, "");
+        if (r.cedula && cleanPin !== r.cedula) {
+          showToast("❌ Cédula/PIN incorrecto");
+          return;
+        }
+        if (r.password) {
+          const passInput = prompt("2/2 - Ingresa tu contraseña privada:");
+          if (passInput === null) return;
+          if (passInput !== r.password) {
+            showToast("❌ Contraseña privada incorrecta");
+            return;
+          }
+        }
+      }
+      document.getElementById("modalRunnerTitle").textContent = isOwner ? "Editar Mi Perfil" : `Editar Perfil (${r.name})`;
+      document.getElementById("rEditId").value = r.id;
+      document.getElementById("cedulaGroup").style.display = "none";
+      document.getElementById("rCedula").value = r.cedula || "";
+      document.getElementById("passwordGroup").style.display = "block";
+      document.getElementById("rPassword").value = r.password || "";
+      document.getElementById("rPassword").required = false;
+      document.getElementById("rName").value = r.name;
+      document.getElementById("rGender").value = normalizeGender(r.gender);
+      document.getElementById("rIg").value = r.ig || "";
+      document.getElementById("rPhoto").value = "";
+      tempPhotoData = r.photo || "";
+      updateModalPhotoPreview();
+
+      const c = r.cartoon || {};
+      document.getElementById("cSkin").value = c.skin || "#b57644";
+      document.getElementById("cHairColor").value = c.hairColor || "#1a1a1a";
+      document.getElementById("cShirt").value = c.shirt || "#0026e6";
+      document.getElementById("cShorts").value = c.shorts || "#0026e6";
+      document.getElementById("cShoes").value = c.shoes || "#111827";
+      document.getElementById("cCap").value = c.cap || "black";
+      document.getElementById("cGlasses").value = c.glasses || "no";
+      document.getElementById("cWatch").value = c.watch || "yes";
+      updateCartoonPreview();
+
+      openModal("modalRunner");
+    }
+
+    function saveRunner(e) {
+      e.preventDefault();
+      const editId = document.getElementById("rEditId").value;
+      const name = document.getElementById("rName").value.trim();
+      const gender = normalizeGender(document.getElementById("rGender").value);
+      const ig = document.getElementById("rIg").value.trim();
+      const cedula = (document.getElementById("rCedula").value || "").replace(/\D/g, "");
+      const password = (document.getElementById("rPassword").value || "").trim();
+      if (!name) return;
+
+      const photo = tempPhotoData;
+      const cartoon = getCartoonConfigFromUI();
+
+      if (editId) {
+        if (editId !== myRunnerId && !isAdminModerator()) {
+          showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
+          return;
+        }
+        const r = state.runners.find(x => x.id === editId);
+        if (r) {
+          r.name = name;
+          r.gender = gender;
+          r.ig = ig;
+          r.photo = photo;
+          r.cartoon = cartoon;
+          if (password) r.password = password;
+        }
+        showToast("✏️ Perfil actualizado");
+      } else {
+        if (hasRegisteredProfile()) {
+          showToast("🔒 Ya creaste tu perfil; no se permiten registros duplicados");
+          closeModal("modalRunner");
+          return;
+        }
+        if (cedula.length < 6) {
+          showToast("Ingresa un número de cédula válido");
+          return;
+        }
+        const duplicate = state.runners.some(r => r.cedula === cedula);
+        if (duplicate) {
+          showToast("⚠️ Esa cédula ya está registrada en el club");
+          return;
+        }
+        if (password.length < 4) {
+          showToast("La contraseña debe tener al menos 4 caracteres");
+          return;
+        }
+        const newId = "r" + Date.now();
+        state.runners.push({
+          id: newId,
+          cedula,
+          password,
+          name, gender, ig,
+          photo,
+          cartoon,
+          lastTimeMs: null,
+          bestTimeMs: null,
+          totalKm: 0,
+          joinedAt: Date.now(),
+          confirmed: true
+        });
+        myRunnerId = newId;
+        localStorage.setItem(OWNER_KEY, myRunnerId);
+        localStorage.setItem(REGISTERED_FLAG_KEY, "1");
+        showToast("👤 Perfil creado (tu cédula es tu PIN)");
+      }
+
+      tempPhotoData = "";
+      saveState();
+      renderAll();
+      initFloatingAvatars();
+      closeModal("modalRunner");
+    }
+
+    function deleteRunner(id) {
+      const isOwner = id === myRunnerId;
+      const isAdmin = isAdminModerator();
+      if (!isOwner && !isAdmin) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede eliminar perfiles ajenos");
+        return;
+      }
+      const r = state.runners.find(x => x.id === id);
+      if (!r) return;
+      const msg = isOwner
+        ? `¿Seguro que deseas eliminar tu perfil "${r.name}"?`
+        : `¿Seguro que deseas eliminar el perfil ajeno de "${r.name}"?`;
+      if (!confirm(msg)) return;
+      state.runners = state.runners.filter(x => x.id !== id);
+      state.activities = state.activities.filter(a => a.runnerId !== id);
+      if (isOwner) {
+        myRunnerId = state.runners[0] ? state.runners[0].id : "";
+        localStorage.setItem(OWNER_KEY, myRunnerId);
+      }
+      saveState();
+      renderAll();
+      initFloatingAvatars();
+      showToast(isOwner ? "🗑️ Tu perfil fue eliminado" : `🗑️ Perfil de ${r.name} eliminado`);
+    }
+
+    function openNewWorkoutModal() {
+      document.getElementById("modalWorkoutTitle").textContent = "Nuevo Entreno";
+      document.getElementById("wEditId").value = "";
+      document.getElementById("wDate").value = "";
+      document.getElementById("wTime").value = "";
+      document.getElementById("wPlace").value = "";
+      document.getElementById("wType").value = "Velocidad";
+      document.getElementById("wDesc").value = "";
+      openModal("modalWorkout");
+    }
+
+    function editWorkout(id) {
+      const w = state.workouts.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById("modalWorkoutTitle").textContent = "Editar Entreno";
+      document.getElementById("wEditId").value = w.id;
+      document.getElementById("wDate").value = w.date;
+      document.getElementById("wTime").value = w.time;
+      document.getElementById("wPlace").value = w.place;
+      document.getElementById("wType").value = w.type;
+      document.getElementById("wDesc").value = w.desc;
+      openModal("modalWorkout");
+    }
+
+    function saveWorkout(e) {
+      e.preventDefault();
+      const editId = document.getElementById("wEditId").value;
+      const data = {
+        date: document.getElementById("wDate").value.trim(),
+        time: document.getElementById("wTime").value.trim(),
+        place: document.getElementById("wPlace").value.trim(),
+        type: document.getElementById("wType").value,
+        desc: document.getElementById("wDesc").value.trim()
+      };
+      if (editId) {
+        const w = state.workouts.find(x => x.id === editId);
+        if (w) Object.assign(w, data);
+        showToast("✏️ Entreno actualizado");
+      } else {
+        state.workouts.unshift({ id: "w" + Date.now(), ...data });
+        showToast("🗓️ Entreno agregado");
+      }
+      saveState();
+      renderAll();
+      closeModal("modalWorkout");
+    }
+
+    function deleteWorkout(id) {
+      if (!confirm("¿Eliminar este entreno?")) return;
+      state.workouts = state.workouts.filter(w => w.id !== id);
+      saveState();
+      renderAll();
+      showToast("🗑️ Entreno eliminado");
+    }
+
+    const RACE_ADMIN_CEDULA = "29860797";
+    const RACE_ADMIN_NAME = "j. f. bravo";
+
+    function normalizeName(name) {
+      return (name || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\./g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isAdminModerator() {
+      const me = state.runners.find(r => r.id === myRunnerId);
+      if (!me) return false;
+      const cedulaOk = (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA;
+      const normName = normalizeName(me.name);
+      const nameOk = normName === "j f bravo" || normName === "jf bravo" || normName === normalizeName(RACE_ADMIN_NAME);
+      return cedulaOk && nameOk;
+    }
+
+    function canManageRaces(promptUser = true) {
+      if (isAdminModerator()) return true;
+      if (promptUser) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede gestionar carreras");
+      }
+      return false;
+    }
+
+    function openNewRaceModal() {
+      if (!canManageRaces(true)) return;
+      document.getElementById("modalRaceTitle").textContent = "Agregar Carrera";
+      document.getElementById("raceEditId").value = "";
+      document.getElementById("raceName").value = "";
+      document.getElementById("raceDate").value = "";
+      document.getElementById("raceDist").value = "";
+      document.getElementById("racePlace").value = "";
+      openModal("modalRace");
+    }
+
+    function editRace(id) {
+      if (!canManageRaces(true)) return;
+      const r = state.races.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("modalRaceTitle").textContent = "Editar Carrera";
+      document.getElementById("raceEditId").value = r.id;
+      document.getElementById("raceName").value = r.name;
+      document.getElementById("raceDate").value = r.date;
+      document.getElementById("raceDist").value = r.dist;
+      document.getElementById("racePlace").value = r.place;
+      openModal("modalRace");
+    }
+
+    function saveRace(e) {
+      e.preventDefault();
+      if (!canManageRaces(true)) return;
+      const editId = document.getElementById("raceEditId").value;
+      const data = {
+        name: document.getElementById("raceName").value.trim(),
+        date: document.getElementById("raceDate").value.trim(),
+        dist: document.getElementById("raceDist").value.trim(),
+        place: document.getElementById("racePlace").value.trim()
+      };
+      if (editId) {
+        const r = state.races.find(x => x.id === editId);
+        if (r) Object.assign(r, data);
+        showToast("✏️ Carrera actualizada");
+      } else {
+        state.races.unshift({ id: "c" + Date.now(), ...data });
+        showToast("🏁 Carrera publicada");
+      }
+      saveState();
+      renderAll();
+      closeModal("modalRace");
+    }
+
+    function deleteRace(id) {
+      if (!canManageRaces(true)) return;
+      if (!confirm("¿Eliminar esta carrera?")) return;
+      state.races = state.races.filter(r => r.id !== id);
+      saveState();
+      renderAll();
+      showToast("🗑️ Carrera eliminada");
+    }
+
+    function deleteActivity(id) {
+      if (!confirm("¿Eliminar esta actividad del historial?")) return;
+      state.activities = state.activities.filter(a => a.id !== id);
+      saveState();
+      renderAll();
+      showToast("🗑️ Actividad eliminada");
+    }
+
+    const MONTHS_ES = {
+      ene: 0, enero: 0,
+      feb: 1, febrero: 1,
+      mar: 2, marzo: 2,
+      abr: 3, abril: 3,
+      may: 4, mayo: 4,
+      jun: 5, junio: 5,
+      jul: 6, julio: 6,
+      ago: 7, agosto: 7,
+      sep: 8, sept: 8, septiembre: 8, setiembre: 8,
+      oct: 9, octubre: 9,
+      nov: 10, noviembre: 10,
+      dic: 11, diciembre: 11
+    };
+
+    function getVenezuelaNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Caracas",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+        hour12: false
+      }).formatToParts(now);
+      const map = {};
+      parts.forEach(p => { if (p.type !== "literal") map[p.type] = p.value; });
+      return {
+        year: Number(map.year),
+        month: Number(map.month) - 1,
+        day: Number(map.day),
+        hour: Number(map.hour),
+        minute: Number(map.minute),
+        second: Number(map.second),
+        startOfDayMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day)),
+        nowMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), Number(map.hour), Number(map.minute), Number(map.second))
+      };
+    }
+
+    function updateVenezuelaClock() {
+      const now = new Date();
+      const calEl = document.getElementById("vetCalendar");
+      const clkEl = document.getElementById("vetClock");
+      if (calEl) {
+        const dateStr = new Intl.DateTimeFormat("es-VE", {
+          timeZone: "America/Caracas",
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+        calEl.textContent = "📅 " + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      }
+      if (clkEl) {
+        const timeStr = new Intl.DateTimeFormat("es-VE", {
+          timeZone: "America/Caracas",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+        clkEl.textContent = "🕒 " + timeStr.toUpperCase() + " VET";
+      }
+    }
+
+    function parseEventDateToUtcMs(dateStr, timeStr = "") {
+      if (!dateStr) return null;
+      const clean = dateStr.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+      const vet = getVenezuelaNow();
+
+      let year = vet.year;
+      const yearMatch = clean.match(/\b(20\d{2})\b/);
+      if (yearMatch) year = Number(yearMatch[1]);
+
+      let month = null;
+      let day = null;
+
+      // ISO YYYY-MM-DD
+      const isoMatch = clean.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
+      if (isoMatch) {
+        year = Number(isoMatch[1]);
+        month = Number(isoMatch[2]) - 1;
+        day = Number(isoMatch[3]);
+      }
+
+      // DD/MM or DD-MM
+      if (month === null) {
+        const slashMatch = clean.match(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](20\d{2}))?\b/);
+        if (slashMatch) {
+          day = Number(slashMatch[1]);
+          month = Number(slashMatch[2]) - 1;
+          if (slashMatch[3]) year = Number(slashMatch[3]);
+        }
+      }
+
+      // Spanish text: "20 de diciembre" or "20 dic"
+      if (month === null) {
+        const dayMatch = clean.match(/\b(\d{1,2})\b/);
+        if (dayMatch) day = Number(dayMatch[1]);
+        for (const [k, v] of Object.entries(MONTHS_ES)) {
+          if (new RegExp(`\b${k}\b`).test(clean)) {
+            month = v;
+            break;
+          }
+        }
+      }
+
+      if (month === null || day === null || month < 0 || month > 11 || day < 1 || day > 31) {
+        return null;
+      }
+
+      let hour = 23;
+      let minute = 59;
+      const tClean = (timeStr || "").toLowerCase().trim();
+      const tMatch = tClean.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+      if (tMatch) {
+        let h = Number(tMatch[1]);
+        const m = tMatch[2] ? Number(tMatch[2]) : 0;
+        const mer = tMatch[3];
+        if (mer === "pm" && h < 12) h += 12;
+        if (mer === "am" && h === 12) h = 0;
+        if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+          hour = h;
+          minute = m;
+        }
+      }
+
+      return Date.UTC(year, month, day, hour, minute, 0);
+    }
+
+    function getNextUpcomingEvent() {
+      const vet = getVenezuelaNow();
+      const candidates = [];
+
+      for (const r of (state.races || [])) {
+        const ts = parseEventDateToUtcMs(r.date, r.time || "");
+        candidates.push({
+          kind: "race",
+          ts,
+          title: r.date,
+          desc: `${r.name} • ${r.dist}`,
+          time: r.time || "Por confirmar",
+          place: r.place,
+          tag: "Carrera"
+        });
+      }
+
+      for (const w of (state.workouts || [])) {
+        const ts = parseEventDateToUtcMs(w.date, w.time || "");
+        candidates.push({
+          kind: "workout",
+          ts,
+          title: w.date,
+          desc: `${w.type} • ${w.desc}`,
+          time: w.time || "06:00 AM",
+          place: w.place,
+          tag: "Entreno"
+        });
+      }
+
+      const datedUpcoming = candidates
+        .filter(c => c.ts !== null && c.ts >= vet.startOfDayMs)
+        .sort((a, b) => a.ts - b.ts);
+
+      if (datedUpcoming.length > 0) {
+        return datedUpcoming[0];
+      }
+
+      // If all dated events are in the past, pick the most recent one or fallback
+      const datedAll = candidates.filter(c => c.ts !== null).sort((a, b) => b.ts - a.ts);
+      if (datedAll.length > 0) return datedAll[0];
+
+      return candidates[0] || null;
+    }
+
+    function renderHero() {
+      updateVenezuelaClock();
+      const next = getNextUpcomingEvent();
+      const tagEl = document.getElementById("heroTypeTag");
+      const badgeEl = document.getElementById("heroBadgeKind");
+
+      if (next) {
+        const isRace = next.kind === "race";
+        if (tagEl) {
+          tagEl.textContent = isRace ? "🏁 Próxima Carrera" : "🏃 Próximo Entreno";
+          tagEl.className = "hero-type-tag" + (isRace ? " race" : "");
+        }
+        if (badgeEl) {
+          badgeEl.textContent = isRace ? "Próxima Carrera" : "Próxima Salida";
+        }
+        document.getElementById("heroTitle").textContent = next.title;
+        document.getElementById("heroDesc").textContent = next.desc;
+        document.getElementById("heroTime").textContent = `🕕 ${next.time}`;
+        document.getElementById("heroPlace").textContent = `📍 ${next.place}`;
+      } else {
+        if (tagEl) {
+          tagEl.textContent = "Sin agenda";
+          tagEl.className = "hero-type-tag";
+        }
+        if (badgeEl) badgeEl.textContent = "Próxima Salida";
+        document.getElementById("heroTitle").textContent = "Sin próxima actividad";
+        document.getElementById("heroDesc").textContent = "Agrega una carrera o entreno para comenzar";
+        document.getElementById("heroTime").textContent = "🕕 --:--";
+        document.getElementById("heroPlace").textContent = "📍 Maracay, VE";
+      }
+      const confirmed = state.runners.filter(r => r.confirmed);
+      const avatarsHtml = confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("");
+      document.getElementById("heroAvatars").innerHTML = `
+        <div style="display:flex; align-items:center;">${avatarsHtml}</div>
+        <span style="font-size:13px; color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>
+      `;
+    }
+
+    function renderStats() {
+      document.getElementById("statMembers").textContent = state.runners.length;
+      document.getElementById("statWorkouts").textContent = state.workouts.length;
+      document.getElementById("statRaces").textContent = state.races.length;
+    }
+
+    function renderWorkouts() {
+      const el = document.getElementById("workoutsList");
+      if (state.workouts.length === 0) {
+        el.innerHTML = `<div class="empty-state"><span class="emoji">🗓️</span>No hay entrenos programados.</div>`;
+        return;
+      }
+      el.innerHTML = state.workouts.map(w => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <strong>${w.date}</strong>
+            <div class="action-row">
+              <span class="badge badge-orange">${w.type}</span>
+              <button class="btn btn-secondary btn-sm" onclick="editWorkout('${w.id}')" title="Editar">✎</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteWorkout('${w.id}')" title="Eliminar">🗑️</button>
+            </div>
+          </div>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">${w.desc}</p>
+          <div style="font-size:12px; color:#cbd5e1;">🕕 ${w.time} • 📍 ${w.place}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderRankingCard(r, pos) {
+      const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
+      const timeMs = r.bestTimeMs ?? r.lastTimeMs;
+      const isOwner = r.id === myRunnerId;
+      const canEditOrDelete = isOwner || isAdminModerator();
+      const g = normalizeGender(r.gender);
+      const gLabel = getGenderLabel(g);
+      const gBadge = g === "F" ? "badge-orange" : "badge-blue";
+
+      return `
+        <div class="card">
+          <div class="runner-row">
+            <div class="rank-num ${posClass}">#${pos}</div>
+            ${renderAvatar(r)}
+            <div class="runner-info">
+              <div class="runner-name">
+                <span>${r.name}</span>
+                <span class="badge ${gBadge}" style="font-size:9px; padding:2px 6px;">${gLabel}</span>
+                ${isOwner ? `<span class="badge badge-orange" style="font-size:9px; padding:2px 6px;">Tú</span>` : ""}
+                ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
+              </div>
+              <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}</div>
+              <div class="runner-times">
+                <span class="time-pill ${timeMs ? 'highlight' : ''}">Tiempo: ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
+                <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
+              </div>
+            </div>
+            ${canEditOrDelete ? `
+              <div class="action-row">
+                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="${isOwner ? 'Editar Mi Perfil' : 'Editar Perfil (Admin)'}">✎</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="${isOwner ? 'Eliminar Mi Perfil' : 'Eliminar Perfil (Admin)'}">🗑️</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRanking() {
+      const el = document.getElementById("rankingList");
+      const sortByTime = (a, b) => {
+        const aTime = a.bestTimeMs ?? a.lastTimeMs ?? Infinity;
+        const bTime = b.bestTimeMs ?? b.lastTimeMs ?? Infinity;
+        if (aTime !== bTime) return aTime - bTime;
+        return (a.joinedAt || 0) - (b.joinedAt || 0);
+      };
+
+      const males = state.runners.filter(r => normalizeGender(r.gender) === "M").sort(sortByTime);
+      const females = state.runners.filter(r => normalizeGender(r.gender) === "F").sort(sortByTime);
+
+      if (state.runners.length === 0) {
+        el.innerHTML = `<div class="empty-state"><span class="emoji">🏆</span>Aún no hay runners registrados.</div>`;
+        return;
+      }
+
+      if (rankingGenderFilter === "M") {
+        el.innerHTML = males.length
+          ? `<div class="section-head" style="margin-top:4px;"><h2>👨 Masculino</h2><p>${males.length} runners</p></div>` + males.map((r, i) => renderRankingCard(r, i + 1)).join("")
+          : `<div class="empty-state"><span class="emoji">👨</span>No hay corredores masculinos registrados.</div>`;
+        return;
+      }
+
+      if (rankingGenderFilter === "F") {
+        el.innerHTML = females.length
+          ? `<div class="section-head" style="margin-top:4px;"><h2>👩 Femenino</h2><p>${females.length} runners</p></div>` + females.map((r, i) => renderRankingCard(r, i + 1)).join("")
+          : `<div class="empty-state"><span class="emoji">👩</span>No hay corredoras femeninas registradas.</div>`;
+        return;
+      }
+
+      const maleHtml = `
+        <div class="section-head" style="margin-top:4px;"><h2>👨 Ranking Masculino</h2><p>${males.length}</p></div>
+        ${males.length ? males.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros masculinos aún.</div>`}
+      `;
+      const femaleHtml = `
+        <div class="section-head"><h2>👩 Ranking Femenino</h2><p>${females.length}</p></div>
+        ${females.length ? females.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros femeninos aún.</div>`}
+      `;
+      el.innerHTML = maleHtml + femaleHtml;
+    }
+
+    function renderRaces() {
+      const canManage = canManageRaces(false);
+      const addBtn = document.querySelector('#view-carreras button[onclick="openNewRaceModal()"]');
+      if (addBtn) addBtn.style.display = canManage ? "inline-flex" : "none";
+      const el = document.getElementById("racesList");
+      if (state.races.length === 0) {
+        el.innerHTML = `
+          <div class="empty-state">
+            <span class="emoji">🏁</span>
+            <strong style="color:var(--text); display:block; margin-bottom:4px;">Sin carreras registradas</strong>
+            <span>Usa el botón <strong>+ Agregar</strong> para publicar la próxima competencia del club.</span>
+          </div>`;
+        return;
+      }
+      el.innerHTML = state.races.map(r => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <strong style="font-size:15px;">${r.name}</strong>
+              <div style="font-size:12px; color:var(--orange); font-weight:700; margin:4px 0;">📅 ${r.date} • ${r.dist}</div>
+              <div style="font-size:12px; color:var(--muted);">📍 ${r.place}</div>
+            </div>
+            ${canManage ? `
+            <div class="action-row">
+              <button class="btn btn-secondary btn-sm" onclick="editRace('${r.id}')" title="Editar">✎</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteRace('${r.id}')" title="Eliminar">🗑️</button>
+            </div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTimerSelect() {
+      const sel = document.getElementById("timerRunner");
+      const current = sel.value;
+      sel.innerHTML = state.runners.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      if (current && state.runners.some(r => r.id === current)) sel.value = current;
+      else if (myRunnerId && state.runners.some(r => r.id === myRunnerId)) sel.value = myRunnerId;
+    }
+
+    function renderActivities() {
+      const el = document.getElementById("activitiesList");
+      if (state.activities.length === 0) {
+        el.innerHTML = `<div class="empty-state"><span class="emoji">📡</span>Aún no hay actividades grabadas con GPS.</div>`;
+        return;
+      }
+      el.innerHTML = state.activities.map(a => {
+        const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
+        return `
+          <div class="card">
+            <div class="runner-row">
+              ${renderAvatar(runner)}
+              <div class="runner-info">
+                <div class="runner-name">
+                  <span>${a.runnerName}</span>
+                  <span class="badge badge-blue" style="font-size:10px;">${a.distanceKm.toFixed(2)} km</span>
+                </div>
+                <div class="runner-meta">🔒 GPS • ${a.pace} • ${a.date}</div>
+              </div>
+              <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+                <div style="font-weight:900; font-size:15px; color:var(--green); font-variant-numeric:tabular-nums;">
+                  ${formatTime(a.durationMs)}
+                </div>
+                ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncRegistrationUI() {
+      const registered = hasRegisteredProfile();
+      const btnRanking = document.getElementById("btnAddProfileRanking");
+      const quickCard = document.getElementById("quickCreateProfile");
+      if (btnRanking) btnRanking.style.display = registered ? "none" : "inline-flex";
+      if (quickCard) {
+        const strongEl = quickCard.querySelector("strong");
+        const subEl = quickCard.querySelector(".quick-sub");
+        if (strongEl) strongEl.textContent = registered ? "Editar Mi Perfil" : "Foto y Avatar";
+        if (subEl) subEl.textContent = registered ? "Usa tu cédula como PIN" : "Crea tu perfil con cédula";
+      }
+    }
+
+    function renderAll() {
+      renderHero();
+      renderStats();
+      renderWorkouts();
+      renderRanking();
+      renderRaces();
+      renderTimerSelect();
+      renderActivities();
+      syncRegistrationUI();
+    }
+
+    renderAll();
+    initFloatingAvatars();
+    setInterval(updateVenezuelaClock, 1000);
+
+    (async function syncBoot() {
+      const latest = await loadSharedState();
+      if (latest && JSON.stringify(latest) !== JSON.stringify(state)) {
+        state = latest;
+        renderAll();
+        initFloatingAvatars();
+      }
+      setInterval(async () => {
+        if (document.querySelector(".modal-backdrop.open")) return;
+        const remote = await loadSharedState();
+        if (remote && JSON.stringify(remote) !== JSON.stringify(state)) {
+          state = remote;
+          renderAll();
+          initFloatingAvatars();
+        }
+      }, 10000);
+    })();
+  </script>
+</body>
 </html>
-  letter-spacing: 0.4px;
-}
-
-.badge-blue { background: rgba(0, 168, 255, 0.
