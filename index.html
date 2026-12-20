@@ -918,6 +918,11 @@
         </div>
         <button id="btnAddProfileRanking" class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">+ Perfil</button>
       </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-gender-filter="ALL" onclick="setRankingGenderFilter('ALL')">Todos</button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="M" onclick="setRankingGenderFilter('M')">👨 Masculino</button>
+        <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="F" onclick="setRankingGenderFilter('F')">👩 Femenino</button>
+      </div>
       <div id="rankingList"></div>
     </section>
 
@@ -1115,6 +1120,13 @@
           <input type="text" id="rName" placeholder="Ej: José Bravo" required />
         </div>
         <div class="form-group">
+          <label>Sexo / Categoría</label>
+          <select id="rGender" required>
+            <option value="M">Masculino (Hombre)</option>
+            <option value="F">Femenino (Mujer)</option>
+          </select>
+        </div>
+        <div class="form-group">
           <label>Instagram (opcional)</label>
           <input type="text" id="rIg" placeholder="Ej: @jfbravo.run" />
         </div>
@@ -1153,7 +1165,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "trc_app_state_v11";
+    const STORAGE_KEY = "trc_app_state_v13";
     const OWNER_KEY = "trc_my_runner_id_v1";
     const REGISTERED_FLAG_KEY = "trc_registered_v1";
 
@@ -1164,6 +1176,7 @@
           cedula: "00000000",
           password: "",
           name: "JF Bravo",
+          gender: "M",
           ig: "@jfbravo.run",
           photo: "",
           cartoon: {
@@ -1193,6 +1206,27 @@
 
     let state = loadState();
     let myRunnerId = localStorage.getItem(OWNER_KEY) || "r1";
+    let rankingGenderFilter = "ALL";
+
+    function normalizeGender(g) {
+      const val = (g || "").toString().trim().toUpperCase();
+      if (val === "F" || val === "FEMENINO" || val === "MUJER") return "F";
+      return "M";
+    }
+
+    function getGenderLabel(g) {
+      return normalizeGender(g) === "F" ? "Femenino" : "Masculino";
+    }
+
+    function setRankingGenderFilter(filter) {
+      rankingGenderFilter = filter;
+      document.querySelectorAll("[data-gender-filter]").forEach(btn => {
+        const active = btn.getAttribute("data-gender-filter") === filter;
+        btn.classList.toggle("btn-primary", active);
+        btn.classList.toggle("btn-secondary", !active);
+      });
+      renderRanking();
+    }
     localStorage.setItem(OWNER_KEY, myRunnerId);
     let tempPhotoData = "";
 
@@ -1342,35 +1376,21 @@
 
     function getFloatingAvatarConfigs() {
       const jfRunner = state.runners.find(r =>
-        r.name.toLowerCase().includes("jf bravo") ||
-        r.name.toLowerCase().includes("josé bravo") ||
-        r.name.toLowerCase().includes("jose bravo")
+        normalizeName(r.name).includes("jf bravo") ||
+        normalizeName(r.name).includes("jose bravo")
       );
+      const jfCfg = (jfRunner && jfRunner.cartoon) || {
+        skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes"
+      };
 
-      const list = [
-        {
-          id: "fic-1",
-          label: "",
-          isJf: false,
-          svg: buildFullBodySVG({ skin: "#c68642", shirt: "#ff6b00", shorts: "#0f172a", shoes: "#111827", cap: "black", watch: "yes" })
-        },
-        {
-          id: "fic-2",
-          label: "",
-          isJf: false,
-          svg: buildFullBodySVG({ skin: "#e0ac69", shirt: "#10b981", shorts: "#1e293b", shoes: "#111827", cap: "white", watch: "yes" })
-        }
+      return [
+        { id: "fl-jf", label: "JF Bravo", isJf: true, svg: buildFullBodySVG(jfCfg) },
+        { id: "fl-leader", label: "Leader", isJf: false, svg: buildFullBodySVG({ skin: "#c68642", shirt: "#ff6b00", shorts: "#0f172a", shoes: "#111827", cap: "black", glasses: "yes", watch: "yes" }) },
+        { id: "fl-ares", label: "Ares", isJf: false, svg: buildFullBodySVG({ skin: "#8d5524", shirt: "#ff2e4c", shorts: "#0f172a", shoes: "#111827", cap: "match", watch: "yes" }) },
+        { id: "fl-jefferson", label: "Jefferson", isJf: false, svg: buildFullBodySVG({ skin: "#e0ac69", shirt: "#10b981", shorts: "#1e293b", shoes: "#111827", cap: "white", watch: "yes" }) },
+        { id: "fl-yosmari", label: "Yosmari", isJf: false, svg: buildFullBodySVG({ skin: "#f1c27d", shirt: "#00a8ff", shorts: "#0f172a", shoes: "#111827", cap: "none", hairColor: "#4a2e16", watch: "yes" }) },
+        { id: "fl-lizz", label: "Lizz", isJf: false, svg: buildFullBodySVG({ skin: "#b57644", shirt: "#f59e0b", shorts: "#1e293b", shoes: "#111827", cap: "none", hairColor: "#1a1a1a", watch: "yes" }) }
       ];
-
-      if (jfRunner) {
-        list.push({
-          id: "jf-main",
-          label: "JF Bravo",
-          isJf: true,
-          svg: buildFullBodySVG(jfRunner.cartoon || { skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes" })
-        });
-      }
-      return list;
     }
 
     function initFloatingAvatars() {
@@ -1395,8 +1415,8 @@
         `;
         stage.appendChild(el);
 
-        const startX = Math.max(8, Math.min(vw - w - 8, 20 + idx * (vw / 3.4)));
-        const startY = Math.max(76, Math.min(vh - 190, 140 + (idx % 2) * 160));
+        const startX = Math.max(8, Math.min(vw - w - 8, 12 + (idx % 3) * (vw / 3.15)));
+        const startY = Math.max(76, Math.min(vh - 190, 110 + Math.floor(idx / 3) * 210));
 
         const actor = {
           el,
@@ -1760,6 +1780,7 @@
       document.getElementById("rPassword").value = "";
       document.getElementById("rPassword").required = true;
       document.getElementById("rName").value = "";
+      document.getElementById("rGender").value = "M";
       document.getElementById("rIg").value = "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = "";
@@ -1798,6 +1819,7 @@
       document.getElementById("rPassword").value = r.password || "";
       document.getElementById("rPassword").required = false;
       document.getElementById("rName").value = r.name;
+      document.getElementById("rGender").value = normalizeGender(r.gender);
       document.getElementById("rIg").value = r.ig || "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = r.photo || "";
@@ -1821,6 +1843,7 @@
       e.preventDefault();
       const editId = document.getElementById("rEditId").value;
       const name = document.getElementById("rName").value.trim();
+      const gender = normalizeGender(document.getElementById("rGender").value);
       const ig = document.getElementById("rIg").value.trim();
       const cedula = (document.getElementById("rCedula").value || "").replace(/\D/g, "");
       const password = (document.getElementById("rPassword").value || "").trim();
@@ -1837,6 +1860,7 @@
         const r = state.runners.find(x => x.id === editId);
         if (r) {
           r.name = name;
+          r.gender = gender;
           r.ig = ig;
           r.photo = photo;
           r.cartoon = cartoon;
@@ -1867,7 +1891,7 @@
           id: newId,
           cedula,
           password,
-          name, ig,
+          name, gender, ig,
           photo,
           cartoon,
           lastTimeMs: null,
@@ -1962,7 +1986,33 @@
       showToast("🗑️ Entreno eliminado");
     }
 
+    const RACE_ADMIN_CEDULA = "29860797";
+    const RACE_ADMIN_NAME = "j. f. bravo";
+
+    function normalizeName(name) {
+      return (name || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\./g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function canManageRaces(promptUser = true) {
+      const me = state.runners.find(r => r.id === myRunnerId);
+      const isMatch = me &&
+        (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA &&
+        normalizeName(me.name) === normalizeName(RACE_ADMIN_NAME);
+      if (isMatch) return true;
+      if (promptUser) {
+        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede gestionar carreras");
+      }
+      return false;
+    }
+
     function openNewRaceModal() {
+      if (!canManageRaces(true)) return;
       document.getElementById("modalRaceTitle").textContent = "Agregar Carrera";
       document.getElementById("raceEditId").value = "";
       document.getElementById("raceName").value = "";
@@ -1973,6 +2023,7 @@
     }
 
     function editRace(id) {
+      if (!canManageRaces(true)) return;
       const r = state.races.find(x => x.id === id);
       if (!r) return;
       document.getElementById("modalRaceTitle").textContent = "Editar Carrera";
@@ -1986,6 +2037,7 @@
 
     function saveRace(e) {
       e.preventDefault();
+      if (!canManageRaces(true)) return;
       const editId = document.getElementById("raceEditId").value;
       const data = {
         name: document.getElementById("raceName").value.trim(),
@@ -2007,6 +2059,7 @@
     }
 
     function deleteRace(id) {
+      if (!canManageRaces(true)) return;
       if (!confirm("¿Eliminar esta carrera?")) return;
       state.races = state.races.filter(r => r.id !== id);
       saveState();
@@ -2071,56 +2124,89 @@
       `).join("");
     }
 
+    function renderRankingCard(r, pos) {
+      const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
+      const timeMs = r.bestTimeMs ?? r.lastTimeMs;
+      const isOwner = r.id === myRunnerId;
+      const g = normalizeGender(r.gender);
+      const gLabel = getGenderLabel(g);
+      const gBadge = g === "F" ? "badge-orange" : "badge-blue";
+
+      return `
+        <div class="card">
+          <div class="runner-row">
+            <div class="rank-num ${posClass}">#${pos}</div>
+            ${renderAvatar(r)}
+            <div class="runner-info">
+              <div class="runner-name">
+                <span>${r.name}</span>
+                <span class="badge ${gBadge}" style="font-size:9px; padding:2px 6px;">${gLabel}</span>
+                ${isOwner ? `<span class="badge badge-orange" style="font-size:9px; padding:2px 6px;">Tú</span>` : ""}
+                ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
+              </div>
+              <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}</div>
+              <div class="runner-times">
+                <span class="time-pill ${timeMs ? 'highlight' : ''}">Tiempo: ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
+                <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
+              </div>
+            </div>
+            ${isOwner ? `
+              <div class="action-row">
+                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="Editar Mi Perfil">✎</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="Eliminar Mi Perfil">🗑️</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
     function renderRanking() {
       const el = document.getElementById("rankingList");
-      const list = [...state.runners].sort((a, b) => {
+      const sortByTime = (a, b) => {
         const aTime = a.bestTimeMs ?? a.lastTimeMs ?? Infinity;
         const bTime = b.bestTimeMs ?? b.lastTimeMs ?? Infinity;
         if (aTime !== bTime) return aTime - bTime;
         return (a.joinedAt || 0) - (b.joinedAt || 0);
-      });
+      };
 
-      if (list.length === 0) {
+      const males = state.runners.filter(r => normalizeGender(r.gender) === "M").sort(sortByTime);
+      const females = state.runners.filter(r => normalizeGender(r.gender) === "F").sort(sortByTime);
+
+      if (state.runners.length === 0) {
         el.innerHTML = `<div class="empty-state"><span class="emoji">🏆</span>Aún no hay runners registrados.</div>`;
         return;
       }
 
-      el.innerHTML = list.map((r, i) => {
-        const pos = i + 1;
-        const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
-        const timeMs = r.bestTimeMs ?? r.lastTimeMs;
-        const isOwner = r.id === myRunnerId;
+      if (rankingGenderFilter === "M") {
+        el.innerHTML = males.length
+          ? `<div class="section-head" style="margin-top:4px;"><h2>👨 Masculino</h2><p>${males.length} runners</p></div>` + males.map((r, i) => renderRankingCard(r, i + 1)).join("")
+          : `<div class="empty-state"><span class="emoji">👨</span>No hay corredores masculinos registrados.</div>`;
+        return;
+      }
 
-        return `
-          <div class="card">
-            <div class="runner-row">
-              <div class="rank-num ${posClass}">#${pos}</div>
-              ${renderAvatar(r)}
-              <div class="runner-info">
-                <div class="runner-name">
-                  <span>${r.name}</span>
-                  ${isOwner ? `<span class="badge badge-orange" style="font-size:9px; padding:2px 6px;">Tú</span>` : ""}
-                  ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
-                </div>
-                <div class="runner-meta">Runner ${r.ig ? "• " + r.ig : ""}</div>
-                <div class="runner-times">
-                  <span class="time-pill ${timeMs ? 'highlight' : ''}">Tiempo: ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
-                  <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
-                </div>
-              </div>
-              ${isOwner ? `
-                <div class="action-row">
-                  <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="Editar Mi Perfil">✎</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="Eliminar Mi Perfil">🗑️</button>
-                </div>
-              ` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
+      if (rankingGenderFilter === "F") {
+        el.innerHTML = females.length
+          ? `<div class="section-head" style="margin-top:4px;"><h2>👩 Femenino</h2><p>${females.length} runners</p></div>` + females.map((r, i) => renderRankingCard(r, i + 1)).join("")
+          : `<div class="empty-state"><span class="emoji">👩</span>No hay corredoras femeninas registradas.</div>`;
+        return;
+      }
+
+      const maleHtml = `
+        <div class="section-head" style="margin-top:4px;"><h2>👨 Ranking Masculino</h2><p>${males.length}</p></div>
+        ${males.length ? males.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros masculinos aún.</div>`}
+      `;
+      const femaleHtml = `
+        <div class="section-head"><h2>👩 Ranking Femenino</h2><p>${females.length}</p></div>
+        ${females.length ? females.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros femeninos aún.</div>`}
+      `;
+      el.innerHTML = maleHtml + femaleHtml;
     }
 
     function renderRaces() {
+      const canManage = canManageRaces(false);
+      const addBtn = document.querySelector('#view-carreras button[onclick="openNewRaceModal()"]');
+      if (addBtn) addBtn.style.display = canManage ? "inline-flex" : "none";
       const el = document.getElementById("racesList");
       if (state.races.length === 0) {
         el.innerHTML = `
@@ -2139,10 +2225,11 @@
               <div style="font-size:12px; color:var(--orange); font-weight:700; margin:4px 0;">📅 ${r.date} • ${r.dist}</div>
               <div style="font-size:12px; color:var(--muted);">📍 ${r.place}</div>
             </div>
+            ${canManage ? `
             <div class="action-row">
               <button class="btn btn-secondary btn-sm" onclick="editRace('${r.id}')" title="Editar">✎</button>
               <button class="btn btn-danger btn-sm" onclick="deleteRace('${r.id}')" title="Eliminar">🗑️</button>
-            </div>
+            </div>` : ""}
           </div>
         </div>
       `).join("");
