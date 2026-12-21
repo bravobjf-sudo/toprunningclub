@@ -970,6 +970,60 @@
       margin-top: 24px;
       line-height: 1.5;
     }
+
+    .route-video-canvas-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    #routeVideoCanvas {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 14;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #060a13;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    .route-video-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .route-speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .route-rec-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fda4af;
+      background: rgba(255, 46, 76, 0.16);
+      border: 1px solid rgba(255, 46, 76, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .route-rec-badge.active {
+      display: flex;
+    }
   </style>
 </head>
 <body>
@@ -1133,7 +1187,10 @@
           <h2>Mis Actividades</h2>
           <p>Historial offline y en la nube (tipo Strava / NRC)</p>
         </div>
-        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="switchView('cronometro')">+ Correr</button>
+        <div class="action-row">
+          <button class="btn btn-orange btn-sm" style="width:auto;" onclick="openDemoRouteVideo()">🎬 Demo</button>
+          <button class="btn btn-primary btn-sm" style="width:auto;" onclick="switchView('cronometro')">+ Correr</button>
+        </div>
       </div>
 
       <div class="lifetime-km-card" style="cursor:default;">
@@ -1430,6 +1487,33 @@
     </div>
   </div>
 
+  <div id="modalRouteVideo" class="modal-backdrop" onclick="if(event.target===this) closeRouteVideoModal()">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>🎬 Ruta en Video (TikTok / Reels)</h3>
+        <button class="close-btn" onclick="closeRouteVideoModal()">×</button>
+      </div>
+      <div id="routeRecBadge" class="route-rec-badge">🔴 Grabando video de tu ruta...</div>
+      <div class="route-video-canvas-wrap">
+        <canvas id="routeVideoCanvas" width="720" height="1120"></canvas>
+      </div>
+      <div class="route-speed-row">
+        <span>Velocidad:</span>
+        <button type="button" class="btn btn-secondary btn-sm" data-rspeed="1" onclick="setRouteSpeed(1)">1x</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-rspeed="2" onclick="setRouteSpeed(2)">2x</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-rspeed="4" onclick="setRouteSpeed(4)">4x</button>
+      </div>
+      <div class="route-video-controls">
+        <button type="button" id="btnRoutePlayPause" class="btn btn-primary btn-sm" onclick="toggleRoutePlayback()">⏸ Pausar</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="restartRoutePlayback()">↺ Reiniciar</button>
+        <button type="button" id="btnRouteDownload" class="btn btn-orange btn-sm" onclick="recordAndDownloadRouteVideo()">⬇ Video</button>
+      </div>
+      <p style="font-size:11px; color:var(--muted); text-align:center;">
+        Formato vertical listo para TikTok / Reels. Funciona 100% offline con estilo neón Top Running Club.
+      </p>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "trc_app_state_v15";
     const SUPABASE_URL = "https://dzlfnmelddyqveqcfagc.supabase.co";
@@ -1514,6 +1598,8 @@
     let nextKmSplit = 1;
     let lastSplitMs = 0;
     let kmSplits = [];
+    let routePoints = [];
+    let lastRecordedKm = -1;
 
     function loadState() {
       try {
@@ -1977,6 +2063,19 @@
               distanceKm += deltaKm;
               const currentMs = elapsedMs + (running ? Date.now() - startTime : 0);
 
+              if (routePoints.length === 0 || (distanceKm - lastRecordedKm) >= 0.015) {
+                routePoints.push({
+                  lat: Number(latitude.toFixed(6)),
+                  lng: Number(longitude.toFixed(6)),
+                  t: currentMs,
+                  km: Number(distanceKm.toFixed(3))
+                });
+                lastRecordedKm = distanceKm;
+                if (routePoints.length > 260) {
+                  routePoints = routePoints.filter((_, idx) => idx === 0 || idx === routePoints.length - 1 || idx % 2 === 0);
+                }
+              }
+
               while (distanceKm >= nextKmSplit) {
                 const splitMs = currentMs - lastSplitMs;
                 kmSplits.push({ km: nextKmSplit, splitMs, totalMs: currentMs });
@@ -2036,6 +2135,8 @@
         nextKmSplit,
         lastSplitMs,
         kmSplits,
+        routePoints,
+        lastRecordedKm,
         runnerId: document.getElementById("timerRunner") ? document.getElementById("timerRunner").value : myRunnerId,
         savedAt: Date.now()
       };
@@ -2055,6 +2156,8 @@
         nextKmSplit = Number(draft.nextKmSplit) || 1;
         lastSplitMs = Number(draft.lastSplitMs) || 0;
         kmSplits = Array.isArray(draft.kmSplits) ? draft.kmSplits : [];
+        routePoints = Array.isArray(draft.routePoints) ? draft.routePoints : [];
+        lastRecordedKm = typeof draft.lastRecordedKm === "number" ? draft.lastRecordedKm : -1;
         if (elapsedMs >= 1000 || distanceKm > 0) {
           renderSplits();
           updateTimerUI();
@@ -2105,6 +2208,8 @@
       nextKmSplit = 1;
       lastSplitMs = 0;
       kmSplits = [];
+      routePoints = [];
+      lastRecordedKm = -1;
       renderSplits();
       setGpsStatus("📡 GPS en espera", "");
       const btn = document.getElementById("btnStartPause");
@@ -2142,6 +2247,7 @@
         pace: paceStr,
         durationMs: totalMs,
         splits: kmSplits.slice(),
+        routePoints: routePoints.slice(),
         pendingSync: !navigator.onLine,
         date: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
       });
@@ -3010,6 +3116,15 @@
               </div>
             </div>
             ${splitsHtml}
+            ${(a.routePoints && a.routePoints.length >= 2) ? `
+              <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="openRouteVideo('${a.id}')">
+                🎬 Ver ruta en video
+              </button>
+            ` : `
+              <button type="button" class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;" onclick="openDemoRouteVideo('${a.id}')">
+                🎬 Vista previa en video (sin GPS guardado)
+              </button>
+            `}
           </div>
         `;
       }).join("");
@@ -3115,6 +3230,385 @@
         }
       }, 6000);
     })();
+
+    // === Route Video Replay & Export (TikTok / Reels style) ===
+    let rvAnimId = null;
+    let rvActivity = null;
+    let rvPlaying = false;
+    let rvProgress = 0; // 0 to 1
+    let rvSpeed = 2;
+    let rvLastFrame = 0;
+    let rvRecorder = null;
+    let rvChunks = [];
+
+    function setRouteSpeed(spd) {
+      rvSpeed = spd;
+      document.querySelectorAll("[data-rspeed]").forEach(btn => {
+        const active = Number(btn.getAttribute("data-rspeed")) === spd;
+        btn.classList.toggle("btn-primary", active);
+        btn.classList.toggle("btn-secondary", !active);
+        btn.style.width = active ? "auto" : "";
+      });
+    }
+
+    function openDemoRouteVideo(actId = "") {
+      const existing = actId ? (state.activities || []).find(a => a.id === actId) : null;
+      const basePts = [
+        { lat: 10.2469, lng: -67.5958 },
+        { lat: 10.2484, lng: -67.5934 },
+        { lat: 10.2512, lng: -67.5920 },
+        { lat: 10.2545, lng: -67.5932 },
+        { lat: 10.2571, lng: -67.5911 },
+        { lat: 10.2588, lng: -67.5876 },
+        { lat: 10.2564, lng: -67.5844 },
+        { lat: 10.2529, lng: -67.5855 },
+        { lat: 10.2498, lng: -67.5882 },
+        { lat: 10.2473, lng: -67.5915 },
+        { lat: 10.2469, lng: -67.5958 }
+      ];
+      const totalKm = existing ? Math.max(0.5, Number(existing.distanceKm) || 5.0) : 5.0;
+      const totalMs = existing ? Math.max(60000, Number(existing.durationMs) || 1380000) : 1380000;
+      const pts = basePts.map((p, i) => ({
+        lat: p.lat,
+        lng: p.lng,
+        t: Math.round((i / (basePts.length - 1)) * totalMs),
+        km: Number(((i / (basePts.length - 1)) * totalKm).toFixed(2))
+      }));
+      rvActivity = {
+        runnerName: existing ? existing.runnerName : "José Bravo",
+        date: existing ? existing.date : "Demo • Maracay, VE",
+        distanceKm: totalKm,
+        durationMs: totalMs,
+        pace: existing ? existing.pace : formatPace(totalMs, totalKm),
+        routePoints: pts
+      };
+      launchRouteVideoModal();
+    }
+
+    function openRouteVideo(actId) {
+      const act = (state.activities || []).find(a => a.id === actId);
+      if (!act || !act.routePoints || act.routePoints.length < 2) {
+        openDemoRouteVideo(actId);
+        return;
+      }
+      rvActivity = act;
+      launchRouteVideoModal();
+    }
+
+    function launchRouteVideoModal() {
+      rvProgress = 0;
+      rvPlaying = true;
+      rvLastFrame = performance.now();
+      const btn = document.getElementById("btnRoutePlayPause");
+      if (btn) btn.textContent = "⏸ Pausar";
+      openModal("modalRouteVideo");
+      drawRouteFrame(0);
+      if (rvAnimId) cancelAnimationFrame(rvAnimId);
+      rvAnimId = requestAnimationFrame(stepRouteVideo);
+    }
+
+    function closeRouteVideoModal() {
+      rvPlaying = false;
+      if (rvAnimId) {
+        cancelAnimationFrame(rvAnimId);
+        rvAnimId = null;
+      }
+      if (rvRecorder && rvRecorder.state === "recording") {
+        try { rvRecorder.stop(); } catch (e) {}
+      }
+      closeModal("modalRouteVideo");
+    }
+
+    function toggleRoutePlayback() {
+      rvPlaying = !rvPlaying;
+      const btn = document.getElementById("btnRoutePlayPause");
+      if (btn) btn.textContent = rvPlaying ? "⏸ Pausar" : "▶ Reproducir";
+      if (rvPlaying) {
+        if (rvProgress >= 1) rvProgress = 0;
+        rvLastFrame = performance.now();
+        rvAnimId = requestAnimationFrame(stepRouteVideo);
+      }
+    }
+
+    function restartRoutePlayback() {
+      rvProgress = 0;
+      rvPlaying = true;
+      rvLastFrame = performance.now();
+      const btn = document.getElementById("btnRoutePlayPause");
+      if (btn) btn.textContent = "⏸ Pausar";
+      if (rvAnimId) cancelAnimationFrame(rvAnimId);
+      rvAnimId = requestAnimationFrame(stepRouteVideo);
+    }
+
+    function stepRouteVideo(now) {
+      if (!rvPlaying || !rvActivity) return;
+      const dt = (now - rvLastFrame) / 1000;
+      rvLastFrame = now;
+      const baseDurationSec = 10;
+      rvProgress += (dt * rvSpeed) / baseDurationSec;
+      if (rvProgress >= 1) {
+        rvProgress = 1;
+        rvPlaying = false;
+        const btn = document.getElementById("btnRoutePlayPause");
+        if (btn) btn.textContent = "▶ Reproducir";
+        drawRouteFrame(1);
+        if (rvRecorder && rvRecorder.state === "recording") {
+          setTimeout(() => {
+            try { rvRecorder.stop(); } catch (e) {}
+          }, 500);
+        }
+        return;
+      }
+      drawRouteFrame(rvProgress);
+      rvAnimId = requestAnimationFrame(stepRouteVideo);
+    }
+
+    function drawRouteFrame(progress) {
+      const canvas = document.getElementById("routeVideoCanvas");
+      if (!canvas || !rvActivity) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const pts = rvActivity.routePoints;
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#050811");
+      bgGrad.addColorStop(0.5, "#0b1222");
+      bgGrad.addColorStop(1, "#060913");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle athletic grid
+      ctx.strokeStyle = "rgba(0, 168, 255, 0.08)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= W; x += 48) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y <= H; y += 48) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+
+      // Ambient glow
+      const glow = ctx.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H * 0.48, 320);
+      glow.addColorStop(0, "rgba(0, 168, 255, 0.14)");
+      glow.addColorStop(1, "rgba(0, 168, 255, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Project lat/lng to canvas area
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      for (const p of pts) {
+        if (p.lat < minLat) minLat = p.lat;
+        if (p.lat > maxLat) maxLat = p.lat;
+        if (p.lng < minLng) minLng = p.lng;
+        if (p.lng > maxLng) maxLng = p.lng;
+      }
+      const padX = 95;
+      const topArea = 220;
+      const botArea = 760;
+      const drawW = W - padX * 2;
+      const drawH = botArea - topArea;
+      const spanLat = Math.max(0.0005, maxLat - minLat);
+      const spanLng = Math.max(0.0005, maxLng - minLng);
+      const scale = Math.min(drawW / spanLng, drawH / spanLat);
+      const offX = padX + (drawW - spanLng * scale) / 2;
+      const offY = topArea + (drawH - spanLat * scale) / 2;
+
+      const proj = pts.map(p => ({
+        x: offX + (p.lng - minLng) * scale,
+        y: offY + (maxLat - p.lat) * scale,
+        t: p.t || 0,
+        km: p.km || 0
+      }));
+
+      // Full route ghost line
+      ctx.beginPath();
+      proj.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      // Active route trail
+      const totalSegs = proj.length - 1;
+      const exactIdx = progress * totalSegs;
+      const fullIdx = Math.floor(exactIdx);
+      const frac = exactIdx - fullIdx;
+
+      const head = (fullIdx >= totalSegs)
+        ? proj[totalSegs]
+        : {
+            x: proj[fullIdx].x + (proj[fullIdx + 1].x - proj[fullIdx].x) * frac,
+            y: proj[fullIdx].y + (proj[fullIdx + 1].y - proj[fullIdx].y) * frac,
+            t: proj[fullIdx].t + (proj[fullIdx + 1].t - proj[fullIdx].t) * frac,
+            km: proj[fullIdx].km + (proj[fullIdx + 1].km - proj[fullIdx].km) * frac
+          };
+
+      const trailGrad = ctx.createLinearGradient(0, topArea, W, botArea);
+      trailGrad.addColorStop(0, "#00a8ff");
+      trailGrad.addColorStop(0.55, "#ff6b00");
+      trailGrad.addColorStop(1, "#ff2e4c");
+
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= fullIdx && i < proj.length; i++) {
+        if (i === 0) ctx.moveTo(proj[i].x, proj[i].y);
+        else ctx.lineTo(proj[i].x, proj[i].y);
+      }
+      ctx.lineTo(head.x, head.y);
+      ctx.strokeStyle = trailGrad;
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(255, 107, 0, 0.65)";
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+      ctx.restore();
+
+      // Start marker
+      ctx.beginPath();
+      ctx.arc(proj[0].x, proj[0].y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#10b981";
+      ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Animated runner beacon
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 107, 0, 0.28)";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(head.x, head.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#ff6b00";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Header branding
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00a8ff";
+      ctx.font = "900 22px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("TOP RUNNING CLUB", W / 2, 74);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "800 38px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(rvActivity.runnerName || "Runner", W / 2, 126);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 20px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText(rvActivity.date || "Maracay, VE", W / 2, 162);
+
+      // Stats HUD card at bottom
+      const cardX = 48;
+      const cardY = 820;
+      const cardW = W - 96;
+      const cardH = 190;
+      ctx.fillStyle = "rgba(15, 22, 38, 0.90)";
+      ctx.strokeStyle = "rgba(35, 48, 77, 1)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(cardX, cardY, cardW, cardH, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      const curKm = progress * (Number(rvActivity.distanceKm) || head.km);
+      const curMs = progress * (Number(rvActivity.durationMs) || head.t);
+
+      // 3 columns inside HUD
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 18px -apple-system, sans-serif";
+      ctx.fillText("DISTANCIA", W * 0.24, cardY + 54);
+      ctx.fillText("TIEMPO", W * 0.50, cardY + 54);
+      ctx.fillText("RITMO", W * 0.76, cardY + 54);
+
+      ctx.fillStyle = "#00a8ff";
+      ctx.font = "900 34px -apple-system, sans-serif";
+      ctx.fillText(`${curKm.toFixed(2)}`, W * 0.24, cardY + 104);
+
+      ctx.fillStyle = "#10b981";
+      ctx.fillText(formatCompactTime(curMs), W * 0.50, cardY + 104);
+
+      ctx.fillStyle = "#ff6b00";
+      ctx.font = "900 28px -apple-system, sans-serif";
+      ctx.fillText((rvActivity.pace || "--:-- /km").replace(" /km", ""), W * 0.76, cardY + 104);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 15px -apple-system, sans-serif";
+      ctx.fillText("km", W * 0.24, cardY + 130);
+      ctx.fillText("h:m:s", W * 0.50, cardY + 130);
+      ctx.fillText("min/km", W * 0.76, cardY + 130);
+
+      // Progress bar inside card
+      const barX = cardX + 36;
+      const barY = cardY + 154;
+      const barW = cardW - 72;
+      ctx.fillStyle = "rgba(148, 163, 184, 0.2)";
+      ctx.fillRect(barX, barY, barW, 8);
+      ctx.fillStyle = "#ff6b00";
+      ctx.fillRect(barX, barY, barW * progress, 8);
+
+      // Watermark / Attribution
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 17px -apple-system, sans-serif";
+      ctx.fillText("Fundador & Desarrollador: José Bravo • Maracay, VE", W / 2, 1068);
+    }
+
+    function recordAndDownloadRouteVideo() {
+      const canvas = document.getElementById("routeVideoCanvas");
+      if (!canvas || !rvActivity) return;
+      if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+        showToast("Tu navegador no soporta grabación directa. Usa captura de pantalla.");
+        return;
+      }
+      const badge = document.getElementById("routeRecBadge");
+      const btnDl = document.getElementById("btnRouteDownload");
+      const stream = canvas.captureStream(30);
+      const mimeTypes = ["video/mp4", "video/webm;codecs=vp9", "video/webm"];
+      const mimeType = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || "";
+
+      rvChunks = [];
+      try {
+        rvRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      } catch (e) {
+        showToast("No se pudo iniciar la grabación en este dispositivo.");
+        return;
+      }
+
+      rvRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) rvChunks.push(e.data);
+      };
+      rvRecorder.onstop = () => {
+        if (badge) badge.classList.remove("active");
+        if (btnDl) btnDl.disabled = false;
+        const blob = new Blob(rvChunks, { type: mimeType || "video/webm" });
+        const ext = (mimeType && mimeType.includes("mp4")) ? "mp4" : "webm";
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `trc-ruta-${Date.now()}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`✅ Video descargado (.${ext})`);
+      };
+
+      if (badge) badge.classList.add("active");
+      if (btnDl) btnDl.disabled = true;
+      rvSpeed = 2;
+      setRouteSpeed(2);
+      rvRecorder.start();
+      restartRoutePlayback();
+    }
   </script>
 </body>
 </html>
