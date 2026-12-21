@@ -21,26 +21,24 @@ const ACTIVITIES = [
     id: "act-3",
     title: "Subida Cerro Hotel Maracay",
     date: "15 DIC 2026",
-    distance: "6.40 km",
-    time: "31:12",
-    pace: "4:52 /km",
-    note: "Fuerza y técnica en pendiente"
+    distance: "0.00 km",
+    time: "00:00",
+    pace: "—",
+    note: "Sin desplazamiento registrado"
   }
 ];
 
 let currentShareContext = null;
 
-// Navegación por pestañas
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+}
+
 document.querySelectorAll(".tab-btn").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-  });
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
 });
 
-// Renderizar actividades
 function renderActivities() {
   const grid = document.getElementById("activitiesGrid");
   grid.innerHTML = ACTIVITIES.map(
@@ -62,7 +60,6 @@ function renderActivities() {
 }
 renderActivities();
 
-// Modal Compartir
 const shareModal = document.getElementById("shareModal");
 const shareCard = document.getElementById("shareCard");
 const cardPhoto = document.getElementById("cardPhoto");
@@ -137,12 +134,11 @@ function updateVideoMotionState() {
   }
   if (chkMovedInVideo.checked) {
     cardVideo.play().catch(() => {});
-    motionStatus.textContent = "Video activo: se muestra el desplazamiento registrado.";
+    motionStatus.textContent = "Video activo: desplazamiento registrado.";
   } else {
-    // Regla estricta: si el corredor no se movió de lugar, no debe aparecer movimiento alguno
     cardVideo.pause();
     cardVideo.currentTime = 0;
-    motionStatus.textContent = "Sin desplazamiento: video en fotograma estático (0 movimiento).";
+    motionStatus.textContent = "Sin desplazamiento: fotograma estático (0 movimiento).";
   }
 }
 
@@ -158,8 +154,7 @@ chkMovedInVideo.addEventListener("change", updateVideoMotionState);
 document.getElementById("inputCardPhoto").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const url = URL.createObjectURL(file);
-  cardPhoto.src = url;
+  cardPhoto.src = URL.createObjectURL(file);
   cardPhoto.classList.remove("hidden");
   cardVideo.classList.add("hidden");
   cardVideo.pause();
@@ -169,14 +164,12 @@ document.getElementById("inputCardPhoto").addEventListener("change", (e) => {
 document.getElementById("inputCardVideo").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
-  const url = URL.createObjectURL(file);
-  cardVideo.src = url;
+  cardVideo.src = URL.createObjectURL(file);
   cardVideo.classList.remove("hidden");
   cardPhoto.classList.add("hidden");
   updateVideoMotionState();
 });
 
-// Exportar tarjeta a PNG (incluye logo obligatorio de Top Running Club)
 async function renderShareCanvas() {
   const canvas = document.getElementById("exportCanvas");
   const ctx = canvas.getContext("2d");
@@ -274,7 +267,6 @@ document.getElementById("btnNativeShare").addEventListener("click", async () => 
       files: [file]
     });
   } else {
-    alert("Tu navegador no soporta compartir directo. Se descargará la imagen para que la subas a tu red social.");
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -282,75 +274,4 @@ document.getElementById("btnNativeShare").addEventListener("click", async () => 
     a.click();
     URL.revokeObjectURL(url);
   }
-});
-
-// Uniforme 3D interactivo (tocar, rotar y voltear)
-const jersey3d = document.getElementById("jersey3d");
-const mockupStage = document.getElementById("mockupStage");
-let rotX = 0;
-let rotY = 0;
-let isDragging = false;
-let startX = 0;
-let startY = 0;
-
-function applyRotation() {
-  jersey3d.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-}
-
-mockupStage.addEventListener("pointerdown", (e) => {
-  isDragging = true;
-  startX = e.clientX;
-  startY = e.clientY;
-  mockupStage.setPointerCapture(e.pointerId);
-});
-
-mockupStage.addEventListener("pointermove", (e) => {
-  if (!isDragging) return;
-  const dx = e.clientX - startX;
-  const dy = e.clientY - startY;
-  rotY += dx * 0.7;
-  rotX = Math.max(-45, Math.min(45, rotX - dy * 0.5));
-  startX = e.clientX;
-  startY = e.clientY;
-  applyRotation();
-});
-
-mockupStage.addEventListener("pointerup", () => { isDragging = false; });
-mockupStage.addEventListener("pointercancel", () => { isDragging = false; });
-
-document.getElementById("btnFlipJersey").addEventListener("click", () => {
-  rotY += 180;
-  applyRotation();
-});
-document.getElementById("btnResetJersey").addEventListener("click", () => {
-  rotX = 0;
-  rotY = 0;
-  applyRotation();
-});
-
-document.querySelectorAll(".chip[data-jersey]").forEach((chip) => {
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip[data-jersey]").forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
-    const isAlt = chip.dataset.jersey === "visitante";
-    document.querySelectorAll(".shirt-shape").forEach((el) => el.classList.toggle("local-alt", isAlt));
-  });
-});
-
-document.getElementById("uploadFront").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const img = document.getElementById("frontImg");
-  img.src = URL.createObjectURL(file);
-  img.classList.remove("hidden");
-  document.getElementById("frontPlaceholder").classList.add("hidden");
-});
-
-document.getElementById("uploadBack").addEventListener("change", (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const img = document.getElementById("backImg");
-  img.src = URL.createObjectURL(file);
-  img.classList.remove("hidden");
-  document.getElementById("backPlaceholder").classList.add("hidden");
 });

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Top Running Club — Perfil, Compartir &amp; Uniforme</title>
+  <title>Top Running Club — José Bravo</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -12,17 +12,16 @@
       <img src="assets/top-running-club-logo.svg" alt="Top Running Club Logo" class="brand-logo" />
       <div>
         <h1>Top Running Club</h1>
-        <span class="subtitle">Maracay • Perfil, Tarjetas &amp; Uniforme</span>
+        <span class="subtitle">Creado por José Bravo • Maracay</span>
       </div>
     </div>
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="perfil">Perfil</button>
       <button class="tab-btn" data-tab="actividades">Actividades</button>
-      <button class="tab-btn" data-tab="uniforme">Uniforme</button>
     </nav>
   </header>
 
-  <!-- BANNER EN VIDEO (banner.mp4 en la raíz, igual que en tu repo de GitHub) -->
+  <!-- BANNER EN VIDEO CONSERVADO (banner.mp4 + poster banner.jpg) -->
   <section class="hero-banner" aria-label="Banner principal de Top Running Club">
     <video
       class="hero-banner-video"
@@ -38,7 +37,7 @@
     <div class="hero-banner-content">
       <img src="assets/top-running-club-logo.svg" alt="Top Running Club" class="hero-banner-logo" />
       <h2>Top Running Club</h2>
-      <p>Entrena, comparte tus logros y luce el uniforme oficial</p>
+      <p>Comunidad de corredores • Fundador: José Bravo</p>
     </div>
   </section>
 
@@ -78,67 +77,22 @@
     <!-- SECCIÓN ACTIVIDADES -->
     <section id="tab-actividades" class="tab-panel">
       <div class="section-head">
-        <h2>Mis Actividades</h2>
-        <p>Elige una actividad para armar tu carátula y compartirla en cualquier red social.</p>
+        <h2>Actividades</h2>
+        <p>Métricas exactas sin inflar distancia. Arma tu carátula y comparte en cualquier red social.</p>
       </div>
       <div id="activitiesGrid" class="activities-grid"></div>
     </section>
-
-    <!-- SECCIÓN UNIFORME (MOCKUP 3D INTERACTIVO) -->
-    <section id="tab-uniforme" class="tab-panel">
-      <div class="section-head">
-        <h2>Uniforme Oficial</h2>
-        <p>Toca, arrastra y voltea las franelas para explorar todas sus dimensiones. Ya está listo para que pegues las fotos reales.</p>
-      </div>
-
-      <div class="jersey-controls card">
-        <div class="jersey-selector">
-          <button class="chip active" data-jersey="local">Franela Local</button>
-          <button class="chip" data-jersey="visitante">Franela Visitante</button>
-        </div>
-        <div class="jersey-buttons">
-          <button class="btn btn-secondary" id="btnFlipJersey">Voltear 180°</button>
-          <button class="btn btn-secondary" id="btnResetJersey">Centrar</button>
-          <label class="btn btn-outline file-label">
-            Cargar frente
-            <input type="file" id="uploadFront" accept="image/*" hidden />
-          </label>
-          <label class="btn btn-outline file-label">
-            Cargar espalda
-            <input type="file" id="uploadBack" accept="image/*" hidden />
-          </label>
-        </div>
-      </div>
-
-      <div class="mockup-stage" id="mockupStage">
-        <div class="jersey-3d" id="jersey3d">
-          <!-- Frente -->
-          <div class="jersey-face front" id="jerseyFront">
-            <img id="frontImg" src="" alt="Frente del uniforme" class="custom-jersey-img hidden" />
-            <div class="jersey-placeholder" id="frontPlaceholder">
-              <div class="shirt-shape front-shape">
-                <img src="assets/top-running-club-logo.svg" alt="TRC" class="shirt-logo" />
-                <span class="shirt-label">TOP RUNNING CLUB</span>
-                <span class="shirt-side-tag">FRENTE</span>
-              </div>
-            </div>
-          </div>
-          <!-- Espalda -->
-          <div class="jersey-face back" id="jerseyBack">
-            <img id="backImg" src="" alt="Espalda del uniforme" class="custom-jersey-img hidden" />
-            <div class="jersey-placeholder" id="backPlaceholder">
-              <div class="shirt-shape back-shape">
-                <span class="shirt-number">07</span>
-                <span class="shirt-label">TOP RUNNING CLUB</span>
-                <span class="shirt-side-tag">ESPALDA</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="stage-hint">Arrastra con el dedo o el mouse para rotar y voltear en 3D</p>
-      </div>
-    </section>
   </main>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="floating-actions" aria-label="Acciones rápidas">
+    <button class="fab fab-secondary" onclick="openShareModal('perfil')" title="Compartir perfil">
+      Compartir
+    </button>
+    <button class="fab fab-primary" onclick="switchTab('actividades')" title="Ir a actividades">
+      Actividades
+    </button>
+  </div>
 
   <!-- MODAL DE CREACIÓN DE CARÁTULA Y COMPARTIR -->
   <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
@@ -150,21 +104,18 @@
       </div>
 
       <div class="share-builder">
-        <!-- Vista previa de la tarjeta -->
         <div class="preview-wrapper">
           <div id="shareCard" class="share-card theme-neon">
             <!-- LOGO PREDETERMINADO OBLIGATORIO (NO OPCIONAL) -->
             <img src="assets/top-running-club-logo.svg" alt="Top Running Club" class="card-logo-bg" />
             <img src="assets/top-running-club-logo.svg" alt="Top Running Club" class="card-logo-badge" />
 
-            <!-- Fondo de foto o video opcional -->
             <div class="card-media-layer">
               <img id="cardPhoto" src="" alt="Foto de la actividad" class="card-photo hidden" />
               <video id="cardVideo" class="card-video hidden" playsinline loop muted></video>
             </div>
             <div class="card-overlay"></div>
 
-            <!-- Contenido de la tarjeta -->
             <div class="card-content">
               <div class="card-top">
                 <span class="club-pill">TOP RUNNING CLUB</span>
@@ -180,7 +131,6 @@
           <p id="motionStatus" class="motion-status"></p>
         </div>
 
-        <!-- Controles de personalización -->
         <div class="builder-controls">
           <label class="field">
             <span>Estilo de tarjeta</span>
@@ -213,11 +163,11 @@
 
           <label class="checkbox-field">
             <input type="checkbox" id="chkMovedInVideo" />
-            <span>El corredor se desplazó en el video (si no se movió, déjalo desmarcado para <strong>cero movimiento</strong>)</span>
+            <span>El corredor se desplazó en el video (sin marcar = <strong>0 movimiento</strong>)</span>
           </label>
 
           <div class="logo-notice">
-            <strong>Logo fijo:</strong> El logo de Top Running Club está integrado de forma predeterminada y siempre será visible al compartir.
+            <strong>Logo fijo:</strong> El logo de Top Running Club permanece visible de forma predeterminada.
           </div>
 
           <div class="share-actions">
