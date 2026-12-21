@@ -1786,7 +1786,7 @@
           bestTimeMs: null,
           totalKm: 0,
           joinedAt: 1,
-          confirmed: true
+          confirmed: false
         }
       ],
       workouts: [
@@ -1796,7 +1796,8 @@
       races: [],
       activities: [],
       deletedRunnerIds: [],
-      deletedActivityIds: []
+      deletedActivityIds: [],
+      deletedWorkoutIds: []
     };
 
     let state = loadState();
@@ -1922,7 +1923,7 @@
             bestTimeMs,
             lastTimeMs: item.lastTimeMs ?? existing.lastTimeMs ?? null,
             totalKm,
-            confirmed: Boolean(item.confirmed || existing.confirmed)
+            confirmed: typeof item.confirmed === "boolean" ? item.confirmed : Boolean(existing.confirmed)
           });
         }
       });
@@ -1982,9 +1983,16 @@
       ]));
       const deletedActivitySet = new Set(deletedActivityIds);
 
+      const deletedWorkoutIds = Array.from(new Set([
+        ...((remote && Array.isArray(remote.deletedWorkoutIds)) ? remote.deletedWorkoutIds : []),
+        ...((local && Array.isArray(local.deletedWorkoutIds)) ? local.deletedWorkoutIds : [])
+      ]));
+      const deletedWorkoutSet = new Set(deletedWorkoutIds);
+
       const mergedRunners = mergeById(remote.runners, local.runners)
         .filter(r => r && r.id && !deletedRunnerSet.has(r.id));
-      const mergedWorkouts = mergeById(remote.workouts, local.workouts);
+      const mergedWorkouts = mergeById(remote.workouts, local.workouts)
+        .filter(w => w && w.id && !deletedWorkoutSet.has(w.id));
       const mergedRaces = mergeById(remote.races, local.races);
       const mergedActivities = mergeById(remote.activities, local.activities)
         .filter(a => a && a.id && !deletedActivitySet.has(a.id) && !deletedRunnerSet.has(a.runnerId))
@@ -1999,7 +2007,8 @@
         races: mergedRaces,
         activities: mergedActivities,
         deletedRunnerIds,
-        deletedActivityIds
+        deletedActivityIds,
+        deletedWorkoutIds
       });
       return synced;
     }
@@ -2027,11 +2036,13 @@
             const remoteActIds = new Set((remoteData.activities || []).map(a => a.id));
             const remoteDelR = new Set((remoteData.deletedRunnerIds || []));
             const remoteDelA = new Set((remoteData.deletedActivityIds || []));
+            const remoteDelW = new Set((remoteData.deletedWorkoutIds || []));
             const needsPush =
               merged.runners.some(r => !remoteIds.has(r.id)) ||
               merged.activities.some(a => !remoteActIds.has(a.id)) ||
               (merged.deletedRunnerIds || []).some(id => !remoteDelR.has(id)) ||
-              (merged.deletedActivityIds || []).some(id => !remoteDelA.has(id));
+              (merged.deletedActivityIds || []).some(id => !remoteDelA.has(id)) ||
+              (merged.deletedWorkoutIds || []).some(id => !remoteDelW.has(id));
             if (needsPush && navigator.onLine) {
               fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
                 method: "POST",
@@ -2566,15 +2577,20 @@
     }
 
     function confirmarAsistencia() {
+      const next = getNextUpcomingEvent();
+      if (!next) {
+        showToast("ℹ️ No hay ninguna próxima actividad agendada");
+        return;
+      }
       const me = state.runners.find(r => r.id === myRunnerId) || state.runners[0];
       if (!me) {
         openNewRunnerModal();
         return;
       }
-      me.confirmed = true;
+      me.confirmed = !me.confirmed;
       saveState();
       renderAll();
-      showToast("✅ Asistencia confirmada");
+      showToast(me.confirmed ? "✅ Asistencia confirmada" : "Asistencia cancelada");
     }
 
     function getCartoonConfigFromUI() {
@@ -2838,7 +2854,7 @@
           bestTimeMs: null,
           totalKm: 0,
           joinedAt: Date.now(),
-          confirmed: true
+          confirmed: false
         });
         myRunnerId = newId;
         localStorage.setItem(OWNER_KEY, myRunnerId);
@@ -2887,6 +2903,7 @@
     }
 
     function openNewWorkoutModal() {
+      if (!canManageRaces(true)) return;
       document.getElementById("modalWorkoutTitle").textContent = "Nuevo Entreno";
       document.getElementById("wEditId").value = "";
       document.getElementById("wDate").value = "";
@@ -2913,6 +2930,7 @@
 
     function saveWorkout(e) {
       e.preventDefault();
+      if (!canManageRaces(true)) return;
       const editId = document.getElementById("wEditId").value;
       const data = {
         date: document.getElementById("wDate").value.trim(),
@@ -2937,6 +2955,8 @@
     function deleteWorkout(id) {
       if (!canManageRaces(true)) return;
       if (!confirm("¿Eliminar este entreno?")) return;
+      if (!Array.isArray(state.deletedWorkoutIds)) state.deletedWorkoutIds = [];
+      if (!state.deletedWorkoutIds.includes(id)) state.deletedWorkoutIds.push(id);
       state.workouts = state.workouts.filter(w => w.id !== id);
       saveState();
       renderAll();
@@ -3239,12 +3259,17 @@
         document.getElementById("heroTime").textContent = "🕕 --:--";
         document.getElementById("heroPlace").textContent = "📍 Maracay, VE";
       }
-      const confirmed = state.runners.filter(r => r.confirmed);
-      const avatarsHtml = confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("");
-      document.getElementById("heroAvatars").innerHTML = `
-        <div style="display:flex; align-items:center;">${avatarsHtml}</div>
-        <span style="font-size:13px; color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>
-      `;
+      const avatarsContainer = document.getElementById("heroAvatars");
+      if (!next) {
+        avatarsContainer.innerHTML = `<span style="font-size:13px; color:#94a3b8;"><strong>0</strong> confirmados (sin actividad agendada)</span>`;
+      } else {
+        const confirmed = state.runners.filter(r => r.confirmed);
+        const avatarsHtml = confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("");
+        avatarsContainer.innerHTML = `
+          <div style="display:flex; align-items:center;">${avatarsHtml}</div>
+          <span style="font-size:13px; color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>
+        `;
+      }
     }
 
     function getLifetimeStats() {
