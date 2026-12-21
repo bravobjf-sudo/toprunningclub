@@ -1792,6 +1792,7 @@
     }
 
     async function saveState() {
+      syncRunnersWithActivities(state);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1845,7 +1846,6 @@
         if (!existing) {
           map.set(item.id, { ...item });
         } else {
-          // Keep the best (lowest) time and highest totalKm so no runner's record is lost
           const bestA = item.bestTimeMs ?? Infinity;
           const bestB = existing.bestTimeMs ?? Infinity;
           const bestTimeMs = (bestA === Infinity && bestB === Infinity) ? null : Math.min(bestA, bestB);
@@ -1853,6 +1853,14 @@
           map.set(item.id, {
             ...existing,
             ...item,
+            name: item.name || existing.name,
+            gender: item.gender || existing.gender || "M",
+            birthdate: item.birthdate || existing.birthdate || "",
+            ig: item.ig || existing.ig || "",
+            photo: item.photo || existing.photo || "",
+            cartoon: item.cartoon || existing.cartoon || null,
+            cedula: item.cedula || existing.cedula || "",
+            password: item.password || existing.password || "",
             bestTimeMs,
             lastTimeMs: item.lastTimeMs ?? existing.lastTimeMs ?? null,
             totalKm,
@@ -1861,6 +1869,43 @@
         }
       });
       return Array.from(map.values());
+    }
+
+    function syncRunnersWithActivities(targetState) {
+      if (!targetState || !Array.isArray(targetState.runners)) return targetState;
+      const acts = Array.isArray(targetState.activities) ? targetState.activities : [];
+      const byRunner = new Map();
+      for (const a of acts) {
+        if (!a) continue;
+        const key = a.runnerId || a.runnerName;
+        if (!key) continue;
+        if (!byRunner.has(key)) byRunner.set(key, []);
+        byRunner.get(key).push(a);
+      }
+      targetState.runners = targetState.runners.map(r => {
+        const rActs = [
+          ...(byRunner.get(r.id) || []),
+          ...(r.name ? (byRunner.get(r.name) || []) : [])
+        ];
+        if (!rActs.length) return r;
+        let minDur = Infinity;
+        let kmSum = 0;
+        for (const a of rActs) {
+          const dur = Number(a.durationMs) || 0;
+          if (dur > 0 && dur < minDur) minDur = dur;
+          kmSum += Number(a.distanceKm) || 0;
+        }
+        const latest = rActs[0];
+        const prevBest = (r.bestTimeMs && Number(r.bestTimeMs) > 0) ? Number(r.bestTimeMs) : Infinity;
+        const bestTimeMs = Math.min(prevBest, minDur);
+        return {
+          ...r,
+          bestTimeMs: Number.isFinite(bestTimeMs) ? bestTimeMs : null,
+          lastTimeMs: (latest && Number(latest.durationMs) > 0) ? Number(latest.durationMs) : (r.lastTimeMs ?? null),
+          totalKm: Math.max(Number(r.totalKm || 0), Number(kmSum.toFixed(2)))
+        };
+      });
+      return targetState;
     }
 
     function mergeClubStates(remote, local) {
@@ -1875,12 +1920,13 @@
         const tb = Number((b.id || "").replace(/^a/, "")) || 0;
         return tb - ta;
       });
-      return {
+      const synced = syncRunnersWithActivities({
         runners: mergedRunners,
         workouts: mergedWorkouts,
         races: mergedRaces,
         activities: mergedActivities
-      };
+      });
+      return synced;
     }
 
     async function loadSharedState() {
@@ -2709,6 +2755,7 @@
     }
 
     function editWorkout(id) {
+      if (!canManageRaces(true)) return;
       const w = state.workouts.find(x => x.id === id);
       if (!w) return;
       document.getElementById("modalWorkoutTitle").textContent = "Editar Entreno";
@@ -2745,6 +2792,7 @@
     }
 
     function deleteWorkout(id) {
+      if (!canManageRaces(true)) return;
       if (!confirm("¿Eliminar este entreno?")) return;
       state.workouts = state.workouts.filter(w => w.id !== id);
       saveState();
@@ -2768,10 +2816,7 @@
     function isAdminModerator() {
       const me = state.runners.find(r => r.id === myRunnerId);
       if (!me) return false;
-      const cedulaOk = (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA;
-      const normName = normalizeName(me.name);
-      const nameOk = normName === "j f bravo" || normName === "jf bravo" || normName === normalizeName(RACE_ADMIN_NAME);
-      return cedulaOk && nameOk;
+      return (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA;
     }
 
     function canManageRaces(promptUser = true) {
@@ -3087,6 +3132,9 @@
     }
 
     function renderWorkouts() {
+      const canManage = canManageRaces(false);
+      const addWBtn = document.querySelector('#view-entrenos button[onclick="openNewWorkoutModal()"]');
+      if (addWBtn) addWBtn.style.display = canManage ? "inline-flex" : "none";
       const el = document.getElementById("workoutsList");
       if (state.workouts.length === 0) {
         el.innerHTML = `<div class="empty-state"><span class="emoji">🗓️</span>No hay entrenos programados.</div>`;
@@ -3098,8 +3146,10 @@
             <strong>${w.date}</strong>
             <div class="action-row">
               <span class="badge badge-orange">${w.type}</span>
-              <button class="btn btn-secondary btn-sm" onclick="editWorkout('${w.id}')" title="Editar">✎</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteWorkout('${w.id}')" title="Eliminar">🗑️</button>
+              ${canManageRaces(false) ? `
+                <button class="btn btn-secondary btn-sm" onclick="editWorkout('${w.id}')" title="Editar">✎</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteWorkout('${w.id}')" title="Eliminar">🗑️</button>
+              ` : ""}
             </div>
           </div>
           <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">${w.desc}</p>
@@ -3223,10 +3273,20 @@
 
     function renderTimerSelect() {
       const sel = document.getElementById("timerRunner");
+      if (!sel) return;
       const current = sel.value;
-      sel.innerHTML = state.runners.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-      if (current && state.runners.some(r => r.id === current)) sel.value = current;
-      else if (myRunnerId && state.runners.some(r => r.id === myRunnerId)) sel.value = myRunnerId;
+      const runners = Array.isArray(state.runners) ? state.runners : [];
+      const knownIds = new Set(runners.map(r => r.id));
+      const extraOptions = [];
+      for (const a of (state.activities || [])) {
+        if (a && a.runnerId && !knownIds.has(a.runnerId) && a.runnerName) {
+          knownIds.add(a.runnerId);
+          extraOptions.push(`<option value="${a.runnerId}">${a.runnerName}</option>`);
+        }
+      }
+      sel.innerHTML = runners.map(r => `<option value="${r.id}">${r.name}</option>`).join("") + extraOptions.join("");
+      if (current && Array.from(sel.options).some(o => o.value === current)) sel.value = current;
+      else if (myRunnerId && Array.from(sel.options).some(o => o.value === myRunnerId)) sel.value = myRunnerId;
     }
 
     function renderActivities() {
