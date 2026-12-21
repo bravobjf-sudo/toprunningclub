@@ -1794,7 +1794,9 @@
         { id: "w2", date: "Sábado 26 de Dic", time: "06:30 AM", place: "Parque El Ejército", type: "Fondo", desc: "Rodaje suave aeróbico en grupo" }
       ],
       races: [],
-      activities: []
+      activities: [],
+      deletedRunnerIds: [],
+      deletedActivityIds: []
     };
 
     let state = loadState();
@@ -1968,19 +1970,36 @@
       if (!remote && !local) return JSON.parse(JSON.stringify(defaultState));
       if (!remote) return local;
       if (!local) return remote;
-      const mergedRunners = mergeById(remote.runners, local.runners);
+      const deletedRunnerIds = Array.from(new Set([
+        ...((remote && Array.isArray(remote.deletedRunnerIds)) ? remote.deletedRunnerIds : []),
+        ...((local && Array.isArray(local.deletedRunnerIds)) ? local.deletedRunnerIds : [])
+      ]));
+      const deletedRunnerSet = new Set(deletedRunnerIds);
+
+      const deletedActivityIds = Array.from(new Set([
+        ...((remote && Array.isArray(remote.deletedActivityIds)) ? remote.deletedActivityIds : []),
+        ...((local && Array.isArray(local.deletedActivityIds)) ? local.deletedActivityIds : [])
+      ]));
+      const deletedActivitySet = new Set(deletedActivityIds);
+
+      const mergedRunners = mergeById(remote.runners, local.runners)
+        .filter(r => r && r.id && !deletedRunnerSet.has(r.id));
       const mergedWorkouts = mergeById(remote.workouts, local.workouts);
       const mergedRaces = mergeById(remote.races, local.races);
-      const mergedActivities = mergeById(remote.activities, local.activities).sort((a, b) => {
-        const ta = Number((a.id || "").replace(/^a/, "")) || 0;
-        const tb = Number((b.id || "").replace(/^a/, "")) || 0;
-        return tb - ta;
-      });
+      const mergedActivities = mergeById(remote.activities, local.activities)
+        .filter(a => a && a.id && !deletedActivitySet.has(a.id) && !deletedRunnerSet.has(a.runnerId))
+        .sort((a, b) => {
+          const ta = Number((a.id || "").replace(/^a/, "")) || 0;
+          const tb = Number((b.id || "").replace(/^a/, "")) || 0;
+          return tb - ta;
+        });
       const synced = syncRunnersWithActivities({
         runners: mergedRunners,
         workouts: mergedWorkouts,
         races: mergedRaces,
-        activities: mergedActivities
+        activities: mergedActivities,
+        deletedRunnerIds,
+        deletedActivityIds
       });
       return synced;
     }
@@ -2006,9 +2025,13 @@
             // If local had runners/activities not yet in remote, push merged state up
             const remoteIds = new Set((remoteData.runners || []).map(r => r.id));
             const remoteActIds = new Set((remoteData.activities || []).map(a => a.id));
+            const remoteDelR = new Set((remoteData.deletedRunnerIds || []));
+            const remoteDelA = new Set((remoteData.deletedActivityIds || []));
             const needsPush =
               merged.runners.some(r => !remoteIds.has(r.id)) ||
-              merged.activities.some(a => !remoteActIds.has(a.id));
+              merged.activities.some(a => !remoteActIds.has(a.id)) ||
+              (merged.deletedRunnerIds || []).some(id => !remoteDelR.has(id)) ||
+              (merged.deletedActivityIds || []).some(id => !remoteDelA.has(id));
             if (needsPush && navigator.onLine) {
               fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
                 method: "POST",
@@ -2843,6 +2866,14 @@
         ? `¿Seguro que deseas eliminar tu perfil "${r.name}"?`
         : `¿Seguro que deseas eliminar el perfil ajeno de "${r.name}"?`;
       if (!confirm(msg)) return;
+      if (!Array.isArray(state.deletedRunnerIds)) state.deletedRunnerIds = [];
+      if (!state.deletedRunnerIds.includes(id)) state.deletedRunnerIds.push(id);
+      if (!Array.isArray(state.deletedActivityIds)) state.deletedActivityIds = [];
+      state.activities.forEach(a => {
+        if (a && a.runnerId === id && a.id && !state.deletedActivityIds.includes(a.id)) {
+          state.deletedActivityIds.push(a.id);
+        }
+      });
       state.runners = state.runners.filter(x => x.id !== id);
       state.activities = state.activities.filter(a => a.runnerId !== id);
       if (isOwner) {
@@ -2997,6 +3028,8 @@
 
     function deleteActivity(id) {
       if (!confirm("¿Eliminar esta actividad del historial?")) return;
+      if (!Array.isArray(state.deletedActivityIds)) state.deletedActivityIds = [];
+      if (!state.deletedActivityIds.includes(id)) state.deletedActivityIds.push(id);
       state.activities = state.activities.filter(a => a.id !== id);
       saveState();
       renderAll();
