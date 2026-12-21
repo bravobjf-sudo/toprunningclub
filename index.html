@@ -1219,7 +1219,7 @@
         <div class="avatar-row" id="heroAvatars"></div>
         <button class="btn btn-primary" onclick="confirmarAsistencia()">✅ Confirmar Asistencia</button>
         <a class="btn btn-whatsapp" href="https://chat.whatsapp.com/FG5mYFalgLi3AnUpynf7p4?s=cl&p=i&iam=2" target="_blank" rel="noopener noreferrer">💬 Unirse al Grupo de WhatsApp</a>
-        <a class="btn btn-registro" href="registro-participantes.html">📝 Registro de Participantes</a>
+        <button type="button" class="btn btn-registro" id="heroRegistroBtn" onclick="hasRegisteredProfile() ? editRunner(myRunnerId) : openNewRunnerModal()">📝 Registro y Perfil (Cédula)</button>
       </div>
 
       <div class="stats-grid">
@@ -1259,9 +1259,9 @@
           <span class="quick-sub">Distancia, ritmo y splits</span>
         </div>
         <div class="quick-card" id="quickCreateProfile" onclick="hasRegisteredProfile() ? editRunner(myRunnerId) : openNewRunnerModal()">
-          <span class="quick-ico">🏃</span>
-          <strong>Foto y Avatar</strong>
-          <span class="quick-sub">Crea tu perfil completo</span>
+          <span class="quick-ico">📝</span>
+          <strong>Registro y Perfil</strong>
+          <span class="quick-sub">Inscríbete y crea tu perfil con cédula</span>
         </div>
         <div class="quick-card" onclick="openNewWorkoutModal()">
           <span class="quick-ico">🗓️</span>
@@ -1273,16 +1273,6 @@
           <strong>Agregar Carrera</strong>
           <span class="quick-sub">Publica competencia</span>
         </div>
-        <a class="quick-card" href="registro-participantes.html" style="text-decoration:none; color:inherit; grid-column: span 2; flex-direction:row; align-items:center; justify-content:space-between;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span class="quick-ico">📝</span>
-            <div>
-              <strong style="display:block;">Registro de Participantes</strong>
-              <span class="quick-sub">Inscripción oficial • Top Running Club</span>
-            </div>
-          </div>
-          <span style="font-size:18px; color:var(--orange); font-weight:900;">→</span>
-        </a>
       </div>
       <div class="founder-card">
         <div class="founder-badge">Fundador &amp; Desarrollador</div>
@@ -1619,6 +1609,34 @@
           </select>
         </div>
         <div class="form-group">
+          <label>País</label>
+          <select id="rCountry" onchange="onCountryChange()" required>
+            <option value="">Selecciona un país</option>
+            <option value="Venezuela" selected>Venezuela</option>
+            <option value="Colombia">Colombia</option>
+            <option value="España">España</option>
+            <option value="Estados Unidos">Estados Unidos</option>
+            <option value="Argentina">Argentina</option>
+            <option value="Chile">Chile</option>
+            <option value="México">México</option>
+            <option value="Perú">Perú</option>
+            <option value="Ecuador">Ecuador</option>
+            <option value="Panamá">Panamá</option>
+            <option value="República Dominicana">República Dominicana</option>
+            <option value="Brasil">Brasil</option>
+            <option value="Uruguay">Uruguay</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Estado / Provincia</label>
+          <select id="rState" required></select>
+        </div>
+        <div class="form-group">
+          <label>Ciudad</label>
+          <input type="text" id="rCity" placeholder="Ej: Maracay" required />
+        </div>
+        <div class="form-group">
           <label>Instagram (opcional)</label>
           <input type="text" id="rIg" placeholder="Ej: @jfbravo.run" />
         </div>
@@ -1891,6 +1909,9 @@
             name: item.name || existing.name,
             gender: item.gender || existing.gender || "M",
             birthdate: item.birthdate || existing.birthdate || "",
+            country: item.country || existing.country || "",
+            state: item.state || existing.state || "",
+            city: item.city || existing.city || "",
             ig: item.ig || existing.ig || "",
             photo: item.photo || existing.photo || "",
             cartoon: item.cartoon || existing.cartoon || null,
@@ -2597,6 +2618,49 @@
         state.runners.some(r => r.id === myRunnerId);
     }
 
+    const STATES_BY_COUNTRY = {
+      "Venezuela": [
+        "Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar",
+        "Carabobo", "Cojedes", "Delta Amacuro", "Distrito Capital", "Falcón",
+        "Guárico", "La Guaira", "Lara", "Mérida", "Miranda", "Monagas",
+        "Nueva Esparta", "Portuguesa", "Sucre", "Táchira", "Trujillo",
+        "Yaracuy", "Zulia"
+      ],
+      "Colombia": ["Antioquia", "Atlántico", "Bogotá D.C.", "Bolívar", "Boyacá", "Cundinamarca", "Norte de Santander", "Santander", "Valle del Cauca", "Otro"],
+      "España": ["Andalucía", "Cataluña", "Comunidad de Madrid", "Comunidad Valenciana", "Galicia", "Islas Canarias", "País Vasco", "Otra"],
+      "Estados Unidos": ["California", "Florida", "Georgia", "Illinois", "New Jersey", "New York", "North Carolina", "Texas", "Otro"],
+      "Argentina": ["Buenos Aires", "CABA", "Córdoba", "Mendoza", "Santa Fe", "Otra"],
+      "Chile": ["Antofagasta", "Biobío", "Región Metropolitana", "Valparaíso", "Otra"],
+      "México": ["CDMX", "Jalisco", "Nuevo León", "Puebla", "Quintana Roo", "Yucatán", "Otro"],
+      "Perú": ["Arequipa", "Cusco", "La Libertad", "Lima", "Piura", "Otro"],
+      "Ecuador": ["Azuay", "Guayas", "Manabí", "Pichincha", "Otra"],
+      "Panamá": ["Chiriquí", "Colón", "Panamá", "Panamá Oeste", "Otra"],
+      "República Dominicana": ["Distrito Nacional", "La Altagracia", "Santiago", "Santo Domingo", "Otra"],
+      "Brasil": ["Minas Gerais", "Paraná", "Rio de Janeiro", "São Paulo", "Otro"],
+      "Uruguay": ["Canelones", "Maldonado", "Montevideo", "Otro"],
+      "Otro": ["No aplica / Otro"]
+    };
+
+    function populateStatesForCountry(country, selectedState = "") {
+      const stateSel = document.getElementById("rState");
+      if (!stateSel) return;
+      const list = STATES_BY_COUNTRY[country] || ["No aplica / Otro"];
+      stateSel.innerHTML = `<option value="">Selecciona un estado</option>` +
+        list.map(st => `<option value="${st}">${st}</option>`).join("");
+      if (selectedState && list.includes(selectedState)) {
+        stateSel.value = selectedState;
+      } else if (country === "Venezuela" && !selectedState) {
+        stateSel.value = "Aragua";
+      } else {
+        stateSel.value = "";
+      }
+    }
+
+    function onCountryChange() {
+      const country = document.getElementById("rCountry").value;
+      populateStatesForCountry(country, "");
+    }
+
     function openNewRunnerModal() {
       if (hasRegisteredProfile()) {
         showToast("🔒 Ya registraste tu perfil. Edítalo con tu cédula/PIN.");
@@ -2614,6 +2678,9 @@
       document.getElementById("rName").value = "";
       document.getElementById("rGender").value = "M";
       document.getElementById("rBirthdate").value = "";
+      document.getElementById("rCountry").value = "Venezuela";
+      populateStatesForCountry("Venezuela", "Aragua");
+      document.getElementById("rCity").value = "";
       document.getElementById("rIg").value = "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = "";
@@ -2658,6 +2725,10 @@
       document.getElementById("rName").value = r.name;
       document.getElementById("rGender").value = normalizeGender(r.gender);
       document.getElementById("rBirthdate").value = r.birthdate || "";
+      const rCountryVal = r.country || "Venezuela";
+      document.getElementById("rCountry").value = rCountryVal;
+      populateStatesForCountry(rCountryVal, r.state || "");
+      document.getElementById("rCity").value = r.city || "";
       document.getElementById("rIg").value = r.ig || "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = r.photo || "";
@@ -2683,6 +2754,9 @@
       const name = document.getElementById("rName").value.trim();
       const gender = normalizeGender(document.getElementById("rGender").value);
       const birthdate = document.getElementById("rBirthdate").value;
+      const country = document.getElementById("rCountry").value;
+      const rState = document.getElementById("rState").value;
+      const city = document.getElementById("rCity").value.trim();
       const ig = document.getElementById("rIg").value.trim();
       const cedula = (document.getElementById("rCedula").value || "").replace(/\D/g, "");
       const password = (document.getElementById("rPassword").value || "").trim();
@@ -2701,6 +2775,9 @@
           r.name = name;
           r.gender = gender;
           r.birthdate = birthdate;
+          r.country = country;
+          r.state = rState;
+          r.city = city;
           r.ig = ig;
           r.photo = photo;
           r.cartoon = cartoon;
@@ -2731,7 +2808,7 @@
           id: newId,
           cedula,
           password,
-          name, gender, birthdate, ig,
+          name, gender, birthdate, country, state: rState, city, ig,
           photo,
           cartoon,
           lastTimeMs: null,
@@ -3214,7 +3291,7 @@
                 ${isOwner ? `<span class="badge badge-orange" style="font-size:9px; padding:2px 6px;">Tú</span>` : ""}
                 ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
               </div>
-              <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}</div>
+              <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}${(r.city || r.state || r.country) ? ` • 📍 ${[r.city, r.state, r.country].filter(Boolean).join(", ")}` : ""}</div>
               <div class="runner-times">
                 <span class="time-pill ${timeMs ? 'highlight' : ''}">Mejor tiempo (PB): ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
                 <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
@@ -3426,8 +3503,12 @@
       if (quickCard) {
         const strongEl = quickCard.querySelector("strong");
         const subEl = quickCard.querySelector(".quick-sub");
-        if (strongEl) strongEl.textContent = registered ? "Editar Mi Perfil" : "Foto y Avatar";
-        if (subEl) subEl.textContent = registered ? "Usa tu cédula como PIN" : "Crea tu perfil con cédula";
+        if (strongEl) strongEl.textContent = registered ? "Editar Mi Perfil" : "Registro y Perfil";
+        if (subEl) subEl.textContent = registered ? "Usa tu cédula como PIN" : "Inscríbete y crea tu perfil con cédula";
+      }
+      const heroRegBtn = document.getElementById("heroRegistroBtn");
+      if (heroRegBtn) {
+        heroRegBtn.textContent = registered ? "✏️ Editar Mi Perfil (Cédula)" : "📝 Registro y Perfil (Cédula)";
       }
     }
 
