@@ -737,8 +737,8 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px 16px;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 8px 2px 16px;
     }
 
     .nav-btn {
@@ -847,6 +847,81 @@
 
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
 
+    .lifetime-km-card {
+      background: linear-gradient(135deg, rgba(0, 168, 255, 0.14), rgba(16, 185, 129, 0.10));
+      border: 1px solid rgba(0, 168, 255, 0.35);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lifetime-km-val {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .lifetime-km-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .activity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .activity-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .activity-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .activity-stat-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .activity-stat-lbl {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
     .footer-note {
       text-align: center;
       font-size: 11px;
@@ -904,6 +979,18 @@
         <div class="stat-box">
           <div class="stat-val" id="statRaces" style="color:var(--red)">0</div>
           <div class="stat-label">Carreras</div>
+        </div>
+      </div>
+
+      <div class="lifetime-km-card" onclick="switchView('actividades')" style="cursor:pointer;">
+        <div>
+          <div class="lifetime-km-label">Histórico desde el día 1</div>
+          <div class="lifetime-km-val" id="statLifetimeKm">0.00 km</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;">Toca para ver tus actividades guardadas</div>
+        </div>
+        <div style="text-align:right;">
+          <span class="badge badge-green" id="syncStatusBadge">Offline Ready</span>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:6px; font-weight:700;" id="statTotalRuns">0 carreras</div>
         </div>
       </div>
 
@@ -987,6 +1074,29 @@
       <div id="activitiesList"></div>
     </section>
 
+    <section id="view-actividades" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Mis Actividades</h2>
+          <p>Historial offline y en la nube (tipo Strava / NRC)</p>
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:auto;" onclick="switchView('cronometro')">+ Correr</button>
+      </div>
+
+      <div class="lifetime-km-card" style="cursor:default;">
+        <div>
+          <div class="lifetime-km-label">Kilómetros Totales (Día 1)</div>
+          <div class="lifetime-km-val" id="actTotalKm">0.00 km</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:18px; font-weight:900; color:var(--orange);" id="actTotalRuns">0</div>
+          <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Sesiones</div>
+        </div>
+      </div>
+
+      <div id="activitiesFullList"></div>
+    </section>
+
     <section id="view-entrenos" class="view">
       <div class="section-head">
         <div>
@@ -1037,6 +1147,9 @@
     </button>
     <button class="nav-btn" data-view="cronometro" onclick="switchView('cronometro')">
       <span class="ico">📡</span><span>Correr</span>
+    </button>
+    <button class="nav-btn" data-view="actividades" onclick="switchView('actividades')">
+      <span class="ico">📋</span><span>Actividades</span>
     </button>
     <button class="nav-btn" data-view="ranking" onclick="switchView('ranking')">
       <span class="ico">🏆</span><span>Ranking</span>
@@ -1768,12 +1881,54 @@
       `).join("");
     }
 
+    const DRAFT_RUN_KEY = "trc_active_run_draft_v1";
+
+    function saveActiveRunDraft() {
+      if (!running && elapsedMs < 1000 && distanceKm === 0) {
+        localStorage.removeItem(DRAFT_RUN_KEY);
+        return;
+      }
+      const draft = {
+        elapsedMs: elapsedMs + (running ? Date.now() - startTime : 0),
+        distanceKm,
+        nextKmSplit,
+        lastSplitMs,
+        kmSplits,
+        runnerId: document.getElementById("timerRunner") ? document.getElementById("timerRunner").value : myRunnerId,
+        savedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(DRAFT_RUN_KEY, JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function restoreActiveRunDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_RUN_KEY);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (!draft || (!draft.elapsedMs && !draft.distanceKm)) return;
+        elapsedMs = Number(draft.elapsedMs) || 0;
+        distanceKm = Number(draft.distanceKm) || 0;
+        nextKmSplit = Number(draft.nextKmSplit) || 1;
+        lastSplitMs = Number(draft.lastSplitMs) || 0;
+        kmSplits = Array.isArray(draft.kmSplits) ? draft.kmSplits : [];
+        if (elapsedMs >= 1000 || distanceKm > 0) {
+          renderSplits();
+          updateTimerUI();
+          setGpsStatus("💾 Sesión recuperada (en pausa)", "");
+          showToast("💾 Recuperamos tu carrera guardada");
+        }
+      } catch (e) {}
+    }
+
     function updateTimerUI() {
       const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
       document.getElementById("timerDisplay").textContent = formatTime(totalMs);
       document.getElementById("distanceDisplay").textContent = `${distanceKm.toFixed(2)} km`;
       document.getElementById("paceDisplay").textContent = formatPace(totalMs, distanceKm);
       document.getElementById("btnFinishSave").disabled = totalMs < 1000;
+      if (running) saveActiveRunDraft();
     }
 
     function toggleTimer() {
@@ -1814,6 +1969,7 @@
       btn.textContent = "▶ Iniciar GPS";
       btn.classList.remove("btn-danger");
       btn.classList.add("btn-primary");
+      localStorage.removeItem(DRAFT_RUN_KEY);
       updateTimerUI();
     }
 
@@ -1844,6 +2000,7 @@
         pace: paceStr,
         durationMs: totalMs,
         splits: kmSplits.slice(),
+        pendingSync: !navigator.onLine,
         date: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
       });
 
@@ -2470,10 +2627,33 @@
       `;
     }
 
+    function getLifetimeStats() {
+      const acts = state.activities || [];
+      const totalKmActs = acts.reduce((sum, a) => sum + (Number(a.distanceKm) || 0), 0);
+      const totalKmRunners = (state.runners || []).reduce((sum, r) => sum + (Number(r.totalKm) || 0), 0);
+      return {
+        totalKm: Math.max(totalKmActs, totalKmRunners),
+        totalRuns: acts.length
+      };
+    }
+
     function renderStats() {
       document.getElementById("statMembers").textContent = state.runners.length;
       document.getElementById("statWorkouts").textContent = state.workouts.length;
       document.getElementById("statRaces").textContent = state.races.length;
+      const life = getLifetimeStats();
+      const kmEl = document.getElementById("statLifetimeKm");
+      const runsEl = document.getElementById("statTotalRuns");
+      const actKmEl = document.getElementById("actTotalKm");
+      const actRunsEl = document.getElementById("actTotalRuns");
+      if (kmEl) kmEl.textContent = `${life.totalKm.toFixed(2)} km`;
+      if (runsEl) runsEl.textContent = `${life.totalRuns} ${life.totalRuns === 1 ? "carrera" : "carreras"}`;
+      if (actKmEl) actKmEl.textContent = `${life.totalKm.toFixed(2)} km`;
+      if (actRunsEl) actRunsEl.textContent = String(life.totalRuns);
+      const syncEl = document.getElementById("syncStatusBadge");
+      if (syncEl) {
+        syncEl.textContent = navigator.onLine ? "Guardado local + Nube" : "Guardado Offline";
+      }
     }
 
     function renderWorkouts() {
@@ -2620,11 +2800,14 @@
 
     function renderActivities() {
       const el = document.getElementById("activitiesList");
+      const fullEl = document.getElementById("activitiesFullList");
       if (state.activities.length === 0) {
-        el.innerHTML = `<div class="empty-state"><span class="emoji">📡</span>Aún no hay actividades grabadas con GPS.</div>`;
+        const empty = `<div class="empty-state"><span class="emoji">📡</span>Aún no hay actividades grabadas con GPS.<br><span style="font-size:11px;">Todo lo que grabes quedará guardado en tu teléfono incluso sin datos.</span></div>`;
+        if (el) el.innerHTML = empty;
+        if (fullEl) fullEl.innerHTML = empty;
         return;
       }
-      el.innerHTML = state.activities.map(a => {
+      const compactHtml = state.activities.map(a => {
         const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
         return `
           <div class="card">
@@ -2633,7 +2816,7 @@
               <div class="runner-info">
                 <div class="runner-name">
                   <span>${a.runnerName}</span>
-                  <span class="badge badge-blue" style="font-size:10px;">${a.distanceKm.toFixed(2)} km</span>
+                  <span class="badge badge-blue" style="font-size:10px;">${Number(a.distanceKm || 0).toFixed(2)} km</span>
                 </div>
                 <div class="runner-meta">🔒 GPS • ${a.pace} • ${a.date}</div>
               </div>
@@ -2647,6 +2830,50 @@
           </div>
         `;
       }).join("");
+
+      const fullHtml = state.activities.map(a => {
+        const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
+        const splitsHtml = (a.splits && a.splits.length)
+          ? `<div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">` +
+            a.splits.map(s => `<div class="split-row"><span><strong>Km ${s.km}</strong></span><span style="color:var(--orange); font-weight:700;">${formatCompactTime(s.splitMs)} /km</span><span style="color:var(--muted);">Total ${formatTime(s.totalMs)}</span></div>`).join("") +
+            `</div>`
+          : "";
+        return `
+          <div class="activity-card">
+            <div class="activity-header">
+              <div class="runner-row" style="gap:8px;">
+                ${renderAvatar(runner, true)}
+                <div>
+                  <div style="font-size:14px; font-weight:800;">${a.runnerName}</div>
+                  <div style="font-size:11px; color:var(--muted);">${a.date}</div>
+                </div>
+              </div>
+              <div class="action-row">
+                ${a.pendingSync ? `<span class="offline-pill">Offline</span>` : `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">Guardada</span>`}
+                ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
+              </div>
+            </div>
+            <div class="activity-stats-row">
+              <div>
+                <div class="activity-stat-val" style="color:var(--blue);">${Number(a.distanceKm || 0).toFixed(2)} km</div>
+                <div class="activity-stat-lbl">Distancia</div>
+              </div>
+              <div>
+                <div class="activity-stat-val" style="color:var(--orange);">${a.pace || "--:-- /km"}</div>
+                <div class="activity-stat-lbl">Ritmo</div>
+              </div>
+              <div>
+                <div class="activity-stat-val" style="color:var(--green);">${formatTime(a.durationMs)}</div>
+                <div class="activity-stat-lbl">Tiempo</div>
+              </div>
+            </div>
+            ${splitsHtml}
+          </div>
+        `;
+      }).join("");
+
+      if (el) el.innerHTML = compactHtml;
+      if (fullEl) fullEl.innerHTML = fullHtml;
     }
 
     function syncRegistrationUI() {
@@ -2710,7 +2937,18 @@
     }
 
     renderAll();
+    restoreActiveRunDraft();
     initFloatingAvatars();
+    window.addEventListener("online", () => {
+      renderStats();
+      saveState();
+    });
+    window.addEventListener("offline", () => {
+      renderStats();
+    });
+    window.addEventListener("beforeunload", () => {
+      saveActiveRunDraft();
+    });
     setInterval(updateVenezuelaClock, 1000);
 
     (async function syncBoot() {
