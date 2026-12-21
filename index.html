@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="author" content="José Bravo — Fundador y Desarrollador de Top Running Club" />
   <title>Top Running Club | Made For Running Time</title>
   <style>
     :root {
@@ -922,11 +923,52 @@
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
 
+    .founder-card {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(0, 168, 255, 0.12));
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: 16px;
+      margin-bottom: 8px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.10);
+    }
+    .founder-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--orange);
+      background: rgba(255, 107, 0, 0.16);
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .founder-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .founder-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .founder-team {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
     .footer-note {
       text-align: center;
       font-size: 11px;
       color: var(--muted);
       margin-top: 24px;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -1019,8 +1061,19 @@
           <span class="quick-sub">Publica competencia</span>
         </div>
       </div>
-      <p style="font-size:11px; color:var(--muted); text-align:center;">
-        Tip: Toca y arrastra los corredores de cuerpo completo que se mueven por la pantalla.
+      <div class="founder-card">
+        <div class="founder-badge">Fundador &amp; Desarrollador</div>
+        <div class="founder-name">José Bravo</div>
+        <div class="founder-sub">
+          Creador de esta aplicación y fundador de <strong>Top Running Club</strong>.<br />
+          Construida para el running real en Maracay, VE 🇻🇪.
+        </div>
+        <div class="founder-team">
+          Equipo fundador en pantalla: <strong>JF Bravo</strong>, Leader, Ares, Jefferson, Yosmari y Lizz.
+        </div>
+      </div>
+      <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">
+        Tip: Toca y arrastra al equipo fundador que se mueve por la pantalla.
       </p>
     </section>
 
@@ -1112,12 +1165,17 @@
       <div class="section-head">
         <div>
           <h2>Ranking General</h2>
-          <p>Cada corredor edita o elimina solo su propio perfil</p>
+          <p>Calculado por <strong>mejor tiempo (PB)</strong> • Todos los inscritos • Cada corredor edita o elimina solo su propio perfil</p>
         </div>
         <button id="btnAddProfileRanking" class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">+ Perfil</button>
       </div>
+      <div class="card" style="padding:10px 14px; margin-bottom:12px; background:rgba(0,168,255,0.08); border-color:rgba(0,168,255,0.35);">
+        <div style="font-size:12px; color:#e2e8f0;">
+          ⏱️ <strong>Criterio oficial:</strong> el ranking se calcula exclusivamente según el <strong>mejor tiempo (PB)</strong> registrado de cada inscrito. Quienes aún no tienen tiempo aparecen como <em>Pendiente</em>.
+        </div>
+      </div>
       <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-gender-filter="ALL" onclick="setRankingGenderFilter('ALL')">Todos</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-gender-filter="ALL" onclick="setRankingGenderFilter('ALL')">Todos los inscritos</button>
         <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="M" onclick="setRankingGenderFilter('M')">👨 Masculino</button>
         <button type="button" class="btn btn-secondary btn-sm" style="width:auto;" data-gender-filter="F" onclick="setRankingGenderFilter('F')">👩 Femenino</button>
       </div>
@@ -1135,7 +1193,10 @@
       <div id="racesList"></div>
     </section>
 
-    <div class="footer-note">Top Running Club • Maracay, VE • Gratis y sin fines de lucro</div>
+    <div class="footer-note">
+      <strong>Top Running Club</strong> • Maracay, VE • Gratis y sin fines de lucro<br />
+      Desarrollado por <strong>José Bravo</strong> • Fundador de Top Running Club
+    </div>
   </main>
 
   <nav class="bottom-nav">
@@ -1481,6 +1542,17 @@
             updated_at: new Date().toISOString()
           }])
         });
+        if (res.ok) {
+          let changed = false;
+          (state.activities || []).forEach(a => {
+            if (a.pendingSync) { a.pendingSync = false; changed = true; }
+          });
+          if (changed) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderActivities();
+            renderStats();
+          }
+        }
         if (!res.ok) {
           console.warn("Error HTTP guardando en Supabase:", res.status);
           if (res.status === 401 || res.status === 403) {
@@ -1492,6 +1564,55 @@
       } catch (err) {
         console.warn("Error guardando en Supabase:", err);
       }
+    }
+
+    function mergeById(primaryArr, secondaryArr) {
+      const map = new Map();
+      (secondaryArr || []).forEach(item => {
+        if (item && item.id) map.set(item.id, { ...item });
+      });
+      (primaryArr || []).forEach(item => {
+        if (!item || !item.id) return;
+        const existing = map.get(item.id);
+        if (!existing) {
+          map.set(item.id, { ...item });
+        } else {
+          // Keep the best (lowest) time and highest totalKm so no runner's record is lost
+          const bestA = item.bestTimeMs ?? Infinity;
+          const bestB = existing.bestTimeMs ?? Infinity;
+          const bestTimeMs = (bestA === Infinity && bestB === Infinity) ? null : Math.min(bestA, bestB);
+          const totalKm = Math.max(Number(item.totalKm || 0), Number(existing.totalKm || 0));
+          map.set(item.id, {
+            ...existing,
+            ...item,
+            bestTimeMs,
+            lastTimeMs: item.lastTimeMs ?? existing.lastTimeMs ?? null,
+            totalKm,
+            confirmed: Boolean(item.confirmed || existing.confirmed)
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function mergeClubStates(remote, local) {
+      if (!remote && !local) return JSON.parse(JSON.stringify(defaultState));
+      if (!remote) return local;
+      if (!local) return remote;
+      const mergedRunners = mergeById(remote.runners, local.runners);
+      const mergedWorkouts = mergeById(remote.workouts, local.workouts);
+      const mergedRaces = mergeById(remote.races, local.races);
+      const mergedActivities = mergeById(remote.activities, local.activities).sort((a, b) => {
+        const ta = Number((a.id || "").replace(/^a/, "")) || 0;
+        const tb = Number((b.id || "").replace(/^a/, "")) || 0;
+        return tb - ta;
+      });
+      return {
+        runners: mergedRunners,
+        workouts: mergedWorkouts,
+        races: mergedRaces,
+        activities: mergedActivities
+      };
     }
 
     async function loadSharedState() {
@@ -1510,8 +1631,29 @@
           const rows = await res.json();
           const remoteData = rows && rows[0] && rows[0].data;
           if (remoteData && Array.isArray(remoteData.runners)) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(remoteData));
-            return remoteData;
+            const merged = mergeClubStates(remoteData, localState || state);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            // If local had runners/activities not yet in remote, push merged state up
+            const remoteIds = new Set((remoteData.runners || []).map(r => r.id));
+            const remoteActIds = new Set((remoteData.activities || []).map(a => a.id));
+            const needsPush =
+              merged.runners.some(r => !remoteIds.has(r.id)) ||
+              merged.activities.some(a => !remoteActIds.has(a.id));
+            if (needsPush && navigator.onLine) {
+              fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
+                method: "POST",
+                headers: {
+                  ...sbHeaders,
+                  "Prefer": "resolution=merge-duplicates,return=minimal"
+                },
+                body: JSON.stringify([{
+                  id: TRC_STATE_ROW_ID,
+                  data: merged,
+                  updated_at: new Date().toISOString()
+                }])
+              }).catch(() => {});
+            }
+            return merged;
           }
           const seed = (localState && Array.isArray(localState.runners)) ? localState : state;
           await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
@@ -2701,7 +2843,7 @@
               </div>
               <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}</div>
               <div class="runner-times">
-                <span class="time-pill ${timeMs ? 'highlight' : ''}">Tiempo: ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
+                <span class="time-pill ${timeMs ? 'highlight' : ''}">Mejor tiempo (PB): ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
                 <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
               </div>
             </div>
@@ -2953,20 +3095,25 @@
 
     (async function syncBoot() {
       const latest = await loadSharedState();
-      if (latest && JSON.stringify(latest) !== JSON.stringify(state)) {
-        state = latest;
+      if (latest) {
+        state = mergeClubStates(latest, state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         renderAll();
         initFloatingAvatars();
       }
       setInterval(async () => {
         if (document.querySelector(".modal-backdrop.open")) return;
         const remote = await loadSharedState();
-        if (remote && JSON.stringify(remote) !== JSON.stringify(state)) {
-          state = remote;
-          renderAll();
-          initFloatingAvatars();
+        if (remote) {
+          const merged = mergeClubStates(remote, state);
+          if (JSON.stringify(merged) !== JSON.stringify(state)) {
+            state = merged;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+            initFloatingAvatars();
+          }
         }
-      }, 10000);
+      }, 6000);
     })();
   </script>
 </body>
