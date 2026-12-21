@@ -1167,6 +1167,54 @@
     .btn-registro:hover {
       opacity: 0.94;
     }
+
+    .oled-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000000;
+      color: #e2e8f0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .oled-overlay.active {
+      display: flex;
+    }
+    .oled-metric {
+      margin: 14px 0;
+    }
+    .oled-val {
+      font-size: 56px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .oled-val.blue { color: #38bdf8; }
+    .oled-val.orange { color: #fb923c; }
+    .oled-lbl {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .oled-exit-hint {
+      position: absolute;
+      bottom: 36px;
+      font-size: 12px;
+      color: #475569;
+      border: 1px solid #1e293b;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
@@ -1241,7 +1289,7 @@
         <div>
           <div class="lifetime-km-label">Histórico desde el día 1</div>
           <div class="lifetime-km-val" id="statLifetimeKm">0.00 km</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:2px;">Toca para ver tus actividades guardadas</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;">Histórico individual del corredor activo • Toca para ver tus actividades</div>
         </div>
         <div style="text-align:right;">
           <span class="badge badge-green" id="syncStatusBadge">Offline Ready</span>
@@ -1326,6 +1374,9 @@
         </div>
         <button id="btnFinishSave" class="btn btn-orange" style="width:100%; margin-top:10px;" onclick="finishAndSaveActivity()" disabled>
           💾 Finalizar y Guardar en Ranking
+        </button>
+        <button id="btnOledMode" type="button" class="btn btn-secondary" style="width:100%; margin-top:8px;" onclick="toggleOledMode(true)">
+          🌙 Modo Bolsillo / Pantalla Negra (Ahorro OLED)
         </button>
 
         <div id="splitsBox" class="splits-box">
@@ -2491,7 +2542,11 @@
       document.getElementById("distanceDisplay").textContent = `${distanceKm.toFixed(2)} km`;
       document.getElementById("paceDisplay").textContent = formatPace(totalMs, distanceKm);
       document.getElementById("btnFinishSave").disabled = totalMs < 1000;
-      if (running) saveActiveRunDraft();
+      if (running) {
+        saveActiveRunDraft();
+        updateOledUI();
+        updateLockscreenNotification(false);
+      }
     }
 
     function toggleTimer() {
@@ -2501,6 +2556,10 @@
         startTime = Date.now();
         timerInterval = setInterval(updateTimerUI, 250);
         startGpsTracking();
+        requestWakeLock();
+        ensureNotifPermission().then(ok => {
+          if (ok) updateLockscreenNotification(true);
+        });
         btn.textContent = "⏸ Pausar";
         btn.classList.remove("btn-primary");
         btn.classList.add("btn-danger");
@@ -2509,6 +2568,8 @@
         elapsedMs += Date.now() - startTime;
         clearInterval(timerInterval);
         stopGpsTracking();
+        releaseWakeLock();
+        updateLockscreenNotification(true);
         setGpsStatus("⏸ GPS en pausa", "");
         btn.textContent = "▶ Reanudar";
         btn.classList.remove("btn-danger");
@@ -2534,6 +2595,9 @@
       btn.textContent = "▶ Iniciar GPS";
       btn.classList.remove("btn-danger");
       btn.classList.add("btn-primary");
+      releaseWakeLock();
+      clearLockscreenNotification();
+      toggleOledMode(false);
       localStorage.removeItem(DRAFT_RUN_KEY);
       updateTimerUI();
     }
@@ -3272,13 +3336,27 @@
       }
     }
 
+    function getCurrentRunnerId() {
+      const timerSel = document.getElementById("timerRunner");
+      if (timerSel && timerSel.value) return timerSel.value;
+      return myRunnerId || (state.runners[0] && state.runners[0].id) || "";
+    }
+
     function getLifetimeStats() {
-      const acts = state.activities || [];
-      const totalKmActs = acts.reduce((sum, a) => sum + (Number(a.distanceKm) || 0), 0);
-      const totalKmRunners = (state.runners || []).reduce((sum, r) => sum + (Number(r.totalKm) || 0), 0);
+      const targetId = getCurrentRunnerId();
+      const runner = (state.runners || []).find(r => r.id === targetId);
+      const acts = (state.activities || []).filter(a => {
+        if (!a) return false;
+        if (targetId && a.runnerId === targetId) return true;
+        if (runner && runner.name && a.runnerName === runner.name) return true;
+        return false;
+      });
+      const kmFromActs = acts.reduce((sum, a) => sum + (Number(a.distanceKm) || 0), 0);
+      const kmFromRunner = runner ? (Number(runner.totalKm) || 0) : 0;
       return {
-        totalKm: Math.max(totalKmActs, totalKmRunners),
-        totalRuns: acts.length
+        totalKm: acts.length > 0 ? kmFromActs : kmFromRunner,
+        totalRuns: acts.length,
+        runnerName: runner ? runner.name : "Tu perfil"
       };
     }
 
@@ -4009,7 +4087,16 @@
       shareTextHelper("Actividad | Top Running Club", shareText);
     }
 
+    function bindTimerRunnerChange() {
+      const sel = document.getElementById("timerRunner");
+      if (sel && !sel.dataset.boundStats) {
+        sel.dataset.boundStats = "1";
+        sel.addEventListener("change", () => renderStats());
+      }
+    }
+
     function renderAll() {
+      bindTimerRunnerChange();
       renderHero();
       renderBirthdays();
       renderStats();
@@ -4573,6 +4660,125 @@
       rvRecorder.start();
       restartRoutePlayback();
     }
+  
+    // === Notificación persistente en pantalla de bloqueo + Wake Lock + Modo OLED ===
+    let swReg = null;
+    let wakeLockObj = null;
+    let lastNotifUpdate = 0;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then(reg => {
+        swReg = reg;
+      }).catch(() => {});
+    }
+
+    async function requestWakeLock() {
+      if ("wakeLock" in navigator) {
+        try {
+          wakeLockObj = await navigator.wakeLock.request("screen");
+        } catch (e) {}
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockObj) {
+        try { wakeLockObj.release(); } catch (e) {}
+        wakeLockObj = null;
+      }
+    }
+
+    function toggleOledMode(show) {
+      const ov = document.getElementById("oledOverlay");
+      if (!ov) return;
+      if (show) {
+        ov.classList.add("active");
+        requestWakeLock();
+        updateOledUI();
+      } else {
+        ov.classList.remove("active");
+        if (!running) releaseWakeLock();
+      }
+    }
+
+    function updateOledUI() {
+      const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
+      const dEl = document.getElementById("oledDist");
+      const pEl = document.getElementById("oledPace");
+      const tEl = document.getElementById("oledTime");
+      if (dEl) dEl.textContent = distanceKm.toFixed(2);
+      if (pEl) pEl.textContent = formatPace(totalMs, distanceKm).replace(" /km", "");
+      if (tEl) tEl.textContent = formatTime(totalMs);
+    }
+
+    async function ensureNotifPermission() {
+      if (!("Notification" in window)) return false;
+      if (Notification.permission === "granted") return true;
+      if (Notification.permission !== "denied") {
+        const res = await Notification.requestPermission();
+        return res === "granted";
+      }
+      return false;
+    }
+
+    function updateLockscreenNotification(force = false) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const now = Date.now();
+      if (!force && now - lastNotifUpdate < 3000) return;
+      lastNotifUpdate = now;
+
+      const totalMs = elapsedMs + (running ? now - startTime : 0);
+      const title = `🏃 TRC: ${distanceKm.toFixed(2)} km • ${formatTime(totalMs)}`;
+      const body = `Ritmo: ${formatPace(totalMs, distanceKm)} • Toca para abrir el cronómetro`;
+      const options = {
+        body,
+        tag: "trc-live-run",
+        renotify: false,
+        silent: true,
+        requireInteraction: true
+      };
+
+      if (swReg && swReg.showNotification) {
+        swReg.showNotification(title, options).catch(() => {});
+      } else {
+        try { new Notification(title, options); } catch (e) {}
+      }
+    }
+
+    function clearLockscreenNotification() {
+      if (swReg && swReg.getNotifications) {
+        swReg.getNotifications({ tag: "trc-live-run" }).then(list => {
+          list.forEach(n => n.close());
+        }).catch(() => {});
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && running) {
+        requestWakeLock();
+      }
+    });
+
   </script>
+
+  <div id="oledOverlay" class="oled-overlay" ondblclick="toggleOledMode(false)">
+    <div style="font-size:11px; color:#475569; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:10px;">
+      TOP RUNNING CLUB • GPS ACTIVO
+    </div>
+    <div class="oled-metric">
+      <div class="oled-val blue" id="oledDist">0.00</div>
+      <div class="oled-lbl">Kilómetros</div>
+    </div>
+    <div class="oled-metric">
+      <div class="oled-val orange" id="oledPace">--:--</div>
+      <div class="oled-lbl">Ritmo (min/km)</div>
+    </div>
+    <div class="oled-metric">
+      <div class="oled-val" id="oledTime">00:00:00</div>
+      <div class="oled-lbl">Tiempo</div>
+    </div>
+    <div class="oled-exit-hint" onclick="toggleOledMode(false)">
+      Toca aquí o doble toque para volver
+    </div>
+  </div>
 </body>
 </html>
