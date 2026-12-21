@@ -70,13 +70,21 @@
       display: block;
     }
 
-    .brand-banner-video {
-      height: 46px;
+    .hero-banner-video-card {
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-banner-video {
       width: 100%;
-      max-width: 340px;
-      border-radius: 10px;
-      object-fit: cover;
+      height: auto;
+      max-height: 260px;
       display: block;
+      object-fit: contain;
       background: #0b0f19;
     }
 
@@ -1080,6 +1088,60 @@
       margin-top: 10px;
     }
 
+
+    .share-card-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070b14;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      touch-action: none;
+    }
+
+    #shareCardCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #shareCardCanvas:active {
+      cursor: grabbing;
+    }
+
+    .share-editor-hint {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .share-editor-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .share-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .share-editor-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--orange);
+    }
+
     .route-rec-badge.active {
       display: flex;
     }
@@ -1089,16 +1151,7 @@
 
   <header class="header">
     <div class="brand">
-      <video
-        class="brand-banner-video"
-        src="banner.mp4"
-        poster="banner.jpg"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-      ></video>
+      <img src="banner.jpg" alt="Top Running Club - Made For Running Time" class="brand-logo-img" />
     </div>
     <div class="location-pill">Maracay, VE 🇻🇪</div>
   </header>
@@ -1112,6 +1165,18 @@
   <main class="container">
 
     <section id="view-inicio" class="view active">
+      <div class="hero-banner-video-card">
+        <video
+          class="hero-banner-video"
+          src="banner.mp4"
+          poster="banner.jpg"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
       <div id="birthdayBanner" style="display:none;"></div>
       <div class="hero-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -1554,6 +1619,54 @@
         </div>
         <button type="submit" class="btn btn-primary">Guardar Carrera</button>
       </form>
+    </div>
+  </div>
+
+
+  <div id="modalShareCard" class="modal-backdrop" onclick="if(event.target===this) closeShareCardModal()">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>📤 Tarjeta de Actividad (Editable)</h3>
+        <button class="close-btn" onclick="closeShareCardModal()">×</button>
+      </div>
+      <div class="share-card-stage">
+        <canvas id="shareCardCanvas" width="1080" height="1440"></canvas>
+      </div>
+      <div class="share-editor-hint">
+        Arrastra la tarjeta de datos y la ruta sobre el banner fijo de <strong>Top Running Club</strong>.
+      </div>
+      <div class="share-editor-row">
+        <span>Tamaño</span>
+        <input type="range" id="scScale" min="0.7" max="1.25" step="0.02" value="1" oninput="updateShareCardFromUI()" />
+        <span id="scScaleVal" style="min-width:38px; text-align:right; color:#cbd5e1; font-weight:700;">100%</span>
+      </div>
+      <div class="share-editor-controls">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Color del trazo</label>
+          <select id="scTheme" onchange="updateShareCardFromUI()">
+            <option value="orange">Naranja / Azul TRC</option>
+            <option value="blue">Azul Eléctrico</option>
+            <option value="green">Verde Neón</option>
+            <option value="white">Blanco Puro</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Estilo de fondo</label>
+          <select id="scCardStyle" onchange="updateShareCardFromUI()">
+            <option value="glass">Tarjeta Oscura</option>
+            <option value="clear">Sin fondo (Limpio)</option>
+            <option value="solid">Tarjeta Sólida</option>
+          </select>
+        </div>
+      </div>
+      <div class="share-editor-controls" style="margin-bottom:12px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleShareCardElement('route')" id="btnScToggleRoute">🗺️ Ruta: ON</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="resetShareCardLayout()">↺ Centrar todo</button>
+      </div>
+      <div class="share-editor-controls" style="margin-bottom:0;">
+        <button type="button" class="btn btn-orange" onclick="shareGeneratedActivityCard()">📤 Compartir</button>
+        <button type="button" class="btn btn-primary" onclick="downloadShareActivityCard()">⬇ Descargar</button>
+      </div>
     </div>
   </div>
 
@@ -3023,12 +3136,13 @@
                 <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
               </div>
             </div>
-            ${canEditOrDelete ? `
-              <div class="action-row">
+            <div class="action-row">
+              <button class="btn btn-secondary btn-sm" onclick="shareRunner('${r.id}')" title="Compartir perfil">📤</button>
+              ${canEditOrDelete ? `
                 <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="${isOwner ? 'Editar Mi Perfil' : 'Editar Perfil (Admin)'}">✎</button>
                 <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="${isOwner ? 'Eliminar Mi Perfil' : 'Eliminar Perfil (Admin)'}">🗑️</button>
-              </div>
-            ` : ""}
+              ` : ""}
+            </div>
           </div>
         </div>
       `;
@@ -3142,8 +3256,11 @@
                 <div style="font-weight:900; font-size:15px; color:var(--green); font-variant-numeric:tabular-nums;">
                   ${formatTime(a.durationMs)}
                 </div>
-                <button type="button" class="btn btn-orange btn-sm" onclick="openRouteVideo('${a.id}')" title="Ver ruta en video">🎬</button>
-                ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
+                <div class="action-row">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="shareActivity('${a.id}')" title="Compartir actividad">📤</button>
+                  <button type="button" class="btn btn-orange btn-sm" onclick="openRouteVideo('${a.id}')" title="Ver ruta en video">🎬</button>
+                  ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
+                </div>
               </div>
             </div>
           </div>
@@ -3188,9 +3305,12 @@
             </div>
             ${splitsHtml}
             ${renderActivityMediaStrip(a)}
-            <div class="activity-actions-grid">
+            <div class="activity-actions-grid" style="grid-template-columns: 1fr auto auto;">
               <button type="button" class="btn btn-orange btn-sm" onclick="openRouteVideo('${a.id}')">
                 🎬 Ver ruta en video ${(a.routePoints && a.routePoints.length >= 2) ? "(GPS)" : "(Reconstruida)"}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="shareActivity('${a.id}')" title="Compartir actividad">
+                📤 Compartir
               </button>
               <button type="button" class="btn btn-secondary btn-sm" onclick="triggerActivityMediaUpload('${a.id}')">
                 📷 + Foto/Video
@@ -3250,6 +3370,410 @@
           <div class="bday-names">${names}</div>
         </div>
       `;
+    }
+
+
+    async function shareTextHelper(title, text) {
+      const shareUrl = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text, url: shareUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      const fullText = `${text}\n${shareUrl}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("📋 Copiado para compartir");
+      } catch (e) {
+        prompt("Copia este texto para compartir:", fullText);
+      }
+    }
+
+    function shareRunner(id) {
+      const r = state.runners.find(x => x.id === id);
+      if (!r) return;
+      const timeMs = r.bestTimeMs ?? r.lastTimeMs;
+      const pbStr = timeMs ? formatTime(timeMs) : "Pendiente";
+      const gLabel = getGenderLabel(r.gender);
+      const kmStr = Number(r.totalKm || 0).toFixed(2);
+      const text = `🏃 Perfil en Top Running Club\n👤 ${r.name} (${gLabel})${r.ig ? " • " + r.ig : ""}\n⏱️ Mejor tiempo (PB): ${pbStr}\n📍 Kilómetros totales: ${kmStr} km\nMaracay, VE 🇻🇪`;
+      shareTextHelper(`Perfil de ${r.name} | Top Running Club`, text);
+    }
+
+    // === Tarjeta editable de actividad con banner fijo de Top Running Club ===
+    let scActivity = null;
+    let scBannerImg = null;
+    let scBannerLoaded = false;
+    let scState = {
+      routeX: 540,
+      routeY: 640,
+      statsX: 540,
+      statsY: 1120,
+      scale: 1,
+      showRoute: true,
+      theme: "orange",
+      cardStyle: "glass"
+    };
+    let scDragTarget = null;
+    let scDragOffsetX = 0;
+    let scDragOffsetY = 0;
+    let scEventsBound = false;
+
+    function ensureShareBannerLoaded() {
+      if (scBannerImg) return;
+      scBannerImg = new Image();
+      scBannerImg.crossOrigin = "anonymous";
+      scBannerImg.onload = () => {
+        scBannerLoaded = true;
+        if (document.getElementById("modalShareCard").classList.contains("open")) {
+          drawShareCard();
+        }
+      };
+      scBannerImg.src = "banner.jpg";
+    }
+
+    function shareActivity(id) {
+      const a = (state.activities || []).find(x => x.id === id);
+      if (!a) return;
+      const hasRealGps = Array.isArray(a.routePoints) && a.routePoints.length >= 2;
+      const pts = hasRealGps ? a.routePoints : buildReconstructedRoute(a);
+      const distKm = Number.isFinite(Number(a.distanceKm)) ? Number(a.distanceKm) : 0;
+      const durationMs = Math.max(0, Number(a.durationMs) || 0);
+      scActivity = {
+        ...a,
+        distanceKm: distKm,
+        durationMs,
+        pace: a.pace || formatPace(durationMs, distKm),
+        routePoints: pts
+      };
+      resetShareCardLayout(false);
+      ensureShareBannerLoaded();
+      openModal("modalShareCard");
+      bindShareCardPointerEvents();
+      drawShareCard();
+    }
+
+    function closeShareCardModal() {
+      closeModal("modalShareCard");
+    }
+
+    function resetShareCardLayout(redraw = true) {
+      scState.routeX = 540;
+      scState.routeY = 630;
+      scState.statsX = 540;
+      scState.statsY = 1130;
+      scState.scale = 1;
+      scState.showRoute = true;
+      const scaleEl = document.getElementById("scScale");
+      const valEl = document.getElementById("scScaleVal");
+      const btnRoute = document.getElementById("btnScToggleRoute");
+      if (scaleEl) scaleEl.value = "1";
+      if (valEl) valEl.textContent = "100%";
+      if (btnRoute) btnRoute.textContent = "🗺️ Ruta: ON";
+      if (redraw) drawShareCard();
+    }
+
+    function toggleShareCardElement(which) {
+      if (which === "route") {
+        scState.showRoute = !scState.showRoute;
+        const btn = document.getElementById("btnScToggleRoute");
+        if (btn) btn.textContent = scState.showRoute ? "🗺️ Ruta: ON" : "🗺️ Ruta: OFF";
+      }
+      drawShareCard();
+    }
+
+    function updateShareCardFromUI() {
+      const scaleEl = document.getElementById("scScale");
+      const valEl = document.getElementById("scScaleVal");
+      const themeEl = document.getElementById("scTheme");
+      const styleEl = document.getElementById("scCardStyle");
+      if (scaleEl) {
+        scState.scale = Number(scaleEl.value) || 1;
+        if (valEl) valEl.textContent = Math.round(scState.scale * 100) + "%";
+      }
+      if (themeEl) scState.theme = themeEl.value;
+      if (styleEl) scState.cardStyle = styleEl.value;
+      drawShareCard();
+    }
+
+    function getShareCardPalette() {
+      if (scState.theme === "blue") return { c1: "#00a8ff", c2: "#38bdf8", accent: "#00a8ff" };
+      if (scState.theme === "green") return { c1: "#10b981", c2: "#34d399", accent: "#10b981" };
+      if (scState.theme === "white") return { c1: "#ffffff", c2: "#cbd5e1", accent: "#ffffff" };
+      return { c1: "#00a8ff", c2: "#ff6b00", accent: "#ff6b00" };
+    }
+
+    function getCanvasPointFromEvent(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function bindShareCardPointerEvents() {
+      if (scEventsBound) return;
+      const canvas = document.getElementById("shareCardCanvas");
+      if (!canvas) return;
+      scEventsBound = true;
+
+      const onDown = (e) => {
+        const pt = getCanvasPointFromEvent(canvas, e);
+        const s = scState.scale;
+        // Hit-test stats card first
+        const statsW = 900 * s, statsH = 310 * s;
+        if (
+          Math.abs(pt.x - scState.statsX) <= statsW / 2 &&
+          Math.abs(pt.y - scState.statsY) <= statsH / 2
+        ) {
+          scDragTarget = "stats";
+          scDragOffsetX = pt.x - scState.statsX;
+          scDragOffsetY = pt.y - scState.statsY;
+          e.preventDefault();
+          return;
+        }
+        // Hit-test route box
+        if (scState.showRoute) {
+          const rSize = 540 * s;
+          if (
+            Math.abs(pt.x - scState.routeX) <= rSize / 2 &&
+            Math.abs(pt.y - scState.routeY) <= rSize / 2
+          ) {
+            scDragTarget = "route";
+            scDragOffsetX = pt.x - scState.routeX;
+            scDragOffsetY = pt.y - scState.routeY;
+            e.preventDefault();
+          }
+        }
+      };
+
+      const onMove = (e) => {
+        if (!scDragTarget) return;
+        const pt = getCanvasPointFromEvent(canvas, e);
+        if (scDragTarget === "stats") {
+          scState.statsX = Math.max(120, Math.min(960, pt.x - scDragOffsetX));
+          scState.statsY = Math.max(200, Math.min(1300, pt.y - scDragOffsetY));
+        } else if (scDragTarget === "route") {
+          scState.routeX = Math.max(100, Math.min(980, pt.x - scDragOffsetX));
+          scState.routeY = Math.max(200, Math.min(1260, pt.y - scDragOffsetY));
+        }
+        drawShareCard();
+        e.preventDefault();
+      };
+
+      const onUp = () => { scDragTarget = null; };
+
+      canvas.addEventListener("mousedown", onDown);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
+      canvas.addEventListener("touchstart", onDown, { passive: false });
+      window.addEventListener("touchmove", onMove, { passive: false });
+      window.addEventListener("touchend", onUp);
+    }
+
+    function drawShareCard() {
+      const canvas = document.getElementById("shareCardCanvas");
+      if (!canvas || !scActivity) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const pal = getShareCardPalette();
+      const s = scState.scale;
+
+      // 1. Fixed background: Top Running Club banner (inamovible)
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#070b14");
+      bgGrad.addColorStop(0.5, "#0d1629");
+      bgGrad.addColorStop(1, "#050811");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      if (scBannerLoaded && scBannerImg) {
+        // Draw banner centered & fixed in the upper/backdrop area while preserving aspect ratio
+        const imgAspect = scBannerImg.width / scBannerImg.height;
+        const drawW = W;
+        const drawH = drawW / imgAspect;
+        const drawY = 30;
+        ctx.drawImage(scBannerImg, 0, drawY, drawW, Math.min(drawH, 420));
+        // Soft gradient fade into the dark canvas below so overlay stays crisp
+        const fadeH = 120;
+        const fadeY = drawY + Math.min(drawH, 420) - fadeH;
+        const fadeGrad = ctx.createLinearGradient(0, fadeY, 0, fadeY + fadeH + 20);
+        fadeGrad.addColorStop(0, "rgba(7,11,20,0)");
+        fadeGrad.addColorStop(1, "rgba(7,11,20,0.92)");
+        ctx.fillStyle = fadeGrad;
+        ctx.fillRect(0, fadeY, W, fadeH + 40);
+      } else {
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 56px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("TOP RUNNING CLUB", W / 2, 170);
+        ctx.fillStyle = "#ff6b00";
+        ctx.font = "700 24px -apple-system, sans-serif";
+        ctx.fillText("MADE FOR RUNNING TIME • MARACAY, VE", W / 2, 215);
+      }
+
+      // 2. Draggable Route Overlay
+      if (scState.showRoute && Array.isArray(scActivity.routePoints) && scActivity.routePoints.length >= 2) {
+        const pts = scActivity.routePoints;
+        let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+        for (const p of pts) {
+          if (p.lat < minLat) minLat = p.lat;
+          if (p.lat > maxLat) maxLat = p.lat;
+          if (p.lng < minLng) minLng = p.lng;
+          if (p.lng > maxLng) maxLng = p.lng;
+        }
+        const boxSize = 480 * s;
+        const spanLat = Math.max(0.0005, maxLat - minLat);
+        const spanLng = Math.max(0.0005, maxLng - minLng);
+        const scale = Math.min(boxSize / spanLng, boxSize / spanLat);
+        const offX = scState.routeX - (spanLng * scale) / 2;
+        const offY = scState.routeY - (spanLat * scale) / 2;
+
+        const proj = pts.map(p => ({
+          x: offX + (p.lng - minLng) * scale,
+          y: offY + (maxLat - p.lat) * scale
+        }));
+
+        ctx.save();
+        ctx.beginPath();
+        proj.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        const grad = ctx.createLinearGradient(offX, offY, offX + boxSize, offY + boxSize);
+        grad.addColorStop(0, pal.c1);
+        grad.addColorStop(1, pal.c2);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = Math.max(8, 12 * s);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.shadowColor = pal.accent;
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+        ctx.restore();
+
+        // Start & finish dots
+        ctx.beginPath();
+        ctx.arc(proj[0].x, proj[0].y, 12 * s, 0, Math.PI * 2);
+        ctx.fillStyle = "#10b981";
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 3 * s;
+        ctx.stroke();
+
+        const last = proj[proj.length - 1];
+        ctx.beginPath();
+        ctx.arc(last.x, last.y, 12 * s, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff2e4c";
+        ctx.fill();
+        ctx.strokeStyle = "#fff";
+        ctx.lineWidth = 3 * s;
+        ctx.stroke();
+      }
+
+      // 3. Draggable & Editable Activity Stats Card
+      const cardW = 900 * s;
+      const cardH = 310 * s;
+      const cardX = scState.statsX - cardW / 2;
+      const cardY = scState.statsY - cardH / 2;
+
+      if (scState.cardStyle !== "clear") {
+        ctx.fillStyle = scState.cardStyle === "solid" ? "rgba(15, 22, 38, 0.98)" : "rgba(15, 22, 38, 0.78)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 3 * s;
+        ctx.beginPath();
+        ctx.roundRect(cardX, cardY, cardW, cardH, 28 * s);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = `800 ${Math.round(34 * s)}px -apple-system, sans-serif`;
+      ctx.fillText(scActivity.runnerName || "Runner TRC", scState.statsX, cardY + 58 * s);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `600 ${Math.round(24 * s)}px -apple-system, sans-serif`;
+      ctx.fillText(`📅 ${scActivity.date || ""}`, scState.statsX, cardY + 98 * s);
+
+      const distVal = Number(scActivity.distanceKm || 0).toFixed(2);
+      const timeVal = formatTime(scActivity.durationMs);
+      const paceVal = (scActivity.pace || formatPace(scActivity.durationMs, scActivity.distanceKm)).replace(" /km", "");
+
+      const col1 = cardX + cardW * 0.2;
+      const col2 = cardX + cardW * 0.5;
+      const col3 = cardX + cardW * 0.8;
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `700 ${Math.round(20 * s)}px -apple-system, sans-serif`;
+      ctx.fillText("DISTANCIA", col1, cardY + 158 * s);
+      ctx.fillText("TIEMPO", col2, cardY + 158 * s);
+      ctx.fillText("RITMO", col3, cardY + 158 * s);
+
+      ctx.fillStyle = pal.c1;
+      ctx.font = `900 ${Math.round(46 * s)}px -apple-system, sans-serif`;
+      ctx.fillText(distVal, col1, cardY + 216 * s);
+
+      ctx.fillStyle = "#10b981";
+      ctx.fillText(timeVal, col2, cardY + 216 * s);
+
+      ctx.fillStyle = pal.c2;
+      ctx.fillText(paceVal, col3, cardY + 216 * s);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = `700 ${Math.round(20 * s)}px -apple-system, sans-serif`;
+      ctx.fillText("km", col1, cardY + 248 * s);
+      ctx.fillText("h:m:s", col2, cardY + 248 * s);
+      ctx.fillText("min/km", col3, cardY + 248 * s);
+
+      // Fixed subtle footer watermark
+      ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+      ctx.font = "700 22px -apple-system, sans-serif";
+      ctx.fillText("Top Running Club • Maracay, VE 🇻🇪", W / 2, H - 40);
+    }
+
+    function downloadShareActivityCard() {
+      const canvas = document.getElementById("shareCardCanvas");
+      if (!canvas) return;
+      drawShareCard();
+      const link = document.createElement("a");
+      link.download = `trc-actividad-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast("✅ Tarjeta descargada (PNG)");
+    }
+
+    async function shareGeneratedActivityCard() {
+      const canvas = document.getElementById("shareCardCanvas");
+      if (!canvas || !scActivity) return;
+      drawShareCard();
+      const distVal = Number(scActivity.distanceKm || 0).toFixed(2);
+      const timeVal = formatTime(scActivity.durationMs);
+      const paceVal = scActivity.pace || formatPace(scActivity.durationMs, scActivity.distanceKm);
+      const shareText = `🔥 ${scActivity.runnerName} • ${distVal} km en ${timeVal} (${paceVal}) • ${scActivity.date} • Top Running Club`;
+
+      try {
+        const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+        if (blob && navigator.share && navigator.canShare) {
+          const file = new File([blob], "trc-actividad.png", { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ title: "Top Running Club", text: shareText, files: [file] });
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+      downloadShareActivityCard();
+      shareTextHelper("Actividad | Top Running Club", shareText);
     }
 
     function renderAll() {
