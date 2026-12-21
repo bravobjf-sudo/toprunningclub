@@ -167,6 +167,36 @@
       color: #fdba74;
     }
 
+    .birthday-banner {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.22), rgba(255, 46, 76, 0.18));
+      border: 1px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.15);
+    }
+    .birthday-banner .bday-ico {
+      font-size: 28px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .birthday-banner .bday-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .birthday-banner .bday-names {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
     .hero-card {
       background: linear-gradient(145deg, #101d36 0%, #0d1322 100%);
       border: 1px solid var(--border);
@@ -841,6 +871,7 @@
   <main class="container">
 
     <section id="view-inicio" class="view active">
+      <div id="birthdayBanner" style="display:none;"></div>
       <div class="hero-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <span class="badge badge-blue">100% Gratis • Sin fines de lucro</span>
@@ -1175,6 +1206,10 @@
         <div class="form-group">
           <label>Nombre completo</label>
           <input type="text" id="rName" placeholder="Ej: José Bravo" required />
+        </div>
+        <div class="form-group">
+          <label>Fecha de nacimiento</label>
+          <input type="date" id="rBirthdate" required />
         </div>
         <div class="form-group">
           <label>Sexo / Categoría</label>
@@ -1906,6 +1941,7 @@
       document.getElementById("rPassword").required = true;
       document.getElementById("rName").value = "";
       document.getElementById("rGender").value = "M";
+      document.getElementById("rBirthdate").value = "";
       document.getElementById("rIg").value = "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = "";
@@ -1949,6 +1985,7 @@
       document.getElementById("rPassword").required = false;
       document.getElementById("rName").value = r.name;
       document.getElementById("rGender").value = normalizeGender(r.gender);
+      document.getElementById("rBirthdate").value = r.birthdate || "";
       document.getElementById("rIg").value = r.ig || "";
       document.getElementById("rPhoto").value = "";
       tempPhotoData = r.photo || "";
@@ -1973,6 +2010,7 @@
       const editId = document.getElementById("rEditId").value;
       const name = document.getElementById("rName").value.trim();
       const gender = normalizeGender(document.getElementById("rGender").value);
+      const birthdate = document.getElementById("rBirthdate").value;
       const ig = document.getElementById("rIg").value.trim();
       const cedula = (document.getElementById("rCedula").value || "").replace(/\D/g, "");
       const password = (document.getElementById("rPassword").value || "").trim();
@@ -1990,6 +2028,7 @@
         if (r) {
           r.name = name;
           r.gender = gender;
+          r.birthdate = birthdate;
           r.ig = ig;
           r.photo = photo;
           r.cartoon = cartoon;
@@ -2020,7 +2059,7 @@
           id: newId,
           cedula,
           password,
-          name, gender, ig,
+          name, gender, birthdate, ig,
           photo,
           cartoon,
           lastTimeMs: null,
@@ -2619,8 +2658,44 @@
       }
     }
 
+    function renderBirthdays() {
+      const el = document.getElementById("birthdayBanner");
+      if (!el) return;
+      const vet = getVenezuelaNow();
+      const todayMonth = vet.month + 1;
+      const todayDay = vet.day;
+
+      const celebrants = state.runners.filter(r => {
+        if (!r.birthdate || typeof r.birthdate !== "string") return false;
+        const parts = r.birthdate.split("-");
+        if (parts.length !== 3) return false;
+        return Number(parts[1]) === todayMonth && Number(parts[2]) === todayDay;
+      });
+
+      if (celebrants.length === 0) {
+        el.style.display = "none";
+        el.innerHTML = "";
+        return;
+      }
+
+      const isSingle = celebrants.length === 1;
+      const title = isSingle ? "🎉 ¡Cumpleañero del día!" : "🎉 ¡Cumpleañeros del día!";
+      const names = celebrants.map(r => r.name).join(", ");
+
+      el.style.display = "flex";
+      el.className = "birthday-banner";
+      el.innerHTML = `
+        <div class="bday-ico">🎂</div>
+        <div>
+          <div class="bday-title">${title}</div>
+          <div class="bday-names">${names}</div>
+        </div>
+      `;
+    }
+
     function renderAll() {
       renderHero();
+      renderBirthdays();
       renderStats();
       renderWorkouts();
       renderRanking();
