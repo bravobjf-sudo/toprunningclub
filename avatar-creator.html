@@ -178,7 +178,12 @@
       currentGender = "F";
       btnF.classList.add("active");
       btnM.classList.remove("active");
-      updatePreview(AVATARS.F[0]);
+      
+    mainPreview.onerror = () => {
+      setStatus("⚠️ No se encontró " + selected.src + " en el repo. Súbelo a la carpeta avatars/.");
+    };
+
+    updatePreview(AVATARS.F[0]);
       renderGallery();
     };
 
@@ -188,6 +193,11 @@
       btnF.classList.remove("active");
       updatePreview(AVATARS.M[0]);
       renderGallery();
+    };
+
+    
+    mainPreview.onerror = () => {
+      setStatus("⚠️ No se encontró " + selected.src + " en el repo. Súbelo a la carpeta avatars/.");
     };
 
     updatePreview(AVATARS.F[0]);

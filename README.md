@@ -1,14 +1,9 @@
-# Top Running Club — Paquete Completo Galería 3D (v5)
+# Top Running Club — Paquete Completo Galería 3D (v6)
 
-Este paquete contiene todos los archivos listos para subir a la raíz de tu repositorio en GitHub Pages, incluyendo `index.html` actualizado y la galería de avatares 3D estilo Pixar.
+Este paquete contiene todos los archivos listos con `index.html` correctamente nombrado y el Service Worker actualizado (`trc-cache-v5`) para que puedas subirlo directamente sin editar nada manualmente.
 
 ## Contenido del ZIP
-- `index.html`: Tu app completa con el acceso rápido **Avatar Pixar** en Inicio y dentro del modal de registro/perfil.
-- `avatar-creator.html`: Galería selectora de avatares 3D con pestañas Femenino/Masculino, vista previa grande y descarga directa de PNG.
-- `sw.js`: Service Worker actualizado a `trc-cache-v4` (estrategia *network-first* para HTML).
-- `avatars/README.txt`: Carpeta lista para subir tus PNG 3D (`f-1.png` ... `f-4.png`, `m-1.png` ... `m-4.png`).
-
-## Pasos para publicar en GitHub Pages
-1. Descomprime el ZIP y sube `index.html`, `avatar-creator.html`, `sw.js` y la carpeta `avatars/` a la raíz de tu repositorio (reemplazando los archivos anteriores).
-2. Sube tus imágenes PNG 3D dentro de `avatars/` con los nombres `f-1.png`–`f-4.png` y `m-1.png`–`m-4.png`.
-3. Espera 1–2 minutos a que GitHub Pages despliegue y abre la app en ventana incógnita para comprobar la actualización.
+- `index.html`: Archivo principal de la app (renombrado correctamente desde `index_3.html`).
+- `avatar-creator.html`: Galería selectora de avatares 3D con pestañas Femenino/Masculino, vista previa grande y aviso si falta alguna imagen en `avatars/`.
+- `sw.js`: Service Worker actualizado a `trc-cache-v5`.
+- `avatars/README.txt`: Carpeta lista para tus imágenes PNG (`f-1.png`–`f-4.png`, `m-1.png`–`m-4.png`).
