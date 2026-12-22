@@ -1,16 +1,14 @@
-# Top Running Club — Creador de Avatar (Masculino y Femenino)
+# Top Running Club — Paquete Completo Galería 3D (v5)
 
-Este paquete contiene un módulo independiente y ligero para integrar el creador de avatares (estilo caricatura sombreada 2.5D inspirada en los bocetos masculino y femenino) dentro de tu web app en GitHub Pages + Supabase.
+Este paquete contiene todos los archivos listos para subir a la raíz de tu repositorio en GitHub Pages, incluyendo `index.html` actualizado y la galería de avatares 3D estilo Pixar.
 
-## Archivos incluidos
-- `avatar-creator.html`: Interfaz completa con selector **Masculino / Femenino**, categorías laterales, paleta de colores, vista previa en vivo y descarga en PNG.
-- `avatar-styles.css`: Estilos oscuros alineados con la paleta de Top Running Club (`#070b14`, `#0f1626`, `#00a8ff`, `#ff6b00`).
-- `avatar-module.js`: Motor ligero sin dependencias externas que exporta `renderPixarStyleSVG(cfg)` y `svgToPngDataUrl(svgString, size)`.
+## Contenido del ZIP
+- `index.html`: Tu app completa con el acceso rápido **Avatar Pixar** en Inicio y dentro del modal de registro/perfil.
+- `avatar-creator.html`: Galería selectora de avatares 3D con pestañas Femenino/Masculino, vista previa grande y descarga directa de PNG.
+- `sw.js`: Service Worker actualizado a `trc-cache-v4` (estrategia *network-first* para HTML).
+- `avatars/README.txt`: Carpeta lista para subir tus PNG 3D (`f-1.png` ... `f-4.png`, `m-1.png` ... `m-4.png`).
 
-## Cómo probarlo
-Sube la carpeta a tu repositorio o ábrela con un servidor local (por ejemplo, Live Server en VS Code) porque `avatar-creator.html` usa `<script type="module">`.
-
-## Cómo integrarlo en tu `index.html`
-1. Copia `avatar-module.js` junto a tu `index.html`.
-2. Importa `renderPixarStyleSVG` y `svgToPngDataUrl` para reemplazar `buildFullBodySVG` o guardar la imagen PNG comprimida en `runner.photo`.
-3. Guarda solo el objeto JSON compacto `cfg` (pocos bytes) en `club_state` de Supabase para no saturar el almacenamiento.
+## Pasos para publicar en GitHub Pages
+1. Descomprime el ZIP y sube `index.html`, `avatar-creator.html`, `sw.js` y la carpeta `avatars/` a la raíz de tu repositorio (reemplazando los archivos anteriores).
+2. Sube tus imágenes PNG 3D dentro de `avatars/` con los nombres `f-1.png`–`f-4.png` y `m-1.png`–`m-4.png`.
+3. Espera 1–2 minutos a que GitHub Pages despliegue y abre la app en ventana incógnita para comprobar la actualización.
