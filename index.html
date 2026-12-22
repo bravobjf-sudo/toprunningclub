@@ -135,8 +135,8 @@
 
     .floating-runner {
       position: fixed;
-      width: 104px;
-      height: 106px;
+      width: 68px;
+      height: 70px;
       pointer-events: auto;
       touch-action: none;
       user-select: none;
@@ -155,8 +155,8 @@
     }
 
     .floating-runner .runner-body {
-      width: 104px;
-      height: 88px;
+      width: 68px;
+      height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -173,7 +173,7 @@
       background: rgba(7, 11, 20, 0.92);
       border: 1px solid var(--border);
       color: #fff;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 999px;
@@ -392,7 +392,7 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: rgba(11, 15, 25, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 2px 16px;
+      display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 2px 16px;
     }
     .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .nav-btn .ico { font-size: 18px; }
@@ -744,6 +744,86 @@
       <div id="racesList"></div>
     </section>
 
+    <section id="view-puntos" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Cómo ganar puntos</h2>
+          <p>Reglas oficiales del Ranking Mensual por PIN</p>
+        </div>
+        <span class="badge badge-orange">Oficial</span>
+      </div>
+
+      <div class="card" style="background:linear-gradient(145deg, rgba(255,107,0,0.12), rgba(0,168,255,0.08)); border-color:rgba(255,107,0,0.38);">
+        <div style="font-size:16px; font-weight:900; color:var(--text); margin-bottom:6px;">
+          🏃‍♂️🔥 ¡Nueva dinámica oficial en Top Running Club! 🔥🏃‍♀️
+        </div>
+        <p style="font-size:13px; color:#cbd5e1; line-height:1.5;">
+          Familia, luego de presentar problemas con el GPS tuvimos que cambiar la dinámica, pero <strong>el objetivo sigue siendo el mismo</strong>: que te puedas sumar a las actividades, que esto sea <strong>100% inclusivo</strong> y que <strong>todos tengan la oportunidad de ser el número uno o el Top Running del mes</strong> (caminata, trote suave o carrera valen exactamente igual). 🙌
+        </p>
+      </div>
+
+      <div class="card" style="border-color:rgba(0,168,255,0.35);">
+        <div style="font-size:14px; font-weight:800; color:var(--blue); margin-bottom:8px;">
+          📣 ¿Cómo va a ser la entrega del PIN? (En voz alta)
+        </div>
+        <ul style="font-size:13px; color:#e2e8f0; padding-left:18px; line-height:1.55; display:flex; flex-direction:column; gap:6px;">
+          <li>En cada entrenamiento o carrera planificada donde estemos todos, <strong>yo, como organizador (JF Bravo Run), soy el único que puede ver el PIN</strong> en el sistema.</li>
+          <li>Lo diré <strong>a viva voz, una sola vez</strong>, y ahí entra la audacia de cada quien: ¡atentos, rápidos y cargándolo en la página al instante! ⚡📲</li>
+          <li><strong>Condición de asistencia:</strong> el PIN y los puntos <strong>solo aplican a quienes estén presentes al momento de la concentración</strong>. 📍</li>
+          <li><em>Nota:</em> el organizador queda fuera de la tabla competitiva, y en el check-in verás directo tu perfil vinculado (sin listas largas).</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:rgba(255,107,0,0.35);">
+        <div style="font-size:14px; font-weight:800; color:var(--orange); margin-bottom:8px;">
+          📍 ¿Cómo se ganan puntos?
+        </div>
+        <div class="tier-grid" style="margin-top:6px; margin-bottom:10px;">
+          <div class="tier-pill"><strong>10 pts</strong>🥇 1.º – 3.º</div>
+          <div class="tier-pill"><strong>9 pts</strong>🥈 4.º – 6.º</div>
+          <div class="tier-pill"><strong>8 pts</strong>🥉 7.º – 9.º</div>
+          <div class="tier-pill"><strong>7 pts</strong>🏅 10.º – 12.º</div>
+          <div class="tier-pill"><strong>6 pts</strong>🎖️ 13.º – 15.º</div>
+          <div class="tier-pill"><strong>2 pts</strong>⚡ 16.º+</div>
+        </div>
+        <p style="font-size:12px; color:#cbd5e1; line-height:1.45;">
+          El orden se define al registrar el PIN de cada jornada. Si hay empate al cierre del mes, desempata quien tenga más jornadas completadas y luego el orden de ingreso al club.
+        </p>
+      </div>
+
+      <div class="card" style="border-color:rgba(251,191,36,0.38); background:rgba(251,191,36,0.06);">
+        <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:8px;">
+          🏆 ¿Cómo se gana al final del mes?
+        </div>
+        <ul style="font-size:13px; color:#e2e8f0; padding-left:18px; line-height:1.55; display:flex; flex-direction:column; gap:6px;">
+          <li>Al cerrar cada mes habrá <strong>1 ganador masculino</strong> y <strong>1 ganadora femenina</strong> en el ranking.</li>
+          <li>El puntaje se reinicia cada mes para que todos empiecen en igualdad de condiciones.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:rgba(255,46,76,0.4); background:rgba(255,46,76,0.06);">
+        <div style="font-size:14px; font-weight:800; color:#fda4af; margin-bottom:6px;">
+          ⚠️ Nota importante sobre Diciembre
+        </div>
+        <p style="font-size:13px; color:#e2e8f0; line-height:1.5;">
+          Este mes <strong>no habrá ganadores oficiales ni premiación</strong>, ya que arrancamos tarde con la dinámica. Nos sirve de prueba y adaptación para que todos familiaricen su perfil y el ritmo del PIN.
+        </p>
+      </div>
+
+      <div class="card" style="border-color:rgba(16,185,129,0.42); background:rgba(16,185,129,0.08);">
+        <div style="font-size:14px; font-weight:800; color:var(--green); margin-bottom:6px;">
+          🎁 ¡A partir de Enero va en serio!
+        </div>
+        <p style="font-size:13px; color:#e2e8f0; line-height:1.5;">
+          Desde enero, al finalizar cada mes, los ganadores (1 hombre y 1 mujer) recibirán su <strong>premio o recompensa</strong>. ¡A afilar el oído y las piernas para la próxima salida! 💪🇻🇪
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-orange" style="width:100%; margin-top:4px;" onclick="switchView('checkin')">
+        🔐 Ir a Check-in por PIN
+      </button>
+    </section>
+
     <div class="footer-note">
       <strong>Top Running Club</strong> • Maracay, VE • Gratis y sin fines de lucro<br />
       Desarrollado por <strong>JF Bravo Run</strong> • Fundador de Top Running Club
@@ -765,6 +845,9 @@
     </button>
     <button class="nav-btn" data-view="carreras" onclick="switchView('carreras')">
       <span class="ico">🏁</span><span>Carreras</span>
+    </button>
+    <button class="nav-btn" data-view="puntos" onclick="switchView('puntos')" title="Cómo ganar puntos">
+      <span class="ico">💡</span><span>Puntos</span>
     </button>
   </nav>
 
@@ -1414,12 +1497,12 @@
       stage.innerHTML = "";
       floatingActors.length = 0;
       const configs = getFloatingAvatarConfigs();
-      const vw = window.innerWidth, vh = window.innerHeight, w = 104, h = 106;
+      const vw = window.innerWidth, vh = window.innerHeight, w = 68, h = 70;
       configs.forEach((cfg, idx) => {
         const el = document.createElement("div");
         el.className = "floating-runner" + (cfg.isJf ? " is-jf" : "");
         el.style.width = w + "px"; el.style.height = h + "px";
-        el.innerHTML = `<div class="runner-body" style="width:${w}px;height:88px;">${cfg.svg}</div><div class="runner-tag">${cfg.label}</div>`;
+        el.innerHTML = `<div class="runner-body" style="width:${w}px;height:58px;">${cfg.svg}</div><div class="runner-tag">${cfg.label}</div>`;
         stage.appendChild(el);
         const actor = {
           el,
