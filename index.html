@@ -311,7 +311,7 @@
     .section-head p { font-size: 12px; color: var(--muted); }
 
     .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+    .quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
     .quick-card .quick-ico { font-size: 22px; line-height: 1.1; }
     .quick-card strong { font-size: 14px; line-height: 1.25; }
     .quick-card .quick-sub { font-size: 11px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
@@ -586,11 +586,11 @@
           <strong>Registro y Perfil</strong>
           <span class="quick-sub">Inscríbete y crea tu perfil con cédula</span>
         </div>
-        <div class="quick-card" onclick="openNewWorkoutModal()">
-          <span class="quick-ico">🗓️</span>
-          <strong>Nuevo Entreno</strong>
-          <span class="quick-sub">Agenda una salida</span>
-        </div>
+        <a class="quick-card" href="avatar-creator.html">
+          <span class="quick-ico">🎨</span>
+          <strong>Avatar Pixar</strong>
+          <span class="quick-sub">Crea tu avatar (M / F)</span>
+        </a>
         <div class="quick-card" onclick="openNewRaceModal()">
           <span class="quick-ico">🏁</span>
           <strong>Agregar Carrera</strong>
@@ -934,6 +934,9 @@
               Pose de salida explosiva: <strong>gorra, lentes, singlet, reloj GPS, short, medias blancas y zapatos running</strong>.
             </div>
           </div>
+          <a href="avatar-creator.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:10px; width:100%; text-decoration:none;">
+            🎨 Abrir Creador de Avatar Estilo Pixar (M / F)
+          </a>
 
           <div class="cartoon-grid">
             <div class="form-group" style="margin-bottom:0;">
@@ -2035,8 +2038,8 @@
       const clean = dateStr.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
       const vet = getVenezuelaNow();
       let year = vet.year, month = null, day = null;
-      const ym = clean.match(/(20\d{2})/); if (ym) year = Number(ym[1]);
-      const dm = clean.match(/(\d{1,2})/); if (dm) day = Number(dm[1]);
+      const ym = clean.match(/ (20\d{2}) /); if (ym) year = Number(ym[1]);
+      const dm = clean.match(/ (\d{1,2}) /); if (dm) day = Number(dm[1]);
       for (const [k, v] of Object.entries(MONTHS_ES)) {
         if (new RegExp(`\b${k}\b`).test(clean)) { month = v; break; }
       }
