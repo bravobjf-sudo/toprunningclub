@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="author" content="José Bravo — Fundador y Desarrollador de Top Running Club" />
+  <meta name="author" content="JF Bravo Room — Fundador y Desarrollador de Top Running Club" />
   <title>Top Running Club | Made For Running Time</title>
   <style>
     :root {
@@ -196,24 +196,9 @@
       gap: 12px;
       box-shadow: 0 6px 20px rgba(255, 107, 0, 0.15);
     }
-    .birthday-banner .bday-ico {
-      font-size: 28px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .birthday-banner .bday-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--orange);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .birthday-banner .bday-names {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
-    }
+    .birthday-banner .bday-ico { font-size: 28px; line-height: 1; flex-shrink: 0; }
+    .birthday-banner .bday-title { font-size: 13px; font-weight: 900; color: var(--orange); text-transform: uppercase; letter-spacing: 0.4px; }
+    .birthday-banner .bday-names { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
     .hero-card {
       background: linear-gradient(145deg, #101d36 0%, #0d1322 100%);
@@ -238,18 +223,8 @@
       flex-wrap: wrap;
     }
 
-    .vet-date {
-      font-size: 12px;
-      color: #cbd5e1;
-      font-weight: 700;
-    }
-
-    .vet-time {
-      font-size: 13px;
-      color: var(--blue);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-    }
+    .vet-date { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+    .vet-time { font-size: 13px; color: var(--blue); font-weight: 900; font-variant-numeric: tabular-nums; }
 
     .hero-type-tag {
       font-size: 10px;
@@ -298,26 +273,9 @@
     .badge-red { background: rgba(255, 46, 76, 0.15); color: var(--red); border: 1px solid rgba(255, 46, 76, 0.35); }
     .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 900;
-      margin: 10px 0 4px;
-    }
-
-    .hero-sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-    }
+    .hero-title { font-size: 22px; font-weight: 900; margin: 10px 0 4px; }
+    .hero-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
 
     .btn {
       display: inline-flex;
@@ -335,886 +293,205 @@
 
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary {
-      background: linear-gradient(90deg, var(--blue), #0077ff);
-      color: #fff;
-      width: 100%;
-    }
-    .btn-orange {
-      background: linear-gradient(90deg, var(--orange), var(--red));
-      color: #fff;
-    }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-danger {
-      background: rgba(255, 46, 76, 0.15);
-      color: var(--red);
-      border: 1px solid rgba(255, 46, 76, 0.4);
-    }
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 9px;
-    }
+    .btn-primary { background: linear-gradient(90deg, var(--blue), #0077ff); color: #fff; width: 100%; }
+    .btn-orange { background: linear-gradient(90deg, var(--orange), var(--red)); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(255, 46, 76, 0.15); color: var(--red); border: 1px solid rgba(255, 46, 76, 0.4); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
 
-    .action-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-shrink: 0;
-    }
+    .action-row { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 900; color: var(--blue); }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 12px; gap: 8px; }
+    .section-head h2 { font-size: 18px; font-weight: 800; }
+    .section-head p { font-size: 12px; color: var(--muted); }
 
-    .stat-val {
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--blue);
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 18px 0 12px;
-      gap: 8px;
-    }
-
-    .section-head h2 {
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .section-head p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .quick-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .quick-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
     .quick-card .quick-ico { font-size: 22px; line-height: 1.1; }
     .quick-card strong { font-size: 14px; line-height: 1.25; }
     .quick-card .quick-sub { font-size: 11px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .empty-state {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 28px 16px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .empty-state .emoji {
-      font-size: 32px;
-      margin-bottom: 8px;
-      display: block;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+    .empty-state { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 28px 16px; text-align: center; color: var(--muted); }
+    .empty-state .emoji { font-size: 32px; margin-bottom: 8px; display: block; }
 
     .avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
+      width: 46px; height: 46px; border-radius: 50%;
       background: linear-gradient(135deg, #1e293b, #0f172a);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; color: #fff;
+      overflow: hidden; flex-shrink: 0; border: 2px solid var(--border);
     }
-
-    .avatar img, .avatar svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-sm {
-      width: 28px;
-      height: 28px;
-      font-size: 11px;
-      margin-left: -6px;
-      border: 2px solid var(--bg);
-    }
+    .avatar img, .avatar svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-sm { width: 28px; height: 28px; font-size: 11px; margin-left: -6px; border: 2px solid var(--bg); }
     .avatar-sm:first-child { margin-left: 0; }
+    .avatar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 
-    .avatar-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .dual-avatar-box {
-      background: rgba(7, 11, 20, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .dual-avatar-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--blue);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .dual-avatar-title.orange {
-      color: var(--orange);
-    }
-
-    .avatar-picker-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .dual-avatar-box { background: rgba(7, 11, 20, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .dual-avatar-title { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .dual-avatar-title.orange { color: var(--orange); }
+    .avatar-picker-row { display: flex; align-items: center; gap: 12px; }
     .avatar-picker-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--bg);
-      border: 2px dashed var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 24px;
-      color: var(--blue);
-      flex-shrink: 0;
-      cursor: pointer;
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--bg); border: 2px dashed var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-size: 24px; color: var(--blue); flex-shrink: 0; cursor: pointer;
     }
-
-    .avatar-picker-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .avatar-picker-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .fullbody-preview-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      display: flex; align-items: center; gap: 14px;
       background: radial-gradient(circle at center, rgba(0, 168, 255, 0.14), rgba(7, 11, 20, 0.85));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
     }
+    .fullbody-preview { width: 120px; height: 110px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .fullbody-preview svg { width: 100%; height: 100%; display: block; }
+    .cartoon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 
-    .fullbody-preview {
-      width: 120px;
-      height: 110px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .fullbody-preview svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .cartoon-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .timer-card {
+    .pin-card {
       background: linear-gradient(160deg, #0f1b33, #090e1a);
-      border: 1px solid var(--blue);
+      border: 1px solid var(--orange);
       border-radius: 20px;
       padding: 20px 16px;
       text-align: center;
       margin-bottom: 16px;
-      box-shadow: 0 8px 30px rgba(0, 168, 255, 0.12);
+      box-shadow: 0 8px 30px rgba(255, 107, 0, 0.12);
     }
 
-    .gps-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      margin-bottom: 10px;
+    .pin-code-input {
+      width: 100%; text-align: center; font-size: 28px; font-weight: 900;
+      letter-spacing: 6px; text-transform: uppercase;
+      background: var(--bg); border: 2px solid var(--border); color: #fff;
+      border-radius: 12px; padding: 12px; margin: 10px 0; font-variant-numeric: tabular-nums;
     }
+    .pin-code-input:focus { outline: none; border-color: var(--orange); }
 
-    .gps-status.ok {
-      color: var(--green);
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.12);
-    }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; font-size: 11px; }
+    .tier-pill { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 10px; padding: 6px 4px; text-align: center; }
+    .tier-pill strong { display: block; color: var(--orange); font-size: 13px; }
 
-    .gps-status.err {
-      color: var(--red);
-      border-color: rgba(255, 46, 76, 0.45);
-      background: rgba(255, 46, 76, 0.12);
-    }
-
-    .timer-display {
-      font-size: 46px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 2px;
-      margin: 8px 0 4px;
-      background: linear-gradient(90deg, #fff, var(--blue), var(--orange));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .gps-metrics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .metric-box {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-    }
-
-    .metric-val {
-      font-size: 24px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-    }
-
-    .metric-val.blue { color: var(--blue); }
-    .metric-val.orange { color: var(--orange); }
-
-    .metric-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .timer-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .splits-box {
-      text-align: left;
-      margin-top: 14px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: none;
-    }
-
-    .splits-box.visible { display: block; }
-
-    .split-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      margin-bottom: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .runner-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .rank-num {
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--orange);
-      min-width: 26px;
-      text-align: center;
-    }
-
+    .runner-row { display: flex; align-items: center; gap: 10px; }
+    .rank-num { font-size: 15px; font-weight: 900; color: var(--orange); min-width: 26px; text-align: center; }
     .rank-num.top1 { color: #fbbf24; font-size: 17px; }
     .rank-num.top2 { color: #cbd5e1; font-size: 16px; }
     .rank-num.top3 { color: #f97316; font-size: 16px; }
 
-    .runner-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .runner-name {
-      font-size: 15px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .runner-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .runner-times {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-
-    .time-pill {
-      font-size: 11px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .time-pill.highlight {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: var(--green);
-      background: rgba(16, 185, 129, 0.1);
-    }
+    .runner-info { flex: 1; min-width: 0; }
+    .runner-name { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .runner-meta { font-size: 12px; color: var(--muted); }
+    .runner-times { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .time-pill { font-size: 11px; background: var(--surface-2); border: 1px solid var(--border); padding: 3px 8px; border-radius: 8px; font-weight: 700; }
+    .time-pill.highlight { border-color: rgba(16, 185, 129, 0.45); color: var(--green); background: rgba(16, 185, 129, 0.1); }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: rgba(11, 15, 25, 0.96);
-      backdrop-filter: blur(12px);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(11, 15, 25, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      padding: 8px 2px 16px;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 2px 16px;
     }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .nav-btn { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .nav-btn .ico { font-size: 18px; }
     .nav-btn.active { color: var(--blue); }
 
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px 22px 0 0;
-      width: 100%;
-      max-width: 560px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 20px 18px 28px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
+    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); align-items: flex-end; justify-content: center; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 22px 22px 0 0; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; padding: 20px 18px 28px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
+    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
 
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-family: inherit;
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit;
     }
 
     .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--green);
-      color: #052e16;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      z-index: 200;
-      display: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-      white-space: nowrap;
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #052e16; font-weight: 800; font-size: 13px;
+      padding: 10px 18px; border-radius: 999px; z-index: 200; display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4); white-space: nowrap;
     }
-
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
 
     .lifetime-km-card {
       background: linear-gradient(135deg, rgba(0, 168, 255, 0.14), rgba(16, 185, 129, 0.10));
-      border: 1px solid rgba(0, 168, 255, 0.35);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      border: 1px solid rgba(0, 168, 255, 0.35); border-radius: var(--radius);
+      padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .lifetime-km-val {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--blue);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-    .lifetime-km-label {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .activity-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .activity-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .activity-stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(7, 11, 20, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      margin-bottom: 8px;
-    }
-    .activity-stat-val {
-      font-size: 16px;
-      font-weight: 900;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-    }
-    .activity-stat-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-    .offline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
+    .lifetime-km-val { font-size: 26px; font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .lifetime-km-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
 
     .founder-card {
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.14), rgba(0, 168, 255, 0.12));
-      border: 1px solid rgba(255, 107, 0, 0.45);
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.10), rgba(0, 168, 255, 0.08));
+      border: 1px solid rgba(255, 107, 0, 0.32);
       border-radius: var(--radius);
       padding: 14px 16px;
       margin-top: 16px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       text-align: center;
-      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.10);
     }
     .founder-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--orange);
-      background: rgba(255, 107, 0, 0.16);
-      border: 1px solid rgba(255, 107, 0, 0.4);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; color: var(--orange); background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.3); padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
     }
-    .founder-name {
-      font-size: 18px;
-      font-weight: 900;
+    .founder-name { font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+    .founder-sub { font-size: 12px; color: #cbd5e1; line-height: 1.4; }
+    .founder-team { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .subtle-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 22, 38, 0.6);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .subtle-social-link:hover {
       color: var(--text);
-      margin-bottom: 4px;
-    }
-    .founder-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.4;
-    }
-    .founder-team {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 6px;
+      border-color: rgba(255, 107, 0, 0.45);
     }
 
-    .footer-note {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 24px;
-      line-height: 1.5;
+    .organizer-ranking-card {
+      background: linear-gradient(135deg, rgba(15, 22, 38, 0.96), rgba(22, 31, 53, 0.92));
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
     }
-
-    .route-video-canvas-wrap {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    #routeVideoCanvas {
-      width: 100%;
-      max-width: 340px;
-      aspect-ratio: 9 / 14;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      background: #060a13;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      display: block;
-    }
-
-    .route-video-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .route-speed-row {
-      display: flex;
+    .organizer-role-tag {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .route-rec-badge {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 11px;
+      gap: 5px;
+      font-size: 10px;
       font-weight: 800;
-      color: #fda4af;
-      background: rgba(255, 46, 76, 0.16);
-      border: 1px solid rgba(255, 46, 76, 0.45);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-
-    .activity-media-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0 6px;
-      margin-top: 6px;
-    }
-    .activity-media-item {
-      position: relative;
-      flex: 0 0 auto;
-      width: 96px;
-      height: 96px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .activity-media-item img,
-    .activity-media-item video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .activity-media-del {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .activity-actions-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-
-    .share-card-stage {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto 12px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070b14;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      touch-action: none;
-    }
-
-    #shareCardCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      cursor: grab;
-      touch-action: none;
-    }
-
-    #shareCardCanvas:active {
-      cursor: grabbing;
-    }
-
-    .share-editor-hint {
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .share-editor-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .share-editor-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .share-editor-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--orange);
-    }
-
-    .route-rec-badge.active {
-      display: flex;
-    }
-  
-    .btn-whatsapp {
-      background: linear-gradient(90deg, #22c55e, #16a34a);
-      color: #fff;
-      width: 100%;
-      text-decoration: none;
-      margin-top: 10px;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25);
-    }
-    .btn-whatsapp:hover {
-      opacity: 0.94;
-    }
-    .btn-registro {
-      background: linear-gradient(90deg, #ff6b00, #ff2e4c);
-      color: #fff;
-      width: 100%;
-      text-decoration: none;
-      margin-top: 10px;
-      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.25);
-    }
-    .btn-registro:hover {
-      opacity: 0.94;
-    }
-
-    .oled-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #000000;
-      color: #e2e8f0;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      user-select: none;
-      touch-action: manipulation;
-    }
-    .oled-overlay.active {
-      display: flex;
-    }
-    .oled-metric {
-      margin: 14px 0;
-    }
-    .oled-val {
-      font-size: 56px;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.05;
-      color: #ffffff;
-    }
-    .oled-val.blue { color: #38bdf8; }
-    .oled-val.orange { color: #fb923c; }
-    .oled-lbl {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
       text-transform: uppercase;
-      color: #64748b;
-      margin-top: 4px;
-    }
-    .oled-exit-hint {
-      position: absolute;
-      bottom: 36px;
-      font-size: 12px;
-      color: #475569;
-      border: 1px solid #1e293b;
-      padding: 8px 18px;
+      letter-spacing: 0.5px;
+      color: var(--orange);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 2px 8px;
       border-radius: 999px;
+      margin-bottom: 8px;
     }
+
+    .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 24px; line-height: 1.5; }
+    .btn-whatsapp { background: linear-gradient(90deg, #22c55e, #16a34a); color: #fff; width: 100%; text-decoration: none; margin-top: 10px; box-shadow: 0 6px 18px rgba(34, 197, 94, 0.25); }
+    .btn-registro { background: linear-gradient(90deg, #ff6b00, #ff2e4c); color: #fff; width: 100%; text-decoration: none; margin-top: 10px; box-shadow: 0 6px 18px rgba(255, 107, 0, 0.25); }
   </style>
 </head>
 <body>
@@ -1227,8 +504,6 @@
   </header>
 
   <div id="toast" class="toast">Acción realizada</div>
-  <input type="file" id="activityMediaInput" accept="image/*,video/*" multiple style="display:none;" onchange="handleActivityMediaUpload(event)" />
-
 
   <div id="floating-stage"></div>
 
@@ -1285,15 +560,15 @@
         </div>
       </div>
 
-      <div class="lifetime-km-card" onclick="switchView('actividades')" style="cursor:pointer;">
+      <div class="lifetime-km-card" onclick="switchView('checkin')" style="cursor:pointer;">
         <div>
-          <div class="lifetime-km-label">Histórico desde el día 1</div>
-          <div class="lifetime-km-val" id="statLifetimeKm">0.00 km</div>
-          <div style="font-size:11px; color:var(--muted); margin-top:2px;">Histórico individual del corredor activo • Toca para ver tus actividades</div>
+          <div class="lifetime-km-label">Tus Puntos en el Club</div>
+          <div class="lifetime-km-val" id="statMyPoints">0 pts</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:2px;">Registra el PIN de cada jornada para sumar • Toca aquí</div>
         </div>
         <div style="text-align:right;">
           <span class="badge badge-green" id="syncStatusBadge">Offline Ready</span>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:6px; font-weight:700;" id="statTotalRuns">0 carreras</div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:6px; font-weight:700;" id="statMySessions">0 jornadas</div>
         </div>
       </div>
 
@@ -1301,10 +576,10 @@
         <h2>Accesos Rápidos</h2>
       </div>
       <div class="quick-grid">
-        <div class="quick-card" onclick="switchView('cronometro')">
-          <span class="quick-ico">📡</span>
-          <strong>Correr con GPS</strong>
-          <span class="quick-sub">Distancia, ritmo y splits</span>
+        <div class="quick-card" onclick="switchView('checkin')">
+          <span class="quick-ico">🔐</span>
+          <strong>Check-in PIN</strong>
+          <span class="quick-sub">Suma puntos en la jornada</span>
         </div>
         <div class="quick-card" id="quickCreateProfile" onclick="hasRegisteredProfile() ? editRunner(myRunnerId) : openNewRunnerModal()">
           <span class="quick-ico">📝</span>
@@ -1322,15 +597,26 @@
           <span class="quick-sub">Publica competencia</span>
         </div>
       </div>
+
       <div class="founder-card">
         <div class="founder-badge">Fundador &amp; Desarrollador</div>
-        <div class="founder-name">José Bravo</div>
+        <div class="founder-name">JF Bravo Room</div>
         <div class="founder-sub">
           Creador de esta aplicación y fundador de <strong>Top Running Club</strong>.<br />
           Construida para el running real en Maracay, VE 🇻🇪.
         </div>
+        <a
+          class="subtle-social-link"
+          href="https://www.tiktok.com/@jfbravo.run"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Perfil de TikTok de JF Bravo Room"
+        >
+          <span>🎵</span>
+          <span>@jfbravo.run</span>
+        </a>
         <div class="founder-team">
-          Equipo fundador en pantalla: <strong>JF Bravo</strong>, Leader, Ares, Jefferson, Yosmari y Lizz.
+          Equipo fundador en pantalla: <strong>JF Bravo Room</strong>, Leader, Ares, Jefferson, Yosmari y Lizz.
         </div>
       </div>
       <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">
@@ -1338,83 +624,75 @@
       </p>
     </section>
 
-    <section id="view-cronometro" class="view">
+    <section id="view-checkin" class="view">
       <div class="section-head">
         <div>
-          <h2>Cronómetro GPS</h2>
-          <p>Mide distancia real y ritmo (min/km)</p>
+          <h2>Check-in por PIN</h2>
+          <p>Inclusivo: caminata, trote o carrera suman igual</p>
         </div>
-        <span class="badge badge-green">🔒 Verificado</span>
+        <span class="badge badge-orange" id="sessionStatusBadge">Sin PIN</span>
       </div>
 
-      <div class="timer-card">
-        <div id="gpsStatus" class="gps-status">📡 GPS en espera</div>
-
-        <div class="form-group" style="text-align:left;">
-          <label>Runner</label>
-          <select id="timerRunner"></select>
+      <div class="pin-card">
+        <div style="font-size:12px; color:var(--orange); font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">
+          Tabla de Puntos por Orden de Registro
+        </div>
+        <div class="tier-grid">
+          <div class="tier-pill"><strong>10 pts</strong>1.º – 3.º</div>
+          <div class="tier-pill"><strong>9 pts</strong>4.º – 6.º</div>
+          <div class="tier-pill"><strong>8 pts</strong>7.º – 9.º</div>
+          <div class="tier-pill"><strong>7 pts</strong>10.º – 12.º</div>
+          <div class="tier-pill"><strong>6 pts</strong>13.º – 15.º</div>
+          <div class="tier-pill"><strong>2 pts</strong>16.º en adelante</div>
         </div>
 
-        <div class="timer-display" id="timerDisplay">00:00:00</div>
-
-        <div class="gps-metrics">
-          <div class="metric-box">
-            <div class="metric-val blue" id="distanceDisplay">0.00 km</div>
-            <div class="metric-lbl">Distancia GPS</div>
+        <form onsubmit="submitPinCheckIn(event)" style="margin-top:16px; text-align:left;">
+          <div class="form-group">
+            <label>Corredor</label>
+            <select id="checkinRunner"></select>
           </div>
-          <div class="metric-box">
-            <div class="metric-val orange" id="paceDisplay">--:-- /km</div>
-            <div class="metric-lbl">Ritmo Promedio</div>
+          <div class="form-group">
+            <label>Modalidad (solo informativa, vale igual)</label>
+            <select id="checkinModality">
+              <option value="Caminata">🚶 Caminata</option>
+              <option value="Trote">🏃 Trote suave</option>
+              <option value="Carrera">⚡ Carrera</option>
+            </select>
           </div>
-        </div>
+          <div class="form-group">
+            <label>PIN de la Jornada</label>
+            <input type="text" id="pinCodeInput" class="pin-code-input" maxlength="8" placeholder="EJ: 4829" required autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-orange" style="width:100%;">
+            ✅ Registrar Asistencia y Sumar Puntos
+          </button>
+        </form>
+      </div>
 
-        <div class="timer-controls">
-          <button id="btnStartPause" class="btn btn-primary" onclick="toggleTimer()">▶ Iniciar GPS</button>
-          <button class="btn btn-secondary" onclick="resetTimer()">↺ Reiniciar</button>
+      <div id="adminPinPanel" class="card" style="display:none; border-color:var(--blue); background:rgba(0,168,255,0.06);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+          <strong style="color:var(--blue); font-size:14px;">🛡️ Panel Admin — PIN de Jornada</strong>
+          <span class="badge badge-blue" id="adminActivePinBadge">Cerrado</span>
         </div>
-        <button id="btnFinishSave" class="btn btn-orange" style="width:100%; margin-top:10px;" onclick="finishAndSaveActivity()" disabled>
-          💾 Finalizar y Guardar en Ranking
-        </button>
-        <button id="btnOledMode" type="button" class="btn btn-secondary" style="width:100%; margin-top:8px;" onclick="toggleOledMode(true)">
-          🌙 Modo Bolsillo / Pantalla Negra (Ahorro OLED)
-        </button>
-
-        <div id="splitsBox" class="splits-box">
-          <div style="font-size:12px; font-weight:800; color:var(--blue); margin-bottom:6px;">Parciales por kilómetro (Splits)</div>
-          <div id="splitsList"></div>
+        <div class="form-group">
+          <label>Entreno / Actividad vinculada</label>
+          <select id="adminWorkoutSelect" onchange="syncAdminWorkoutPinSelection()"></select>
         </div>
+        <div class="form-group">
+          <label>Nombre de la sesión / jornada</label>
+          <input type="text" id="adminSessionName" placeholder="Ej: Entreno Martes Torre Sindoni" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="adminOpenOrRotatePin()">🎲 Generar / Rotar PIN</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="adminCloseSession()">🔒 Cerrar PIN</button>
+        </div>
+        <div id="adminPinHint" style="font-size:11px; color:var(--muted); margin-top:8px; text-align:center;"></div>
       </div>
 
       <div class="section-head">
-        <h2>Historial Verificado</h2>
+        <h2>Registros de la Jornada</h2>
       </div>
-      <div id="activitiesList"></div>
-    </section>
-
-    <section id="view-actividades" class="view">
-      <div class="section-head">
-        <div>
-          <h2>Mis Actividades</h2>
-          <p>Historial offline y en la nube (tipo Strava / NRC)</p>
-        </div>
-        <div class="action-row">
-          <button class="btn btn-orange btn-sm" style="width:auto;" onclick="openDemoRouteVideo()">🎬 Demo</button>
-          <button class="btn btn-primary btn-sm" style="width:auto;" onclick="switchView('cronometro')">+ Correr</button>
-        </div>
-      </div>
-
-      <div class="lifetime-km-card" style="cursor:default;">
-        <div>
-          <div class="lifetime-km-label">Kilómetros Totales (Día 1)</div>
-          <div class="lifetime-km-val" id="actTotalKm">0.00 km</div>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:18px; font-weight:900; color:var(--orange);" id="actTotalRuns">0</div>
-          <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Sesiones</div>
-        </div>
-      </div>
-
-      <div id="activitiesFullList"></div>
+      <div id="checkInsList"></div>
     </section>
 
     <section id="view-entrenos" class="view">
@@ -1431,14 +709,16 @@
     <section id="view-ranking" class="view">
       <div class="section-head">
         <div>
-          <h2>Ranking General</h2>
-          <p>Calculado por <strong>mejor tiempo (PB)</strong> • Todos los inscritos • Cada corredor edita o elimina solo su propio perfil</p>
+          <h2>Ranking por Puntos</h2>
+          <p>Caminata, trote o carrera suman igual según tu orden de PIN</p>
         </div>
         <button id="btnAddProfileRanking" class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">+ Perfil</button>
       </div>
-      <div class="card" style="padding:10px 14px; margin-bottom:12px; background:rgba(0,168,255,0.08); border-color:rgba(0,168,255,0.35);">
+      <div id="organizerRankingSlot"></div>
+      <div class="card" style="padding:10px 14px; margin-bottom:12px; background:rgba(255,107,0,0.08); border-color:rgba(255,107,0,0.35);">
         <div style="font-size:12px; color:#e2e8f0;">
-          ⏱️ <strong>Criterio oficial:</strong> el ranking se calcula exclusivamente según el <strong>mejor tiempo (PB)</strong> registrado de cada inscrito. Quienes aún no tienen tiempo aparecen como <em>Pendiente</em>.
+          🏆 <strong>Escala oficial:</strong> 1–3 = <strong>10 pts</strong> • 4–6 = <strong>9 pts</strong> • 7–9 = <strong>8 pts</strong> • 10–12 = <strong>7 pts</strong> • 13–15 = <strong>6 pts</strong> • 16+ = <strong>2 pts</strong>.<br />
+          Desempate: más jornadas completadas → fecha de ingreso.
         </div>
       </div>
       <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
@@ -1462,7 +742,7 @@
 
     <div class="footer-note">
       <strong>Top Running Club</strong> • Maracay, VE • Gratis y sin fines de lucro<br />
-      Desarrollado por <strong>José Bravo</strong> • Fundador de Top Running Club
+      Desarrollado por <strong>JF Bravo Room</strong> • Fundador de Top Running Club
     </div>
   </main>
 
@@ -1473,11 +753,8 @@
     <button class="nav-btn" data-view="entrenos" onclick="switchView('entrenos')">
       <span class="ico">🏃</span><span>Entrenos</span>
     </button>
-    <button class="nav-btn" data-view="cronometro" onclick="switchView('cronometro')">
-      <span class="ico">📡</span><span>Correr</span>
-    </button>
-    <button class="nav-btn" data-view="actividades" onclick="switchView('actividades')">
-      <span class="ico">📋</span><span>Actividades</span>
+    <button class="nav-btn" data-view="checkin" onclick="switchView('checkin')">
+      <span class="ico">🔐</span><span>PIN</span>
     </button>
     <button class="nav-btn" data-view="ranking" onclick="switchView('ranking')">
       <span class="ico">🏆</span><span>Ranking</span>
@@ -1514,6 +791,7 @@
             <option value="Fondo">Fondo</option>
             <option value="Técnico">Técnico</option>
             <option value="Regenerativo">Regenerativo</option>
+            <option value="Caminata">Caminata</option>
           </select>
         </div>
         <div class="form-group">
@@ -1646,7 +924,7 @@
 
         <div class="form-group">
           <label>Nombre completo</label>
-          <input type="text" id="rName" placeholder="Ej: José Bravo" required />
+          <input type="text" id="rName" placeholder="Ej: JF Bravo Room" required />
         </div>
         <div class="form-group">
           <label>Fecha de nacimiento</label>
@@ -1688,7 +966,7 @@
           <input type="text" id="rCity" placeholder="Ej: Maracay" required />
         </div>
         <div class="form-group">
-          <label>Instagram (opcional)</label>
+          <label>Instagram / TikTok (opcional)</label>
           <input type="text" id="rIg" placeholder="Ej: @jfbravo.run" />
         </div>
         <button type="submit" class="btn btn-orange" style="width:100%;">Guardar Perfil (Foto + Avatar)</button>
@@ -1725,83 +1003,8 @@
     </div>
   </div>
 
-
-  <div id="modalShareCard" class="modal-backdrop" onclick="if(event.target===this) closeShareCardModal()">
-    <div class="modal" style="max-width:440px;">
-      <div class="modal-head">
-        <h3>📤 Tarjeta de Actividad (Editable)</h3>
-        <button class="close-btn" onclick="closeShareCardModal()">×</button>
-      </div>
-      <div class="share-card-stage">
-        <canvas id="shareCardCanvas" width="1080" height="1440"></canvas>
-      </div>
-      <div class="share-editor-hint">
-        Arrastra la tarjeta de datos y la ruta sobre el banner fijo de <strong>Top Running Club</strong>.
-      </div>
-      <div class="share-editor-row">
-        <span>Tamaño</span>
-        <input type="range" id="scScale" min="0.7" max="1.25" step="0.02" value="1" oninput="updateShareCardFromUI()" />
-        <span id="scScaleVal" style="min-width:38px; text-align:right; color:#cbd5e1; font-weight:700;">100%</span>
-      </div>
-      <div class="share-editor-controls">
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Color del trazo</label>
-          <select id="scTheme" onchange="updateShareCardFromUI()">
-            <option value="orange">Naranja / Azul TRC</option>
-            <option value="blue">Azul Eléctrico</option>
-            <option value="green">Verde Neón</option>
-            <option value="white">Blanco Puro</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Estilo de fondo</label>
-          <select id="scCardStyle" onchange="updateShareCardFromUI()">
-            <option value="glass">Tarjeta Oscura</option>
-            <option value="clear">Sin fondo (Limpio)</option>
-            <option value="solid">Tarjeta Sólida</option>
-          </select>
-        </div>
-      </div>
-      <div class="share-editor-controls" style="margin-bottom:12px;">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleShareCardElement('route')" id="btnScToggleRoute">🗺️ Ruta: ON</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="resetShareCardLayout()">↺ Centrar todo</button>
-      </div>
-      <div class="share-editor-controls" style="margin-bottom:0;">
-        <button type="button" class="btn btn-orange" onclick="shareGeneratedActivityCard()">📤 Compartir</button>
-        <button type="button" class="btn btn-primary" onclick="downloadShareActivityCard()">⬇ Descargar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modalRouteVideo" class="modal-backdrop" onclick="if(event.target===this) closeRouteVideoModal()">
-    <div class="modal" style="max-width:440px;">
-      <div class="modal-head">
-        <h3>🎬 Ruta en Video (TikTok / Reels)</h3>
-        <button class="close-btn" onclick="closeRouteVideoModal()">×</button>
-      </div>
-      <div id="routeRecBadge" class="route-rec-badge">🔴 Grabando video de tu ruta...</div>
-      <div class="route-video-canvas-wrap">
-        <canvas id="routeVideoCanvas" width="720" height="1120"></canvas>
-      </div>
-      <div class="route-speed-row">
-        <span>Velocidad:</span>
-        <button type="button" class="btn btn-secondary btn-sm" data-rspeed="1" onclick="setRouteSpeed(1)">1x</button>
-        <button type="button" class="btn btn-primary btn-sm" style="width:auto;" data-rspeed="2" onclick="setRouteSpeed(2)">2x</button>
-        <button type="button" class="btn btn-secondary btn-sm" data-rspeed="4" onclick="setRouteSpeed(4)">4x</button>
-      </div>
-      <div class="route-video-controls">
-        <button type="button" id="btnRoutePlayPause" class="btn btn-primary btn-sm" onclick="toggleRoutePlayback()">⏸ Pausar</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="restartRoutePlayback()">↺ Reiniciar</button>
-        <button type="button" id="btnRouteDownload" class="btn btn-orange btn-sm" onclick="recordAndDownloadRouteVideo()">⬇ Video</button>
-      </div>
-      <p style="font-size:11px; color:var(--muted); text-align:center;">
-        Formato vertical listo para TikTok / Reels. Funciona 100% offline con estilo neón Top Running Club.
-      </p>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "trc_app_state_v15";
+    const STORAGE_KEY = "trc_app_state_v17_pin_v2";
     const SUPABASE_URL = "https://dzlfnmelddyqveqcfagc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_lgQFPiZhcQL6_Ug7j7whxg_XdnqqhGb";
     const TRC_STATE_ROW_ID = "main";
@@ -1812,48 +1015,54 @@
     };
     const OWNER_KEY = "trc_my_runner_id_v1";
     const REGISTERED_FLAG_KEY = "trc_registered_v1";
+    const ORGANIZER_CEDULA = "29860797";
+    const ORGANIZER_TIKTOK_URL = "https://www.tiktok.com/@jfbravo.run";
 
     const defaultState = {
       runners: [
         {
-          id: "r1",
-          cedula: "00000000",
+          id: "r_org",
+          cedula: ORGANIZER_CEDULA,
           password: "",
-          name: "JF Bravo",
+          name: "JF Bravo Room",
           gender: "M",
           ig: "@jfbravo.run",
           photo: "",
           cartoon: {
-            skin: "#b57644",
-            hairColor: "#1a1a1a",
-            shirt: "#0026e6",
-            shorts: "#0026e6",
-            shoes: "#111827",
-            cap: "black",
-            glasses: "no",
-            watch: "yes"
+            skin: "#b57644", hairColor: "#1a1a1a", shirt: "#0026e6",
+            shorts: "#0026e6", shoes: "#111827", cap: "black", glasses: "no", watch: "yes"
           },
-          lastTimeMs: null,
-          bestTimeMs: null,
-          totalKm: 0,
-          joinedAt: 1,
-          confirmed: false
+          points: 0, sessionsCount: 0, lastTierLabel: "", joinedAt: 1, confirmed: false
         }
       ],
       workouts: [
-        { id: "w1", date: "Martes 22 de Dic", time: "06:00 AM", place: "Torre Sindoni", type: "Velocidad", desc: "Series de pista y técnica de carrera" },
-        { id: "w2", date: "Sábado 26 de Dic", time: "06:30 AM", place: "Parque El Ejército", type: "Fondo", desc: "Rodaje suave aeróbico en grupo" }
+        { id: "w1", pinCode: "4829", date: "Martes 22 de Dic", time: "06:00 AM", place: "Torre Sindoni", type: "Velocidad", desc: "Series de pista y técnica de carrera" },
+        { id: "w2", pinCode: "7314", date: "Sábado 26 de Dic", time: "06:30 AM", place: "Parque El Ejército", type: "Fondo", desc: "Rodaje suave aeróbico en grupo" }
       ],
       races: [],
-      activities: [],
+      checkIns: [],
+      activeSession: null,
       deletedRunnerIds: [],
-      deletedActivityIds: [],
       deletedWorkoutIds: []
     };
 
     let state = loadState();
-    let myRunnerId = localStorage.getItem(OWNER_KEY) || "r1";
+    let myRunnerId = localStorage.getItem(OWNER_KEY) || "r_org";
     let rankingGenderFilter = "ALL";
+    localStorage.setItem(OWNER_KEY, myRunnerId);
+    let tempPhotoData = "";
+
+    function cleanCedula(c) {
+      return (c || "").toString().replace(/\D/g, "");
+    }
+
+    function isOrganizerRunner(r) {
+      return Boolean(r && cleanCedula(r.cedula) === ORGANIZER_CEDULA);
+    }
+
+    function generateRandomPin() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
 
     function normalizeGender(g) {
       const val = (g || "").toString().trim().toUpperCase();
@@ -1874,21 +1083,53 @@
       });
       renderRanking();
     }
-    localStorage.setItem(OWNER_KEY, myRunnerId);
-    let tempPhotoData = "";
 
-    let timerInterval = null;
-    let startTime = 0;
-    let elapsedMs = 0;
-    let running = false;
-    let watchId = null;
-    let lastPos = null;
-    let distanceKm = 0;
-    let nextKmSplit = 1;
-    let lastSplitMs = 0;
-    let kmSplits = [];
-    let routePoints = [];
-    let lastRecordedKm = -1;
+    function getTierPointsForRank(rankIndex) {
+      if (rankIndex >= 15) return 2;
+      const block = Math.floor(rankIndex / 3);
+      return 10 - block;
+    }
+
+    function recalculateRankingFromState(targetState) {
+      if (!targetState || !Array.isArray(targetState.runners)) return targetState;
+      const checkIns = Array.isArray(targetState.checkIns) ? targetState.checkIns : [];
+      const organizerIds = new Set(
+        targetState.runners.filter(isOrganizerRunner).map(r => r.id)
+      );
+
+      const sessionIds = [...new Set(checkIns.map(c => c && c.sessionId).filter(Boolean))];
+      const totals = new Map();
+      const sessionsCount = new Map();
+      const lastTier = new Map();
+
+      for (const sid of sessionIds) {
+        const valid = checkIns
+          .filter(c => c && c.sessionId === sid && c.status === "verified" && !organizerIds.has(c.runnerId))
+          .sort((a, b) => new Date(a.checkedAt).getTime() - new Date(b.checkedAt).getTime());
+
+        valid.forEach((entry, idx) => {
+          const pts = getTierPointsForRank(idx);
+          entry.rank = idx + 1;
+          entry.pointsAwarded = pts;
+          totals.set(entry.runnerId, (totals.get(entry.runnerId) || 0) + pts);
+          sessionsCount.set(entry.runnerId, (sessionsCount.get(entry.runnerId) || 0) + 1);
+          lastTier.set(entry.runnerId, `#${entry.rank} · ${pts} pts`);
+        });
+      }
+
+      targetState.runners = targetState.runners.map(r => {
+        if (isOrganizerRunner(r)) {
+          return { ...r, points: 0, sessionsCount: 0, lastTierLabel: "" };
+        }
+        return {
+          ...r,
+          points: totals.get(r.id) || 0,
+          sessionsCount: sessionsCount.get(r.id) || 0,
+          lastTierLabel: lastTier.get(r.id) || ""
+        };
+      });
+      return targetState;
+    }
 
     function loadState() {
       try {
@@ -1899,7 +1140,7 @@
     }
 
     async function saveState() {
-      syncRunnersWithActivities(state);
+      recalculateRankingFromState(state);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -1908,34 +1149,11 @@
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
           method: "POST",
-          headers: {
-            ...sbHeaders,
-            "Prefer": "resolution=merge-duplicates,return=minimal"
-          },
-          body: JSON.stringify([{
-            id: TRC_STATE_ROW_ID,
-            data: state,
-            updated_at: new Date().toISOString()
-          }])
+          headers: { ...sbHeaders, "Prefer": "resolution=merge-duplicates,return=minimal" },
+          body: JSON.stringify([{ id: TRC_STATE_ROW_ID, data: state, updated_at: new Date().toISOString() }])
         });
-        if (res.ok) {
-          let changed = false;
-          (state.activities || []).forEach(a => {
-            if (a.pendingSync) { a.pendingSync = false; changed = true; }
-          });
-          if (changed) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderActivities();
-            renderStats();
-          }
-        }
-        if (!res.ok) {
-          console.warn("Error HTTP guardando en Supabase:", res.status);
-          if (res.status === 401 || res.status === 403) {
-            showToast("🔒 Supabase 401/403: revisa RLS/GRANT en club_state");
-          } else {
-            showToast("⚠️ Error sincronizando con la nube (" + res.status + ")");
-          }
+        if (!res.ok && (res.status === 401 || res.status === 403)) {
+          showToast("🔒 Supabase 401/403: revisa RLS/GRANT en club_state");
         }
       } catch (err) {
         console.warn("Error guardando en Supabase:", err);
@@ -1944,95 +1162,25 @@
 
     function mergeById(primaryArr, secondaryArr) {
       const map = new Map();
-      (secondaryArr || []).forEach(item => {
-        if (item && item.id) map.set(item.id, { ...item });
-      });
+      (secondaryArr || []).forEach(item => { if (item && item.id) map.set(item.id, { ...item }); });
       (primaryArr || []).forEach(item => {
         if (!item || !item.id) return;
         const existing = map.get(item.id);
-        if (!existing) {
-          map.set(item.id, { ...item });
-        } else {
-          const bestA = item.bestTimeMs ?? Infinity;
-          const bestB = existing.bestTimeMs ?? Infinity;
-          const bestTimeMs = (bestA === Infinity && bestB === Infinity) ? null : Math.min(bestA, bestB);
-          const totalKm = Math.max(Number(item.totalKm || 0), Number(existing.totalKm || 0));
-          map.set(item.id, {
-            ...existing,
-            ...item,
-            name: item.name || existing.name,
-            gender: item.gender || existing.gender || "M",
-            birthdate: item.birthdate || existing.birthdate || "",
-            country: item.country || existing.country || "",
-            state: item.state || existing.state || "",
-            city: item.city || existing.city || "",
-            ig: item.ig || existing.ig || "",
-            photo: item.photo || existing.photo || "",
-            cartoon: item.cartoon || existing.cartoon || null,
-            cedula: item.cedula || existing.cedula || "",
-            password: item.password || existing.password || "",
-            bestTimeMs,
-            lastTimeMs: item.lastTimeMs ?? existing.lastTimeMs ?? null,
-            totalKm,
-            confirmed: typeof item.confirmed === "boolean" ? item.confirmed : Boolean(existing.confirmed)
-          });
-        }
+        map.set(item.id, existing ? { ...existing, ...item } : { ...item });
       });
       return Array.from(map.values());
     }
 
-    function syncRunnersWithActivities(targetState) {
-      if (!targetState || !Array.isArray(targetState.runners)) return targetState;
-      const acts = Array.isArray(targetState.activities) ? targetState.activities : [];
-      const byRunner = new Map();
-      for (const a of acts) {
-        if (!a) continue;
-        const key = a.runnerId || a.runnerName;
-        if (!key) continue;
-        if (!byRunner.has(key)) byRunner.set(key, []);
-        byRunner.get(key).push(a);
-      }
-      targetState.runners = targetState.runners.map(r => {
-        const rActs = [
-          ...(byRunner.get(r.id) || []),
-          ...(r.name ? (byRunner.get(r.name) || []) : [])
-        ];
-        if (!rActs.length) return r;
-        let minDur = Infinity;
-        let kmSum = 0;
-        for (const a of rActs) {
-          const dur = Number(a.durationMs) || 0;
-          if (dur > 0 && dur < minDur) minDur = dur;
-          kmSum += Number(a.distanceKm) || 0;
-        }
-        const latest = rActs[0];
-        const prevBest = (r.bestTimeMs && Number(r.bestTimeMs) > 0) ? Number(r.bestTimeMs) : Infinity;
-        const bestTimeMs = Math.min(prevBest, minDur);
-        return {
-          ...r,
-          bestTimeMs: Number.isFinite(bestTimeMs) ? bestTimeMs : null,
-          lastTimeMs: (latest && Number(latest.durationMs) > 0) ? Number(latest.durationMs) : (r.lastTimeMs ?? null),
-          totalKm: Math.max(Number(r.totalKm || 0), Number(kmSum.toFixed(2)))
-        };
-      });
-      return targetState;
-    }
-
     function mergeClubStates(remote, local) {
       if (!remote && !local) return JSON.parse(JSON.stringify(defaultState));
-      if (!remote) return local;
-      if (!local) return remote;
+      if (!remote) return recalculateRankingFromState(local);
+      if (!local) return recalculateRankingFromState(remote);
+
       const deletedRunnerIds = Array.from(new Set([
         ...((remote && Array.isArray(remote.deletedRunnerIds)) ? remote.deletedRunnerIds : []),
         ...((local && Array.isArray(local.deletedRunnerIds)) ? local.deletedRunnerIds : [])
       ]));
       const deletedRunnerSet = new Set(deletedRunnerIds);
-
-      const deletedActivityIds = Array.from(new Set([
-        ...((remote && Array.isArray(remote.deletedActivityIds)) ? remote.deletedActivityIds : []),
-        ...((local && Array.isArray(local.deletedActivityIds)) ? local.deletedActivityIds : [])
-      ]));
-      const deletedActivitySet = new Set(deletedActivityIds);
 
       const deletedWorkoutIds = Array.from(new Set([
         ...((remote && Array.isArray(remote.deletedWorkoutIds)) ? remote.deletedWorkoutIds : []),
@@ -2043,25 +1191,28 @@
       const mergedRunners = mergeById(remote.runners, local.runners)
         .filter(r => r && r.id && !deletedRunnerSet.has(r.id));
       const mergedWorkouts = mergeById(remote.workouts, local.workouts)
-        .filter(w => w && w.id && !deletedWorkoutSet.has(w.id));
+        .filter(w => w && w.id && !deletedWorkoutSet.has(w.id))
+        .map(w => ({ ...w, pinCode: w.pinCode || generateRandomPin() }));
       const mergedRaces = mergeById(remote.races, local.races);
-      const mergedActivities = mergeById(remote.activities, local.activities)
-        .filter(a => a && a.id && !deletedActivitySet.has(a.id) && !deletedRunnerSet.has(a.runnerId))
-        .sort((a, b) => {
-          const ta = Number((a.id || "").replace(/^a/, "")) || 0;
-          const tb = Number((b.id || "").replace(/^a/, "")) || 0;
-          return tb - ta;
-        });
-      const synced = syncRunnersWithActivities({
+      const mergedCheckIns = mergeById(remote.checkIns, local.checkIns)
+        .filter(c => c && c.id && !deletedRunnerSet.has(c.runnerId));
+
+      const remoteSess = remote.activeSession;
+      const localSess = local.activeSession;
+      let activeSession = remoteSess || localSess || null;
+      if (remoteSess && localSess) {
+        activeSession = new Date(localSess.updatedAt || 0) > new Date(remoteSess.updatedAt || 0) ? localSess : remoteSess;
+      }
+
+      return recalculateRankingFromState({
         runners: mergedRunners,
         workouts: mergedWorkouts,
         races: mergedRaces,
-        activities: mergedActivities,
+        checkIns: mergedCheckIns,
+        activeSession,
         deletedRunnerIds,
-        deletedActivityIds,
         deletedWorkoutIds
       });
-      return synced;
     }
 
     async function loadSharedState() {
@@ -2072,58 +1223,17 @@
       } catch (e) {}
 
       try {
-        const res = await fetch(
-          `${SUPABASE_URL}/rest/v1/club_state?id=eq.${TRC_STATE_ROW_ID}&select=data,updated_at`,
-          { headers: sbHeaders, cache: "no-store" }
-        );
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/club_state?id=eq.${TRC_STATE_ROW_ID}&select=data,updated_at`, {
+          headers: sbHeaders, cache: "no-store"
+        });
         if (res.ok) {
           const rows = await res.json();
           const remoteData = rows && rows[0] && rows[0].data;
           if (remoteData && Array.isArray(remoteData.runners)) {
             const merged = mergeClubStates(remoteData, localState || state);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-            // If local had runners/activities not yet in remote, push merged state up
-            const remoteIds = new Set((remoteData.runners || []).map(r => r.id));
-            const remoteActIds = new Set((remoteData.activities || []).map(a => a.id));
-            const remoteDelR = new Set((remoteData.deletedRunnerIds || []));
-            const remoteDelA = new Set((remoteData.deletedActivityIds || []));
-            const remoteDelW = new Set((remoteData.deletedWorkoutIds || []));
-            const needsPush =
-              merged.runners.some(r => !remoteIds.has(r.id)) ||
-              merged.activities.some(a => !remoteActIds.has(a.id)) ||
-              (merged.deletedRunnerIds || []).some(id => !remoteDelR.has(id)) ||
-              (merged.deletedActivityIds || []).some(id => !remoteDelA.has(id)) ||
-              (merged.deletedWorkoutIds || []).some(id => !remoteDelW.has(id));
-            if (needsPush && navigator.onLine) {
-              fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
-                method: "POST",
-                headers: {
-                  ...sbHeaders,
-                  "Prefer": "resolution=merge-duplicates,return=minimal"
-                },
-                body: JSON.stringify([{
-                  id: TRC_STATE_ROW_ID,
-                  data: merged,
-                  updated_at: new Date().toISOString()
-                }])
-              }).catch(() => {});
-            }
             return merged;
           }
-          const seed = (localState && Array.isArray(localState.runners)) ? localState : state;
-          await fetch(`${SUPABASE_URL}/rest/v1/club_state?on_conflict=id`, {
-            method: "POST",
-            headers: {
-              ...sbHeaders,
-              "Prefer": "resolution=merge-duplicates,return=minimal"
-            },
-            body: JSON.stringify([{
-              id: TRC_STATE_ROW_ID,
-              data: seed,
-              updated_at: new Date().toISOString()
-            }])
-          });
-          return seed;
         }
       } catch (err) {
         console.warn("Sin conexión a Supabase, usando respaldo local:", err);
@@ -2152,7 +1262,7 @@
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function getInitials(name) {
-      return name.split(" ").filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("") || "RC";
+      return (name || "").split(" ").filter(Boolean).slice(0, 2).map(n => n[0].toUpperCase()).join("") || "RC";
     }
 
     function buildFullBodySVG(cfg = {}) {
@@ -2164,101 +1274,52 @@
       const cap = cfg.cap || "black";
       const glasses = cfg.glasses || "no";
       const watch = cfg.watch || "yes";
-
       const capColor = cap === "match" ? shirt : (cap === "white" ? "#e2e8f0" : "#111827");
       const capSvg = cap !== "none"
-        ? `<g>
-             <path d="M124 49 C129 34, 151 36, 154 53 L130 54 Z" fill="${capColor}"/>
-             <path d="M135 52 L162 59 L136 57 Z" fill="#090d16"/>
-             <path d="M129 47 Q141 42 151 49" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" fill="none"/>
-           </g>`
+        ? `<g><path d="M124 49 C129 34, 151 36, 154 53 L130 54 Z" fill="${capColor}"/><path d="M135 52 L162 59 L136 57 Z" fill="#090d16"/></g>`
         : `<path d="M124 50 C129 36, 148 39, 149 52 Z" fill="${hairColor}"/>`;
-
       const glassesSvg = glasses === "yes"
-        ? `<g>
-             <rect x="136" y="54" width="11" height="5" rx="2" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" stroke-width="1.3"/>
-             <line x1="133" y1="56" x2="136" y2="56" stroke="#38bdf8" stroke-width="1.2"/>
-           </g>`
+        ? `<g><rect x="136" y="54" width="11" height="5" rx="2" fill="rgba(15,23,42,0.85)" stroke="#38bdf8" stroke-width="1.3"/></g>`
         : "";
-
       const watchSvg = watch === "yes"
-        ? `<g>
-             <rect x="75" y="43" width="6" height="9" rx="1.5" fill="#0f172a" stroke="#00a8ff" stroke-width="1.2"/>
-             <rect x="76.5" y="45" width="3" height="5" rx="0.6" fill="#38bdf8"/>
-           </g>`
+        ? `<g><rect x="75" y="43" width="6" height="9" rx="1.5" fill="#0f172a" stroke="#00a8ff" stroke-width="1.2"/></g>`
         : "";
-
       return `<svg viewBox="0 0 185 160" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="trcSkinGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-          </linearGradient>
-          <linearGradient id="trcKitGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
-          </linearGradient>
-        </defs>
         <ellipse cx="92" cy="148" rx="56" ry="5.5" fill="rgba(0,0,0,0.48)"/>
-        <!-- Back leg (extended drive) -->
         <path d="M85 95 L56 116 L31 136" stroke="${skin}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M85 95 L56 116 L31 136" stroke="url(#trcSkinGrad)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M43 126 L30 137" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
         <path d="M21 131 L36 141 L30 147 L16 136 Z" fill="${shoes}"/>
-        <path d="M18 134 L33 144 L30 147 L16 136 Z" fill="#f8fafc"/>
-        <!-- Back arm -->
         <path d="M108 61 L90 42 L66 47" stroke="${skin}" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="65" cy="47" r="4.5" fill="${skin}"/>
         ${watchSvg}
-        <!-- Running shorts with contour -->
         <path d="M80 81 L109 86 L104 108 L84 104 L76 96 Z" fill="${shorts}"/>
-        <path d="M80 81 L109 86 L104 108 L84 104 L76 96 Z" fill="url(#trcKitGrad)"/>
-        <line x1="94" y1="84" x2="92" y2="105" stroke="rgba(0,0,0,0.28)" stroke-width="1.5"/>
-        <!-- Front leg (high knee drive) -->
         <path d="M97 94 L125 103 L99 119" stroke="${skin}" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M97 94 L125 103 L99 119" stroke="url(#trcSkinGrad)" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M111 112 L98 120" stroke="#f8fafc" stroke-width="10" stroke-linecap="round"/>
         <path d="M90 114 L103 125 L96 131 L84 119 Z" fill="${shoes}"/>
-        <path d="M87 117 L100 128 L96 131 L84 119 Z" fill="#f8fafc"/>
-        <!-- Torso singlet -->
         <path d="M81 84 C91 65, 108 53, 125 57 L131 69 C116 77, 107 85, 101 93 Z" fill="${shirt}"/>
-        <path d="M81 84 C91 65, 108 53, 125 57 L131 69 C116 77, 107 85, 101 93 Z" fill="url(#trcKitGrad)"/>
-        <!-- Head & features -->
         <ellipse cx="139" cy="57" rx="11" ry="12.5" transform="rotate(22 139 57)" fill="${skin}"/>
-        <ellipse cx="139" cy="57" rx="11" ry="12.5" transform="rotate(22 139 57)" fill="url(#trcSkinGrad)"/>
         ${capSvg}
         ${glassesSvg}
-        <!-- Front arm -->
         <path d="M124 64 L141 79 L152 58" stroke="${skin}" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="153" cy="57" r="4.5" fill="${skin}"/>
       </svg>`;
     }
 
     function renderAvatar(runner, small = false) {
       const cls = small ? "avatar avatar-sm" : "avatar";
-      if (runner.photo) {
-        return `<div class="${cls}"><img src="${runner.photo}" alt="${runner.name}" /></div>`;
-      }
-      if (runner.cartoon) {
-        return `<div class="${cls}" style="background:#0f172a;">${buildFullBodySVG(runner.cartoon)}</div>`;
-      }
-      return `<div class="${cls}">${getInitials(runner.name)}</div>`;
+      if (runner && runner.photo) return `<div class="${cls}"><img src="${runner.photo}" alt="${runner.name}" /></div>`;
+      if (runner && runner.cartoon) return `<div class="${cls}" style="background:#0f172a;">${buildFullBodySVG(runner.cartoon)}</div>`;
+      return `<div class="${cls}">${getInitials(runner && runner.name)}</div>`;
     }
 
     const floatingActors = [];
     let floatAnimId = null;
 
-    function getFloatingAvatarConfigs() {
-      const jfRunner = state.runners.find(r =>
-        normalizeName(r.name).includes("jf bravo") ||
-        normalizeName(r.name).includes("jose bravo")
-      );
-      const jfCfg = (jfRunner && jfRunner.cartoon) || {
-        skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes"
-      };
+    function normalizeName(name) {
+      return (name || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\./g, "").replace(/\s+/g, " ").trim();
+    }
 
+    function getFloatingAvatarConfigs() {
+      const org = state.runners.find(isOrganizerRunner);
+      const jfCfg = (org && org.cartoon) || { skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes" };
       return [
-        { id: "fl-jf", label: "JF Bravo", isJf: true, svg: buildFullBodySVG(jfCfg) },
+        { id: "fl-jf", label: "JF Bravo Room", isJf: true, svg: buildFullBodySVG(jfCfg) },
         { id: "fl-leader", label: "Leader", isJf: false, svg: buildFullBodySVG({ skin: "#c68642", shirt: "#ff6b00", shorts: "#0f172a", shoes: "#111827", cap: "black", glasses: "yes", watch: "yes" }) },
         { id: "fl-ares", label: "Ares", isJf: false, svg: buildFullBodySVG({ skin: "#8d5524", shirt: "#ff2e4c", shorts: "#0f172a", shoes: "#111827", cap: "match", watch: "yes" }) },
         { id: "fl-jefferson", label: "Jefferson", isJf: false, svg: buildFullBodySVG({ skin: "#e0ac69", shirt: "#10b981", shorts: "#1e293b", shoes: "#111827", cap: "white", watch: "yes" }) },
@@ -2271,95 +1332,48 @@
       const stage = document.getElementById("floating-stage");
       stage.innerHTML = "";
       floatingActors.length = 0;
-
       const configs = getFloatingAvatarConfigs();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const w = 104;
-      const h = 106;
-
+      const vw = window.innerWidth, vh = window.innerHeight, w = 104, h = 106;
       configs.forEach((cfg, idx) => {
         const el = document.createElement("div");
         el.className = "floating-runner" + (cfg.isJf ? " is-jf" : "");
-        el.style.width = w + "px";
-        el.style.height = h + "px";
-        el.innerHTML = `
-          <div class="runner-body" style="width:${w}px; height:88px;">${cfg.svg}</div>
-          ${cfg.label ? `<div class="runner-tag">${cfg.label}</div>` : ""}
-        `;
+        el.style.width = w + "px"; el.style.height = h + "px";
+        el.innerHTML = `<div class="runner-body" style="width:${w}px;height:88px;">${cfg.svg}</div><div class="runner-tag">${cfg.label}</div>`;
         stage.appendChild(el);
-
-        const startX = Math.max(8, Math.min(vw - w - 8, 12 + (idx % 3) * (vw / 3.15)));
-        const startY = Math.max(76, Math.min(vh - 190, 110 + Math.floor(idx / 3) * 210));
-
         const actor = {
           el,
-          x: startX,
-          y: startY,
-          vx: (idx % 2 === 0 ? 0.65 : -0.65),
-          vy: (idx % 2 === 0 ? 0.3 : -0.35),
-          w, h,
-          dragging: false,
-          offsetX: 0,
-          offsetY: 0
+          x: Math.max(8, Math.min(vw - w - 8, 12 + (idx % 3) * (vw / 3.15))),
+          y: Math.max(76, Math.min(vh - 190, 110 + Math.floor(idx / 3) * 210)),
+          vx: idx % 2 === 0 ? 0.65 : -0.65,
+          vy: idx % 2 === 0 ? 0.3 : -0.35,
+          w, h, dragging: false, offsetX: 0, offsetY: 0
         };
-
-        const onStart = (clientX, clientY) => {
-          actor.dragging = true;
-          actor.offsetX = clientX - actor.x;
-          actor.offsetY = clientY - actor.y;
-        };
-
-        const onMove = (clientX, clientY) => {
+        const onStart = (cx, cy) => { actor.dragging = true; actor.offsetX = cx - actor.x; actor.offsetY = cy - actor.y; };
+        const onMove = (cx, cy) => {
           if (!actor.dragging) return;
-          const maxX = window.innerWidth - actor.w;
-          const maxY = window.innerHeight - 92 - 20;
-          actor.x = Math.max(0, Math.min(maxX, clientX - actor.offsetX));
-          actor.y = Math.max(66, Math.min(maxY, clientY - actor.offsetY));
-          el.style.left = actor.x + "px";
-          el.style.top = actor.y + "px";
+          actor.x = Math.max(0, Math.min(window.innerWidth - actor.w, cx - actor.offsetX));
+          actor.y = Math.max(66, Math.min(window.innerHeight - 112, cy - actor.offsetY));
+          el.style.left = actor.x + "px"; el.style.top = actor.y + "px";
         };
-
         const onEnd = () => { actor.dragging = false; };
-
-        el.addEventListener("touchstart", (e) => {
-          const t = e.touches[0];
-          onStart(t.clientX, t.clientY);
-        }, { passive: true });
-        el.addEventListener("touchmove", (e) => {
-          const t = e.touches[0];
-          onMove(t.clientX, t.clientY);
-          e.preventDefault();
-        }, { passive: false });
+        el.addEventListener("touchstart", e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+        el.addEventListener("touchmove", e => { onMove(e.touches[0].clientX, e.touches[0].clientY); e.preventDefault(); }, { passive: false });
         el.addEventListener("touchend", onEnd);
-
-        el.addEventListener("mousedown", (e) => onStart(e.clientX, e.clientY));
-        window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
+        el.addEventListener("mousedown", e => onStart(e.clientX, e.clientY));
+        window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
         window.addEventListener("mouseup", onEnd);
-
-        el.style.left = actor.x + "px";
-        el.style.top = actor.y + "px";
+        el.style.left = actor.x + "px"; el.style.top = actor.y + "px";
         floatingActors.push(actor);
       });
-
       if (floatAnimId) cancelAnimationFrame(floatAnimId);
       const step = () => {
-        const maxX = window.innerWidth - w;
-        const maxY = window.innerHeight - h - 84;
+        const maxX = window.innerWidth - w, maxY = window.innerHeight - h - 84;
         for (const a of floatingActors) {
           if (!a.dragging) {
-            a.x += a.vx;
-            a.y += a.vy;
-            if (a.x <= 0 || a.x >= maxX) {
-              a.vx *= -1;
-              a.x = Math.max(0, Math.min(maxX, a.x));
-            }
-            if (a.y <= 66 || a.y >= maxY) {
-              a.vy *= -1;
-              a.y = Math.max(66, Math.min(maxY, a.y));
-            }
-            a.el.style.left = a.x + "px";
-            a.el.style.top = a.y + "px";
+            a.x += a.vx; a.y += a.vy;
+            if (a.x <= 0 || a.x >= maxX) { a.vx *= -1; a.x = Math.max(0, Math.min(maxX, a.x)); }
+            if (a.y <= 66 || a.y >= maxY) { a.vy *= -1; a.y = Math.max(66, Math.min(maxY, a.y)); }
+            a.el.style.left = a.x + "px"; a.el.style.top = a.y + "px";
           }
         }
         floatAnimId = requestAnimationFrame(step);
@@ -2367,290 +1381,121 @@
       floatAnimId = requestAnimationFrame(step);
     }
 
-    function formatTime(ms) {
-      if (!ms && ms !== 0) return "--:--:--";
-      const totalSec = Math.floor(ms / 1000);
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return `${h}:${m}:${s}`;
+    function isAdminModerator() {
+      const me = state.runners.find(r => r.id === myRunnerId);
+      return Boolean(me && cleanCedula(me.cedula) === ORGANIZER_CEDULA);
     }
 
-    function formatCompactTime(ms) {
-      if (!ms) return "--:--";
-      const totalSec = Math.floor(ms / 1000);
-      const h = Math.floor(totalSec / 3600);
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-      const s = String(totalSec % 60).padStart(2, "0");
-      return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+    function canManageAdmin(promptUser = true) {
+      if (isAdminModerator()) return true;
+      if (promptUser) showToast("🔒 Solo el titular de la cédula 29860797 puede gestionar esta sección");
+      return false;
     }
 
-    function formatPace(ms, km) {
-      if (km < 0.02 || ms < 1000) return "--:-- /km";
-      const paceSec = (ms / 1000) / km;
-      if (paceSec > 1800) return "--:-- /km";
-      const m = Math.floor(paceSec / 60);
-      const s = String(Math.floor(paceSec % 60)).padStart(2, "0");
-      return `${m}:${s} /km`;
-    }
-
-    function haversineKm(lat1, lon1, lat2, lon2) {
-      const R = 6371;
-      const dLat = (lat2 - lat1) * Math.PI / 180;
-      const dLon = (lon2 - lon1) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
-    }
-
-    function setGpsStatus(text, type = "") {
-      const el = document.getElementById("gpsStatus");
-      el.textContent = text;
-      el.className = "gps-status" + (type ? " " + type : "");
-    }
-
-    function startGpsTracking() {
-      if (!("geolocation" in navigator)) {
-        setGpsStatus("❌ GPS no disponible en este navegador", "err");
-        return;
+    function syncAdminWorkoutPinSelection() {
+      const sel = document.getElementById("adminWorkoutSelect");
+      const nameInput = document.getElementById("adminSessionName");
+      if (!sel || !nameInput) return;
+      const w = (state.workouts || []).find(x => x.id === sel.value);
+      if (w) {
+        nameInput.value = `${w.date} • ${w.place}`;
       }
-      setGpsStatus("📡 Buscando señal GPS...", "");
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const { latitude, longitude, accuracy } = pos.coords;
-          if (accuracy > 45) {
-            setGpsStatus(`📡 Señal débil (±${Math.round(accuracy)}m)`, "");
-            return;
-          }
-          setGpsStatus(`✅ GPS conectado (±${Math.round(accuracy)}m)`, "ok");
-
-          if (lastPos) {
-            const deltaKm = haversineKm(lastPos.lat, lastPos.lon, latitude, longitude);
-            if (deltaKm >= 0.003 && deltaKm < 0.15) {
-              distanceKm += deltaKm;
-              const currentMs = elapsedMs + (running ? Date.now() - startTime : 0);
-
-              if (routePoints.length === 0 || (distanceKm - lastRecordedKm) >= 0.015) {
-                routePoints.push({
-                  lat: Number(latitude.toFixed(6)),
-                  lng: Number(longitude.toFixed(6)),
-                  t: currentMs,
-                  km: Number(distanceKm.toFixed(3))
-                });
-                lastRecordedKm = distanceKm;
-                if (routePoints.length > 260) {
-                  routePoints = routePoints.filter((_, idx) => idx === 0 || idx === routePoints.length - 1 || idx % 2 === 0);
-                }
-              }
-
-              while (distanceKm >= nextKmSplit) {
-                const splitMs = currentMs - lastSplitMs;
-                kmSplits.push({ km: nextKmSplit, splitMs, totalMs: currentMs });
-                lastSplitMs = currentMs;
-                nextKmSplit++;
-                renderSplits();
-                showToast(`🔔 Km ${kmSplits[kmSplits.length - 1].km}: ${formatCompactTime(splitMs)}`);
-              }
-              updateTimerUI();
-            }
-          }
-          lastPos = { lat: latitude, lon: longitude };
-        },
-        () => {
-          setGpsStatus("❌ Activa el permiso de ubicación en tu teléfono", "err");
-        },
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
-      );
     }
 
-    function stopGpsTracking() {
-      if (watchId !== null) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
+    function adminOpenOrRotatePin() {
+      if (!canManageAdmin(true)) return;
+      const sel = document.getElementById("adminWorkoutSelect");
+      const workout = sel ? (state.workouts || []).find(x => x.id === sel.value) : null;
+      const newPin = generateRandomPin();
+      if (workout) {
+        workout.pinCode = newPin;
       }
-      lastPos = null;
-    }
-
-    function renderSplits() {
-      const box = document.getElementById("splitsBox");
-      const list = document.getElementById("splitsList");
-      if (kmSplits.length === 0) {
-        box.classList.remove("visible");
-        list.innerHTML = "";
-        return;
-      }
-      box.classList.add("visible");
-      list.innerHTML = kmSplits.map(s => `
-        <div class="split-row">
-          <span><strong>Km ${s.km}</strong></span>
-          <span style="color:var(--orange); font-weight:700;">${formatCompactTime(s.splitMs)} /km</span>
-          <span style="color:var(--muted);">Total: ${formatTime(s.totalMs)}</span>
-        </div>
-      `).join("");
-    }
-
-    const DRAFT_RUN_KEY = "trc_active_run_draft_v1";
-
-    function saveActiveRunDraft() {
-      if (!running && elapsedMs < 1000 && distanceKm === 0) {
-        localStorage.removeItem(DRAFT_RUN_KEY);
-        return;
-      }
-      const draft = {
-        elapsedMs: elapsedMs + (running ? Date.now() - startTime : 0),
-        distanceKm,
-        nextKmSplit,
-        lastSplitMs,
-        kmSplits,
-        routePoints,
-        lastRecordedKm,
-        runnerId: document.getElementById("timerRunner") ? document.getElementById("timerRunner").value : myRunnerId,
-        savedAt: Date.now()
+      const sessionName = (document.getElementById("adminSessionName").value || "").trim()
+        || (workout ? `${workout.date} • ${workout.place}` : `Jornada ${new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short" })}`);
+      const sessionId = workout ? `sess_${workout.id}` : `s_${Date.now()}`;
+      state.activeSession = {
+        id: sessionId,
+        workoutId: workout ? workout.id : null,
+        name: sessionName,
+        pinCode: newPin,
+        open: true,
+        updatedAt: new Date().toISOString()
       };
-      try {
-        localStorage.setItem(DRAFT_RUN_KEY, JSON.stringify(draft));
-      } catch (e) {}
-    }
-
-    function restoreActiveRunDraft() {
-      try {
-        const raw = localStorage.getItem(DRAFT_RUN_KEY);
-        if (!raw) return;
-        const draft = JSON.parse(raw);
-        if (!draft || (!draft.elapsedMs && !draft.distanceKm)) return;
-        elapsedMs = Number(draft.elapsedMs) || 0;
-        distanceKm = Number(draft.distanceKm) || 0;
-        nextKmSplit = Number(draft.nextKmSplit) || 1;
-        lastSplitMs = Number(draft.lastSplitMs) || 0;
-        kmSplits = Array.isArray(draft.kmSplits) ? draft.kmSplits : [];
-        routePoints = Array.isArray(draft.routePoints) ? draft.routePoints : [];
-        lastRecordedKm = typeof draft.lastRecordedKm === "number" ? draft.lastRecordedKm : -1;
-        if (elapsedMs >= 1000 || distanceKm > 0) {
-          renderSplits();
-          updateTimerUI();
-          setGpsStatus("💾 Sesión recuperada (en pausa)", "");
-          showToast("💾 Recuperamos tu carrera guardada");
-        }
-      } catch (e) {}
-    }
-
-    function updateTimerUI() {
-      const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
-      document.getElementById("timerDisplay").textContent = formatTime(totalMs);
-      document.getElementById("distanceDisplay").textContent = `${distanceKm.toFixed(2)} km`;
-      document.getElementById("paceDisplay").textContent = formatPace(totalMs, distanceKm);
-      document.getElementById("btnFinishSave").disabled = totalMs < 1000;
-      if (running) {
-        saveActiveRunDraft();
-        updateOledUI();
-        updateLockscreenNotification(false);
-      }
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById("btnStartPause");
-      if (!running) {
-        running = true;
-        startTime = Date.now();
-        timerInterval = setInterval(updateTimerUI, 250);
-        startGpsTracking();
-        requestWakeLock();
-        ensureNotifPermission().then(ok => {
-          if (ok) updateLockscreenNotification(true);
-        });
-        btn.textContent = "⏸ Pausar";
-        btn.classList.remove("btn-primary");
-        btn.classList.add("btn-danger");
-      } else {
-        running = false;
-        elapsedMs += Date.now() - startTime;
-        clearInterval(timerInterval);
-        stopGpsTracking();
-        releaseWakeLock();
-        updateLockscreenNotification(true);
-        setGpsStatus("⏸ GPS en pausa", "");
-        btn.textContent = "▶ Reanudar";
-        btn.classList.remove("btn-danger");
-        btn.classList.add("btn-primary");
-        updateTimerUI();
-      }
-    }
-
-    function resetTimer() {
-      running = false;
-      clearInterval(timerInterval);
-      stopGpsTracking();
-      elapsedMs = 0;
-      distanceKm = 0;
-      nextKmSplit = 1;
-      lastSplitMs = 0;
-      kmSplits = [];
-      routePoints = [];
-      lastRecordedKm = -1;
-      renderSplits();
-      setGpsStatus("📡 GPS en espera", "");
-      const btn = document.getElementById("btnStartPause");
-      btn.textContent = "▶ Iniciar GPS";
-      btn.classList.remove("btn-danger");
-      btn.classList.add("btn-primary");
-      releaseWakeLock();
-      clearLockscreenNotification();
-      toggleOledMode(false);
-      localStorage.removeItem(DRAFT_RUN_KEY);
-      updateTimerUI();
-    }
-
-    function finishAndSaveActivity() {
-      if (running) toggleTimer();
-      const totalMs = elapsedMs;
-      if (totalMs < 1000) return;
-
-      const runnerId = document.getElementById("timerRunner").value;
-      const runner = state.runners.find(r => r.id === runnerId);
-      if (!runner) {
-        showToast("Crea tu perfil primero");
-        return;
-      }
-
-      runner.totalKm = (runner.totalKm || 0) + distanceKm;
-      runner.lastTimeMs = totalMs;
-      if (!runner.bestTimeMs || totalMs < runner.bestTimeMs) {
-        runner.bestTimeMs = totalMs;
-      }
-
-      const paceStr = formatPace(totalMs, distanceKm);
-      state.activities.unshift({
-        id: "a" + Date.now(),
-        runnerId: runner.id,
-        runnerName: runner.name,
-        distanceKm: Number(distanceKm.toFixed(2)),
-        pace: paceStr,
-        durationMs: totalMs,
-        splits: kmSplits.slice(),
-        routePoints: routePoints.slice(),
-        pendingSync: !navigator.onLine,
-        date: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })
-      });
-
-      resetTimer();
       saveState();
       renderAll();
-      showToast("✅ Tiempo guardado en el Ranking");
+      showToast(`🎲 PIN generado: ${newPin}`);
+    }
+
+    function adminCloseSession() {
+      if (!canManageAdmin(true)) return;
+      if (!state.activeSession) return;
+      state.activeSession.open = false;
+      state.activeSession.updatedAt = new Date().toISOString();
+      saveState();
+      renderAll();
+      showToast("🔒 Sesión cerrada");
+    }
+
+    function submitPinCheckIn(e) {
+      e.preventDefault();
+      const session = state.activeSession;
+      if (!session || !session.open || !session.pinCode) {
+        showToast("🔒 No hay un PIN activo en este momento");
+        return;
+      }
+      const enteredPin = (document.getElementById("pinCodeInput").value || "").trim().toUpperCase();
+      if (enteredPin !== String(session.pinCode).trim().toUpperCase()) {
+        showToast("❌ PIN incorrecto. Verifica con el organizador");
+        return;
+      }
+      const runnerId = document.getElementById("checkinRunner").value;
+      const runner = state.runners.find(r => r.id === runnerId);
+      if (!runner) { showToast("Crea tu perfil primero"); return; }
+      if (isOrganizerRunner(runner)) {
+        showToast("ℹ️ El Organizador / Desarrollador no participa en el ranking de puntos");
+        return;
+      }
+      if (!Array.isArray(state.checkIns)) state.checkIns = [];
+      const already = state.checkIns.some(c => c.sessionId === session.id && c.runnerId === runner.id && c.status === "verified");
+      if (already) { showToast("⚠️ Ya registraste asistencia en esta jornada"); return; }
+
+      const modality = document.getElementById("checkinModality").value || "Caminata";
+      state.checkIns.push({
+        id: "ci" + Date.now(),
+        sessionId: session.id,
+        sessionName: session.name,
+        runnerId: runner.id,
+        runnerName: runner.name,
+        modality,
+        checkedAt: new Date().toISOString(),
+        status: "verified",
+        rank: 0,
+        pointsAwarded: 0
+      });
+      document.getElementById("pinCodeInput").value = "";
+      recalculateRankingFromState(state);
+      const updated = state.checkIns[state.checkIns.length - 1];
+      saveState();
+      renderAll();
+      showToast(`✅ #${updated.rank} en la jornada • +${updated.pointsAwarded} pts`);
+    }
+
+    function revokeCheckIn(checkInId) {
+      if (!canManageAdmin(true)) return;
+      const ci = (state.checkIns || []).find(c => c.id === checkInId);
+      if (!ci) return;
+      ci.status = ci.status === "revoked" ? "verified" : "revoked";
+      recalculateRankingFromState(state);
+      saveState();
+      renderAll();
+      showToast(ci.status === "revoked" ? "🚫 Registro anulado y puntos recalculados" : "✅ Registro restaurado");
     }
 
     function confirmarAsistencia() {
       const next = getNextUpcomingEvent();
-      if (!next) {
-        showToast("ℹ️ No hay ninguna próxima actividad agendada");
-        return;
-      }
+      if (!next) { showToast("ℹ️ No hay ninguna próxima actividad agendada"); return; }
       const me = state.runners.find(r => r.id === myRunnerId) || state.runners[0];
-      if (!me) {
-        openNewRunnerModal();
-        return;
-      }
+      if (!me) { openNewRunnerModal(); return; }
       me.confirmed = !me.confirmed;
       saveState();
       renderAll();
@@ -2670,44 +1515,29 @@
       };
     }
 
-    function updateCartoonPreview() {
-      document.getElementById("cartoonPreview").innerHTML = buildFullBodySVG(getCartoonConfigFromUI());
-    }
+    function updateCartoonPreview() { document.getElementById("cartoonPreview").innerHTML = buildFullBodySVG(getCartoonConfigFromUI()); }
 
     function updateModalPhotoPreview() {
       const circle = document.getElementById("rPhotoCircle");
       const removeBtn = document.getElementById("btnRemovePhoto");
-      if (tempPhotoData) {
-        circle.innerHTML = `<img src="${tempPhotoData}" alt="Foto" />`;
-        removeBtn.style.display = "inline-flex";
-      } else {
-        circle.innerHTML = "📸";
-        removeBtn.style.display = "none";
-      }
+      if (tempPhotoData) { circle.innerHTML = `<img src="${tempPhotoData}" alt="Foto" />`; removeBtn.style.display = "inline-flex"; }
+      else { circle.innerHTML = "📸"; removeBtn.style.display = "none"; }
     }
 
-    function removeTempPhoto() {
-      tempPhotoData = "";
-      document.getElementById("rPhoto").value = "";
-      updateModalPhotoPreview();
-    }
+    function removeTempPhoto() { tempPhotoData = ""; document.getElementById("rPhoto").value = ""; updateModalPhotoPreview(); }
 
     function previewPhoto(event) {
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = e => {
         const img = new Image();
-        img.onload = function() {
+        img.onload = () => {
           const canvas = document.createElement("canvas");
-          const size = 200;
-          canvas.width = size;
-          canvas.height = size;
+          canvas.width = 200; canvas.height = 200;
           const ctx = canvas.getContext("2d");
           const minDim = Math.min(img.width, img.height);
-          const sx = (img.width - minDim) / 2;
-          const sy = (img.height - minDim) / 2;
-          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          ctx.drawImage(img, (img.width - minDim) / 2, (img.height - minDim) / 2, minDim, minDim, 0, 0, 200, 200);
           tempPhotoData = canvas.toDataURL("image/jpeg", 0.78);
           updateModalPhotoPreview();
         };
@@ -2717,30 +1547,14 @@
     }
 
     function hasRegisteredProfile() {
-      return localStorage.getItem(REGISTERED_FLAG_KEY) === "1" &&
-        state.runners.some(r => r.id === myRunnerId);
+      return localStorage.getItem(REGISTERED_FLAG_KEY) === "1" && state.runners.some(r => r.id === myRunnerId);
     }
 
     const STATES_BY_COUNTRY = {
-      "Venezuela": [
-        "Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar",
-        "Carabobo", "Cojedes", "Delta Amacuro", "Distrito Capital", "Falcón",
-        "Guárico", "La Guaira", "Lara", "Mérida", "Miranda", "Monagas",
-        "Nueva Esparta", "Portuguesa", "Sucre", "Táchira", "Trujillo",
-        "Yaracuy", "Zulia"
-      ],
-      "Colombia": ["Antioquia", "Atlántico", "Bogotá D.C.", "Bolívar", "Boyacá", "Cundinamarca", "Norte de Santander", "Santander", "Valle del Cauca", "Otro"],
-      "España": ["Andalucía", "Cataluña", "Comunidad de Madrid", "Comunidad Valenciana", "Galicia", "Islas Canarias", "País Vasco", "Otra"],
-      "Estados Unidos": ["California", "Florida", "Georgia", "Illinois", "New Jersey", "New York", "North Carolina", "Texas", "Otro"],
-      "Argentina": ["Buenos Aires", "CABA", "Córdoba", "Mendoza", "Santa Fe", "Otra"],
-      "Chile": ["Antofagasta", "Biobío", "Región Metropolitana", "Valparaíso", "Otra"],
-      "México": ["CDMX", "Jalisco", "Nuevo León", "Puebla", "Quintana Roo", "Yucatán", "Otro"],
-      "Perú": ["Arequipa", "Cusco", "La Libertad", "Lima", "Piura", "Otro"],
-      "Ecuador": ["Azuay", "Guayas", "Manabí", "Pichincha", "Otra"],
-      "Panamá": ["Chiriquí", "Colón", "Panamá", "Panamá Oeste", "Otra"],
-      "República Dominicana": ["Distrito Nacional", "La Altagracia", "Santiago", "Santo Domingo", "Otra"],
-      "Brasil": ["Minas Gerais", "Paraná", "Rio de Janeiro", "São Paulo", "Otro"],
-      "Uruguay": ["Canelones", "Maldonado", "Montevideo", "Otro"],
+      "Venezuela": ["Amazonas", "Anzoátegui", "Apure", "Aragua", "Barinas", "Bolívar", "Carabobo", "Cojedes", "Delta Amacuro", "Distrito Capital", "Falcón", "Guárico", "La Guaira", "Lara", "Mérida", "Miranda", "Monagas", "Nueva Esparta", "Portuguesa", "Sucre", "Táchira", "Trujillo", "Yaracuy", "Zulia"],
+      "Colombia": ["Antioquia", "Atlántico", "Bogotá D.C.", "Cundinamarca", "Santander", "Valle del Cauca", "Otro"],
+      "España": ["Andalucía", "Cataluña", "Comunidad de Madrid", "Comunidad Valenciana", "Otra"],
+      "Estados Unidos": ["Florida", "Texas", "California", "New York", "Otro"],
       "Otro": ["No aplica / Otro"]
     };
 
@@ -2748,33 +1562,20 @@
       const stateSel = document.getElementById("rState");
       if (!stateSel) return;
       const list = STATES_BY_COUNTRY[country] || ["No aplica / Otro"];
-      stateSel.innerHTML = `<option value="">Selecciona un estado</option>` +
-        list.map(st => `<option value="${st}">${st}</option>`).join("");
-      if (selectedState && list.includes(selectedState)) {
-        stateSel.value = selectedState;
-      } else if (country === "Venezuela" && !selectedState) {
-        stateSel.value = "Aragua";
-      } else {
-        stateSel.value = "";
-      }
+      stateSel.innerHTML = `<option value="">Selecciona un estado</option>` + list.map(st => `<option value="${st}">${st}</option>`).join("");
+      if (selectedState && list.includes(selectedState)) stateSel.value = selectedState;
+      else if (country === "Venezuela" && !selectedState) stateSel.value = "Aragua";
+      else stateSel.value = "";
     }
 
-    function onCountryChange() {
-      const country = document.getElementById("rCountry").value;
-      populateStatesForCountry(country, "");
-    }
+    function onCountryChange() { populateStatesForCountry(document.getElementById("rCountry").value, ""); }
 
     function openNewRunnerModal() {
-      if (hasRegisteredProfile()) {
-        showToast("🔒 Ya registraste tu perfil. Edítalo con tu cédula/PIN.");
-        editRunner(myRunnerId);
-        return;
-      }
+      if (hasRegisteredProfile()) { showToast("🔒 Ya registraste tu perfil. Edítalo con tu cédula/PIN."); editRunner(myRunnerId); return; }
       document.getElementById("modalRunnerTitle").textContent = "Crear Perfil (Cédula como PIN)";
       document.getElementById("rEditId").value = "";
       document.getElementById("cedulaGroup").style.display = "block";
       document.getElementById("rCedula").value = "";
-      document.getElementById("rCedula").disabled = false;
       document.getElementById("passwordGroup").style.display = "block";
       document.getElementById("rPassword").value = "";
       document.getElementById("rPassword").required = true;
@@ -2785,7 +1586,6 @@
       populateStatesForCountry("Venezuela", "Aragua");
       document.getElementById("rCity").value = "";
       document.getElementById("rIg").value = "";
-      document.getElementById("rPhoto").value = "";
       tempPhotoData = "";
       updateModalPhotoPreview();
       updateCartoonPreview();
@@ -2795,27 +1595,16 @@
     function editRunner(id) {
       const isOwner = id === myRunnerId;
       const isAdmin = isAdminModerator();
-      if (!isOwner && !isAdmin) {
-        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
-        return;
-      }
+      if (!isOwner && !isAdmin) { showToast("🔒 Solo el titular de la cédula 29860797 puede editar perfiles ajenos"); return; }
       const r = state.runners.find(x => x.id === id);
       if (!r) return;
-      if (isOwner) {
+      if (isOwner && !isOrganizerRunner(r)) {
         const pinInput = prompt("1/2 - Ingresa tu número de cédula (PIN):");
         if (pinInput === null) return;
-        const cleanPin = pinInput.replace(/\D/g, "");
-        if (r.cedula && cleanPin !== r.cedula) {
-          showToast("❌ Cédula/PIN incorrecto");
-          return;
-        }
+        if (r.cedula && cleanCedula(pinInput) !== cleanCedula(r.cedula)) { showToast("❌ Cédula/PIN incorrecto"); return; }
         if (r.password) {
           const passInput = prompt("2/2 - Ingresa tu contraseña privada:");
-          if (passInput === null) return;
-          if (passInput !== r.password) {
-            showToast("❌ Contraseña privada incorrecta");
-            return;
-          }
+          if (passInput === null || passInput !== r.password) { showToast("❌ Contraseña privada incorrecta"); return; }
         }
       }
       document.getElementById("modalRunnerTitle").textContent = isOwner ? "Editar Mi Perfil" : `Editar Perfil (${r.name})`;
@@ -2828,15 +1617,13 @@
       document.getElementById("rName").value = r.name;
       document.getElementById("rGender").value = normalizeGender(r.gender);
       document.getElementById("rBirthdate").value = r.birthdate || "";
-      const rCountryVal = r.country || "Venezuela";
-      document.getElementById("rCountry").value = rCountryVal;
-      populateStatesForCountry(rCountryVal, r.state || "");
+      const cVal = r.country || "Venezuela";
+      document.getElementById("rCountry").value = cVal;
+      populateStatesForCountry(cVal, r.state || "");
       document.getElementById("rCity").value = r.city || "";
       document.getElementById("rIg").value = r.ig || "";
-      document.getElementById("rPhoto").value = "";
       tempPhotoData = r.photo || "";
       updateModalPhotoPreview();
-
       const c = r.cartoon || {};
       document.getElementById("cSkin").value = c.skin || "#b57644";
       document.getElementById("cHairColor").value = c.hairColor || "#1a1a1a";
@@ -2847,7 +1634,6 @@
       document.getElementById("cGlasses").value = c.glasses || "no";
       document.getElementById("cWatch").value = c.watch || "yes";
       updateCartoonPreview();
-
       openModal("modalRunner");
     }
 
@@ -2861,71 +1647,35 @@
       const rState = document.getElementById("rState").value;
       const city = document.getElementById("rCity").value.trim();
       const ig = document.getElementById("rIg").value.trim();
-      const cedula = (document.getElementById("rCedula").value || "").replace(/\D/g, "");
+      const cedula = cleanCedula(document.getElementById("rCedula").value);
       const password = (document.getElementById("rPassword").value || "").trim();
       if (!name) return;
-
       const photo = tempPhotoData;
       const cartoon = getCartoonConfigFromUI();
 
       if (editId) {
-        if (editId !== myRunnerId && !isAdminModerator()) {
-          showToast("🔒 Solo J. F. Bravo (CI 29860797) puede editar perfiles ajenos");
-          return;
-        }
+        if (editId !== myRunnerId && !isAdminModerator()) { showToast("🔒 Sin permiso"); return; }
         const r = state.runners.find(x => x.id === editId);
         if (r) {
-          r.name = name;
-          r.gender = gender;
-          r.birthdate = birthdate;
-          r.country = country;
-          r.state = rState;
-          r.city = city;
-          r.ig = ig;
-          r.photo = photo;
-          r.cartoon = cartoon;
+          r.name = name; r.gender = gender; r.birthdate = birthdate; r.country = country;
+          r.state = rState; r.city = city; r.ig = ig; r.photo = photo; r.cartoon = cartoon;
           if (password) r.password = password;
         }
         showToast("✏️ Perfil actualizado");
       } else {
-        if (hasRegisteredProfile()) {
-          showToast("🔒 Ya creaste tu perfil; no se permiten registros duplicados");
-          closeModal("modalRunner");
-          return;
-        }
-        if (cedula.length < 6) {
-          showToast("Ingresa un número de cédula válido");
-          return;
-        }
-        const duplicate = state.runners.some(r => r.cedula === cedula);
-        if (duplicate) {
-          showToast("⚠️ Esa cédula ya está registrada en el club");
-          return;
-        }
-        if (password.length < 4) {
-          showToast("La contraseña debe tener al menos 4 caracteres");
-          return;
-        }
+        if (cedula.length < 6) { showToast("Ingresa una cédula válida"); return; }
+        if (state.runners.some(r => cleanCedula(r.cedula) === cedula)) { showToast("⚠️ Esa cédula ya está registrada"); return; }
+        if (password.length < 4) { showToast("Contraseña mínima 4 caracteres"); return; }
         const newId = "r" + Date.now();
         state.runners.push({
-          id: newId,
-          cedula,
-          password,
-          name, gender, birthdate, country, state: rState, city, ig,
-          photo,
-          cartoon,
-          lastTimeMs: null,
-          bestTimeMs: null,
-          totalKm: 0,
-          joinedAt: Date.now(),
-          confirmed: false
+          id: newId, cedula, password, name, gender, birthdate, country, state: rState, city, ig,
+          photo, cartoon, points: 0, sessionsCount: 0, lastTierLabel: "", joinedAt: Date.now(), confirmed: false
         });
         myRunnerId = newId;
         localStorage.setItem(OWNER_KEY, myRunnerId);
         localStorage.setItem(REGISTERED_FLAG_KEY, "1");
-        showToast("👤 Perfil creado (tu cédula es tu PIN)");
+        showToast("👤 Perfil creado");
       }
-
       tempPhotoData = "";
       saveState();
       renderAll();
@@ -2934,40 +1684,24 @@
     }
 
     function deleteRunner(id) {
-      const isOwner = id === myRunnerId;
-      const isAdmin = isAdminModerator();
-      if (!isOwner && !isAdmin) {
-        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede eliminar perfiles ajenos");
-        return;
-      }
       const r = state.runners.find(x => x.id === id);
-      if (!r) return;
-      const msg = isOwner
-        ? `¿Seguro que deseas eliminar tu perfil "${r.name}"?`
-        : `¿Seguro que deseas eliminar el perfil ajeno de "${r.name}"?`;
-      if (!confirm(msg)) return;
+      if (!r || isOrganizerRunner(r)) { showToast("🔒 El perfil del organizador no se puede eliminar"); return; }
+      const isOwner = id === myRunnerId;
+      if (!isOwner && !isAdminModerator()) { showToast("🔒 Sin permiso"); return; }
+      if (!confirm(`¿Eliminar el perfil de "${r.name}"?`)) return;
       if (!Array.isArray(state.deletedRunnerIds)) state.deletedRunnerIds = [];
       if (!state.deletedRunnerIds.includes(id)) state.deletedRunnerIds.push(id);
-      if (!Array.isArray(state.deletedActivityIds)) state.deletedActivityIds = [];
-      state.activities.forEach(a => {
-        if (a && a.runnerId === id && a.id && !state.deletedActivityIds.includes(a.id)) {
-          state.deletedActivityIds.push(a.id);
-        }
-      });
       state.runners = state.runners.filter(x => x.id !== id);
-      state.activities = state.activities.filter(a => a.runnerId !== id);
-      if (isOwner) {
-        myRunnerId = state.runners[0] ? state.runners[0].id : "";
-        localStorage.setItem(OWNER_KEY, myRunnerId);
-      }
+      state.checkIns = (state.checkIns || []).filter(c => c.runnerId !== id);
+      if (isOwner) { myRunnerId = "r_org"; localStorage.setItem(OWNER_KEY, myRunnerId); }
       saveState();
       renderAll();
       initFloatingAvatars();
-      showToast(isOwner ? "🗑️ Tu perfil fue eliminado" : `🗑️ Perfil de ${r.name} eliminado`);
+      showToast("🗑️ Perfil eliminado");
     }
 
     function openNewWorkoutModal() {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       document.getElementById("modalWorkoutTitle").textContent = "Nuevo Entreno";
       document.getElementById("wEditId").value = "";
       document.getElementById("wDate").value = "";
@@ -2979,7 +1713,7 @@
     }
 
     function editWorkout(id) {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       const w = state.workouts.find(x => x.id === id);
       if (!w) return;
       document.getElementById("modalWorkoutTitle").textContent = "Editar Entreno";
@@ -2994,7 +1728,7 @@
 
     function saveWorkout(e) {
       e.preventDefault();
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       const editId = document.getElementById("wEditId").value;
       const data = {
         date: document.getElementById("wDate").value.trim(),
@@ -3005,11 +1739,12 @@
       };
       if (editId) {
         const w = state.workouts.find(x => x.id === editId);
-        if (w) Object.assign(w, data);
+        if (w) { Object.assign(w, data); if (!w.pinCode) w.pinCode = generateRandomPin(); }
         showToast("✏️ Entreno actualizado");
       } else {
-        state.workouts.unshift({ id: "w" + Date.now(), ...data });
-        showToast("🗓️ Entreno agregado");
+        const pinCode = generateRandomPin();
+        state.workouts.unshift({ id: "w" + Date.now(), pinCode, ...data });
+        showToast(`🗓️ Entreno agregado • PIN: ${pinCode}`);
       }
       saveState();
       renderAll();
@@ -3017,7 +1752,7 @@
     }
 
     function deleteWorkout(id) {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       if (!confirm("¿Eliminar este entreno?")) return;
       if (!Array.isArray(state.deletedWorkoutIds)) state.deletedWorkoutIds = [];
       if (!state.deletedWorkoutIds.includes(id)) state.deletedWorkoutIds.push(id);
@@ -3027,35 +1762,8 @@
       showToast("🗑️ Entreno eliminado");
     }
 
-    const RACE_ADMIN_CEDULA = "29860797";
-    const RACE_ADMIN_NAME = "j. f. bravo";
-
-    function normalizeName(name) {
-      return (name || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/\./g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-    }
-
-    function isAdminModerator() {
-      const me = state.runners.find(r => r.id === myRunnerId);
-      if (!me) return false;
-      return (me.cedula || "").replace(/\D/g, "") === RACE_ADMIN_CEDULA;
-    }
-
-    function canManageRaces(promptUser = true) {
-      if (isAdminModerator()) return true;
-      if (promptUser) {
-        showToast("🔒 Solo J. F. Bravo (CI 29860797) puede gestionar carreras");
-      }
-      return false;
-    }
-
     function openNewRaceModal() {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       document.getElementById("modalRaceTitle").textContent = "Agregar Carrera";
       document.getElementById("raceEditId").value = "";
       document.getElementById("raceName").value = "";
@@ -3066,7 +1774,7 @@
     }
 
     function editRace(id) {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       const r = state.races.find(x => x.id === id);
       if (!r) return;
       document.getElementById("modalRaceTitle").textContent = "Editar Carrera";
@@ -3080,7 +1788,7 @@
 
     function saveRace(e) {
       e.preventDefault();
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       const editId = document.getElementById("raceEditId").value;
       const data = {
         name: document.getElementById("raceName").value.trim(),
@@ -3102,7 +1810,7 @@
     }
 
     function deleteRace(id) {
-      if (!canManageRaces(true)) return;
+      if (!canManageAdmin(true)) return;
       if (!confirm("¿Eliminar esta carrera?")) return;
       state.races = state.races.filter(r => r.id !== id);
       saveState();
@@ -3110,50 +1818,23 @@
       showToast("🗑️ Carrera eliminada");
     }
 
-    function deleteActivity(id) {
-      if (!confirm("¿Eliminar esta actividad del historial?")) return;
-      if (!Array.isArray(state.deletedActivityIds)) state.deletedActivityIds = [];
-      if (!state.deletedActivityIds.includes(id)) state.deletedActivityIds.push(id);
-      state.activities = state.activities.filter(a => a.id !== id);
-      saveState();
-      renderAll();
-      showToast("🗑️ Actividad eliminada");
-    }
-
     const MONTHS_ES = {
-      ene: 0, enero: 0,
-      feb: 1, febrero: 1,
-      mar: 2, marzo: 2,
-      abr: 3, abril: 3,
-      may: 4, mayo: 4,
-      jun: 5, junio: 5,
-      jul: 6, julio: 6,
-      ago: 7, agosto: 7,
-      sep: 8, sept: 8, septiembre: 8, setiembre: 8,
-      oct: 9, octubre: 9,
-      nov: 10, noviembre: 10,
-      dic: 11, diciembre: 11
+      ene: 0, enero: 0, feb: 1, febrero: 1, mar: 2, marzo: 2, abr: 3, abril: 3,
+      may: 4, mayo: 4, jun: 5, junio: 5, jul: 6, julio: 6, ago: 7, agosto: 7,
+      sep: 8, sept: 8, septiembre: 8, setiembre: 8, oct: 9, octubre: 9,
+      nov: 10, noviembre: 10, dic: 11, diciembre: 11
     };
 
     function getVenezuelaNow() {
       const now = new Date();
       const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "America/Caracas",
-        year: "numeric", month: "2-digit", day: "2-digit",
-        hour: "2-digit", minute: "2-digit", second: "2-digit",
-        hour12: false
+        timeZone: "America/Caracas", year: "numeric", month: "2-digit", day: "2-digit", hour12: false
       }).formatToParts(now);
       const map = {};
       parts.forEach(p => { if (p.type !== "literal") map[p.type] = p.value; });
       return {
-        year: Number(map.year),
-        month: Number(map.month) - 1,
-        day: Number(map.day),
-        hour: Number(map.hour),
-        minute: Number(map.minute),
-        second: Number(map.second),
-        startOfDayMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day)),
-        nowMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), Number(map.hour), Number(map.minute), Number(map.second))
+        year: Number(map.year), month: Number(map.month) - 1, day: Number(map.day),
+        startOfDayMs: Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day))
       };
     }
 
@@ -3162,24 +1843,12 @@
       const calEl = document.getElementById("vetCalendar");
       const clkEl = document.getElementById("vetClock");
       if (calEl) {
-        const dateStr = new Intl.DateTimeFormat("es-VE", {
-          timeZone: "America/Caracas",
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(now);
-        calEl.textContent = "📅 " + dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+        const d = new Intl.DateTimeFormat("es-VE", { timeZone: "America/Caracas", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+        calEl.textContent = "📅 " + d.charAt(0).toUpperCase() + d.slice(1);
       }
       if (clkEl) {
-        const timeStr = new Intl.DateTimeFormat("es-VE", {
-          timeZone: "America/Caracas",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
-        }).format(now);
-        clkEl.textContent = "🕒 " + timeStr.toUpperCase() + " VEN";
+        const t = new Intl.DateTimeFormat("es-VE", { timeZone: "America/Caracas", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).format(now);
+        clkEl.textContent = "🕒 " + t.toUpperCase() + " VEN";
       }
     }
 
@@ -3187,110 +1856,24 @@
       if (!dateStr) return null;
       const clean = dateStr.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
       const vet = getVenezuelaNow();
-
-      let year = vet.year;
-      const yearMatch = clean.match(/\b(20\d{2})\b/);
-      if (yearMatch) year = Number(yearMatch[1]);
-
-      let month = null;
-      let day = null;
-
-      // ISO YYYY-MM-DD
-      const isoMatch = clean.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
-      if (isoMatch) {
-        year = Number(isoMatch[1]);
-        month = Number(isoMatch[2]) - 1;
-        day = Number(isoMatch[3]);
+      let year = vet.year, month = null, day = null;
+      const ym = clean.match(/(20\d{2})/); if (ym) year = Number(ym[1]);
+      const dm = clean.match(/(\d{1,2})/); if (dm) day = Number(dm[1]);
+      for (const [k, v] of Object.entries(MONTHS_ES)) {
+        if (new RegExp(`\b${k}\b`).test(clean)) { month = v; break; }
       }
-
-      // DD/MM or DD-MM
-      if (month === null) {
-        const slashMatch = clean.match(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](20\d{2}))?\b/);
-        if (slashMatch) {
-          day = Number(slashMatch[1]);
-          month = Number(slashMatch[2]) - 1;
-          if (slashMatch[3]) year = Number(slashMatch[3]);
-        }
-      }
-
-      // Spanish text: "20 de diciembre" or "20 dic"
-      if (month === null) {
-        const dayMatch = clean.match(/\b(\d{1,2})\b/);
-        if (dayMatch) day = Number(dayMatch[1]);
-        for (const [k, v] of Object.entries(MONTHS_ES)) {
-          if (new RegExp(`\b${k}\b`).test(clean)) {
-            month = v;
-            break;
-          }
-        }
-      }
-
-      if (month === null || day === null || month < 0 || month > 11 || day < 1 || day > 31) {
-        return null;
-      }
-
-      let hour = 23;
-      let minute = 59;
-      const tClean = (timeStr || "").toLowerCase().trim();
-      const tMatch = tClean.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
-      if (tMatch) {
-        let h = Number(tMatch[1]);
-        const m = tMatch[2] ? Number(tMatch[2]) : 0;
-        const mer = tMatch[3];
-        if (mer === "pm" && h < 12) h += 12;
-        if (mer === "am" && h === 12) h = 0;
-        if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
-          hour = h;
-          minute = m;
-        }
-      }
-
-      return Date.UTC(year, month, day, hour, minute, 0);
+      if (month === null || day === null) return null;
+      return Date.UTC(year, month, day, 23, 59, 0);
     }
 
     function getNextUpcomingEvent() {
       const vet = getVenezuelaNow();
-      const candidates = [];
-
-      for (const r of (state.races || [])) {
-        const ts = parseEventDateToUtcMs(r.date, r.time || "");
-        candidates.push({
-          kind: "race",
-          ts,
-          title: r.date,
-          desc: `${r.name} • ${r.dist}`,
-          time: r.time || "Por confirmar",
-          place: r.place,
-          tag: "Carrera"
-        });
-      }
-
-      for (const w of (state.workouts || [])) {
-        const ts = parseEventDateToUtcMs(w.date, w.time || "");
-        candidates.push({
-          kind: "workout",
-          ts,
-          title: w.date,
-          desc: `${w.type} • ${w.desc}`,
-          time: w.time || "06:00 AM",
-          place: w.place,
-          tag: "Entreno"
-        });
-      }
-
-      const datedUpcoming = candidates
-        .filter(c => c.ts !== null && c.ts >= vet.startOfDayMs)
-        .sort((a, b) => a.ts - b.ts);
-
-      if (datedUpcoming.length > 0) {
-        return datedUpcoming[0];
-      }
-
-      // If all dated events are in the past, pick the most recent one or fallback
-      const datedAll = candidates.filter(c => c.ts !== null).sort((a, b) => b.ts - a.ts);
-      if (datedAll.length > 0) return datedAll[0];
-
-      return candidates[0] || null;
+      const candidates = [
+        ...(state.races || []).map(r => ({ kind: "race", ts: parseEventDateToUtcMs(r.date, r.time || ""), title: r.date, desc: `${r.name} • ${r.dist}`, time: r.time || "Por confirmar", place: r.place })),
+        ...(state.workouts || []).map(w => ({ kind: "workout", ts: parseEventDateToUtcMs(w.date, w.time || ""), title: w.date, desc: `${w.type} • ${w.desc}`, time: w.time || "06:00 AM", place: w.place }))
+      ];
+      const upcoming = candidates.filter(c => c.ts !== null && c.ts >= vet.startOfDayMs).sort((a, b) => a.ts - b.ts);
+      return upcoming[0] || candidates[0] || null;
     }
 
     function renderHero() {
@@ -3298,89 +1881,126 @@
       const next = getNextUpcomingEvent();
       const tagEl = document.getElementById("heroTypeTag");
       const badgeEl = document.getElementById("heroBadgeKind");
-
       if (next) {
         const isRace = next.kind === "race";
-        if (tagEl) {
-          tagEl.textContent = isRace ? "🏁 Próxima Carrera" : "🏃 Próximo Entreno";
-          tagEl.className = "hero-type-tag" + (isRace ? " race" : "");
-        }
-        if (badgeEl) {
-          badgeEl.textContent = isRace ? "Próxima Carrera" : "Próxima Salida";
-        }
+        if (tagEl) { tagEl.textContent = isRace ? "🏁 Próxima Carrera" : "🏃 Próximo Entreno"; tagEl.className = "hero-type-tag" + (isRace ? " race" : ""); }
+        if (badgeEl) badgeEl.textContent = isRace ? "Próxima Carrera" : "Próxima Salida";
         document.getElementById("heroTitle").textContent = next.title;
         document.getElementById("heroDesc").textContent = next.desc;
         document.getElementById("heroTime").textContent = `🕕 ${next.time}`;
         document.getElementById("heroPlace").textContent = `📍 ${next.place}`;
-      } else {
-        if (tagEl) {
-          tagEl.textContent = "Sin agenda";
-          tagEl.className = "hero-type-tag";
-        }
-        if (badgeEl) badgeEl.textContent = "Próxima Salida";
-        document.getElementById("heroTitle").textContent = "Sin próxima actividad";
-        document.getElementById("heroDesc").textContent = "Agrega una carrera o entreno para comenzar";
-        document.getElementById("heroTime").textContent = "🕕 --:--";
-        document.getElementById("heroPlace").textContent = "📍 Maracay, VE";
       }
       const avatarsContainer = document.getElementById("heroAvatars");
-      if (!next) {
-        avatarsContainer.innerHTML = `<span style="font-size:13px; color:#94a3b8;"><strong>0</strong> confirmados (sin actividad agendada)</span>`;
-      } else {
-        const confirmed = state.runners.filter(r => r.confirmed);
-        const avatarsHtml = confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("");
-        avatarsContainer.innerHTML = `
-          <div style="display:flex; align-items:center;">${avatarsHtml}</div>
-          <span style="font-size:13px; color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>
-        `;
-      }
-    }
-
-    function getCurrentRunnerId() {
-      const timerSel = document.getElementById("timerRunner");
-      if (timerSel && timerSel.value) return timerSel.value;
-      return myRunnerId || (state.runners[0] && state.runners[0].id) || "";
-    }
-
-    function getLifetimeStats() {
-      const targetId = getCurrentRunnerId();
-      const runner = (state.runners || []).find(r => r.id === targetId);
-      const acts = (state.activities || []).filter(a => {
-        if (!a) return false;
-        if (targetId && a.runnerId === targetId) return true;
-        if (runner && runner.name && a.runnerName === runner.name) return true;
-        return false;
-      });
-      const kmFromActs = acts.reduce((sum, a) => sum + (Number(a.distanceKm) || 0), 0);
-      const kmFromRunner = runner ? (Number(runner.totalKm) || 0) : 0;
-      return {
-        totalKm: acts.length > 0 ? kmFromActs : kmFromRunner,
-        totalRuns: acts.length,
-        runnerName: runner ? runner.name : "Tu perfil"
-      };
+      const confirmed = state.runners.filter(r => r.confirmed && !isOrganizerRunner(r));
+      avatarsContainer.innerHTML = `<div style="display:flex;align-items:center;">${confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("")}</div><span style="font-size:13px;color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>`;
     }
 
     function renderStats() {
-      document.getElementById("statMembers").textContent = state.runners.length;
+      const competitive = state.runners.filter(r => !isOrganizerRunner(r));
+      document.getElementById("statMembers").textContent = competitive.length;
       document.getElementById("statWorkouts").textContent = state.workouts.length;
       document.getElementById("statRaces").textContent = state.races.length;
-      const life = getLifetimeStats();
-      const kmEl = document.getElementById("statLifetimeKm");
-      const runsEl = document.getElementById("statTotalRuns");
-      const actKmEl = document.getElementById("actTotalKm");
-      const actRunsEl = document.getElementById("actTotalRuns");
-      if (kmEl) kmEl.textContent = `${life.totalKm.toFixed(2)} km`;
-      if (runsEl) runsEl.textContent = `${life.totalRuns} ${life.totalRuns === 1 ? "carrera" : "carreras"}`;
-      if (actKmEl) actKmEl.textContent = `${life.totalKm.toFixed(2)} km`;
-      if (actRunsEl) actRunsEl.textContent = String(life.totalRuns);
-      const syncEl = document.getElementById("syncStatusBadge");
-      if (syncEl) {
-        syncEl.textContent = navigator.onLine ? "Guardado local + Nube" : "Guardado Offline";
+      const me = state.runners.find(r => r.id === myRunnerId);
+      const ptsEl = document.getElementById("statMyPoints");
+      const sessEl = document.getElementById("statMySessions");
+      if (me && isOrganizerRunner(me)) {
+        if (ptsEl) ptsEl.textContent = "Organizador";
+        if (sessEl) sessEl.textContent = "Fuera del ranking";
+      } else {
+        if (ptsEl) ptsEl.textContent = `${me ? (me.points || 0) : 0} pts`;
+        if (sessEl) { const sc = me ? (me.sessionsCount || 0) : 0; sessEl.textContent = `${sc} ${sc === 1 ? "jornada" : "jornadas"}`; }
       }
+      const syncEl = document.getElementById("syncStatusBadge");
+      if (syncEl) syncEl.textContent = navigator.onLine ? "Guardado local + Nube" : "Guardado Offline";
+    }
+
+    function renderCheckInView() {
+      const competitive = state.runners.filter(r => !isOrganizerRunner(r));
+      const sel = document.getElementById("checkinRunner");
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = competitive.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+        if (cur && competitive.some(r => r.id === cur)) sel.value = cur;
+        else if (competitive[0]) sel.value = competitive[0].id;
+      }
+
+      const sess = state.activeSession;
+      const statusBadge = document.getElementById("sessionStatusBadge");
+      if (statusBadge) {
+        statusBadge.textContent = (sess && sess.open) ? `Activa: ${sess.name}` : "PIN Cerrado";
+        statusBadge.className = (sess && sess.open) ? "badge badge-green" : "badge badge-orange";
+      }
+
+      const adminPanel = document.getElementById("adminPinPanel");
+      const isAdmin = isAdminModerator();
+      if (adminPanel) {
+        adminPanel.style.display = isAdmin ? "block" : "none";
+        if (isAdmin) {
+          const wSel = document.getElementById("adminWorkoutSelect");
+          const prevW = (sess && sess.workoutId) || (wSel && wSel.value) || (state.workouts[0] && state.workouts[0].id) || "";
+          if (wSel) {
+            wSel.innerHTML = (state.workouts || []).map(w => `<option value="${w.id}">${w.date} • ${w.place} (PIN ${w.pinCode || "----"})</option>`).join("");
+            if (prevW) wSel.value = prevW;
+          }
+          const nameInput = document.getElementById("adminSessionName");
+          if (nameInput && !nameInput.value) {
+            const wObj = (state.workouts || []).find(w => w.id === (wSel && wSel.value));
+            if (wObj) nameInput.value = `${wObj.date} • ${wObj.place}`;
+          }
+          const badge = document.getElementById("adminActivePinBadge");
+          const hint = document.getElementById("adminPinHint");
+          if (sess && sess.open) {
+            badge.textContent = `PIN: ${sess.pinCode}`;
+            badge.className = "badge badge-green";
+            hint.textContent = `PIN exclusivo visible solo para CI 29860797: ${sess.pinCode}`;
+          } else {
+            badge.textContent = "Cerrado";
+            badge.className = "badge badge-orange";
+            hint.textContent = "Genera o rota el PIN del entreno seleccionado.";
+          }
+        }
+      }
+
+      const listEl = document.getElementById("checkInsList");
+      if (!listEl) return;
+      const sessionId = sess ? sess.id : null;
+      const list = (state.checkIns || [])
+        .filter(c => sessionId ? c.sessionId === sessionId : true)
+        .sort((a, b) => new Date(a.checkedAt).getTime() - new Date(b.checkedAt).getTime());
+
+      if (list.length === 0) {
+        listEl.innerHTML = `<div class="empty-state"><span class="emoji">🔐</span>Aún no hay registros en la jornada actual.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = list.map(c => {
+        const runner = state.runners.find(r => r.id === c.runnerId) || { name: c.runnerName };
+        const isRevoked = c.status === "revoked";
+        return `
+          <div class="card" style="${isRevoked ? 'opacity:0.55;' : ''}">
+            <div class="runner-row">
+              <div class="rank-num">${isRevoked ? "—" : "#" + c.rank}</div>
+              ${renderAvatar(runner, true)}
+              <div class="runner-info">
+                <div class="runner-name">
+                  <span>${c.runnerName}</span>
+                  <span class="badge badge-blue" style="font-size:9px;padding:2px 6px;">${c.modality || "Caminata"}</span>
+                  ${isRevoked ? `<span class="badge badge-red" style="font-size:9px;padding:2px 6px;">Anulado</span>` : ""}
+                </div>
+                <div class="runner-meta">${c.sessionName || "Jornada"}</div>
+              </div>
+              <div class="action-row">
+                <span class="time-pill ${isRevoked ? '' : 'highlight'}">${isRevoked ? '0 pts' : '+' + c.pointsAwarded + ' pts'}</span>
+                ${isAdmin ? `<button class="btn btn-danger btn-sm" onclick="revokeCheckIn('${c.id}')">${isRevoked ? "↺" : "✕"}</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderWorkouts() {
-      const canManage = canManageRaces(false);
+      const canManage = canManageAdmin(false);
       const addWBtn = document.querySelector('#view-entrenos button[onclick="openNewWorkoutModal()"]');
       if (addWBtn) addWBtn.style.display = canManage ? "inline-flex" : "none";
       const el = document.getElementById("workoutsList");
@@ -3390,31 +2010,69 @@
       }
       el.innerHTML = state.workouts.map(w => `
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
             <strong>${w.date}</strong>
             <div class="action-row">
               <span class="badge badge-orange">${w.type}</span>
-              ${canManageRaces(false) ? `
+              ${canManage ? `<span class="badge badge-blue">PIN ${w.pinCode || "----"}</span>` : ""}
+              ${canManage ? `
                 <button class="btn btn-secondary btn-sm" onclick="editWorkout('${w.id}')" title="Editar">✎</button>
                 <button class="btn btn-danger btn-sm" onclick="deleteWorkout('${w.id}')" title="Eliminar">🗑️</button>
               ` : ""}
             </div>
           </div>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:8px;">${w.desc}</p>
-          <div style="font-size:12px; color:#cbd5e1;">🕕 ${w.time} • 📍 ${w.place}</div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">${w.desc}</p>
+          <div style="font-size:12px;color:#cbd5e1;">🕕 ${w.time} • 📍 ${w.place}</div>
         </div>
       `).join("");
     }
 
+    function renderOrganizerRankingCard() {
+      const slot = document.getElementById("organizerRankingSlot");
+      if (!slot) return;
+      const org = state.runners.find(isOrganizerRunner) || {
+        id: "r_org",
+        name: "JF Bravo Room",
+        ig: "@jfbravo.run",
+        photo: "",
+        cartoon: { skin: "#b57644", shirt: "#0026e6", shorts: "#0026e6", shoes: "#111827", cap: "black", watch: "yes" }
+      };
+      const isOwner = org.id === myRunnerId;
+      slot.innerHTML = `
+        <div class="organizer-ranking-card">
+          <div class="organizer-role-tag">⚙️ Organizador / Desarrollador</div>
+          <div class="runner-row">
+            ${renderAvatar(org)}
+            <div class="runner-info">
+              <div class="runner-name">
+                <span>${org.name}</span>
+              </div>
+              <div class="runner-meta">Fundador de Top Running Club • Excluido del ranking competitivo</div>
+              <a
+                class="subtle-social-link"
+                href="${ORGANIZER_TIKTOK_URL}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Perfil en TikTok"
+              >
+                <span>🎵</span>
+                <span>${org.ig || "@jfbravo.run"}</span>
+              </a>
+            </div>
+            ${isOwner ? `<button class="btn btn-secondary btn-sm" onclick="editRunner('${org.id}')" title="Editar perfil">✎</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
     function renderRankingCard(r, pos) {
       const posClass = pos === 1 ? "top1" : pos === 2 ? "top2" : pos === 3 ? "top3" : "";
-      const timeMs = r.bestTimeMs ?? r.lastTimeMs;
       const isOwner = r.id === myRunnerId;
       const canEditOrDelete = isOwner || isAdminModerator();
       const g = normalizeGender(r.gender);
       const gLabel = getGenderLabel(g);
-      const gBadge = g === "F" ? "badge-orange" : "badge-blue";
-
+      const pts = r.points || 0;
+      const sc = r.sessionsCount || 0;
       return `
         <div class="card">
           <div class="runner-row">
@@ -3423,21 +2081,20 @@
             <div class="runner-info">
               <div class="runner-name">
                 <span>${r.name}</span>
-                <span class="badge ${gBadge}" style="font-size:9px; padding:2px 6px;">${gLabel}</span>
-                ${isOwner ? `<span class="badge badge-orange" style="font-size:9px; padding:2px 6px;">Tú</span>` : ""}
-                ${timeMs ? `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">GPS</span>` : ""}
+                <span class="badge ${g === 'F' ? 'badge-orange' : 'badge-blue'}" style="font-size:9px;padding:2px 6px;">${gLabel}</span>
+                ${isOwner ? `<span class="badge badge-orange" style="font-size:9px;padding:2px 6px;">Tú</span>` : ""}
               </div>
               <div class="runner-meta">${gLabel} ${r.ig ? "• " + r.ig : ""}${(r.city || r.state || r.country) ? ` • 📍 ${[r.city, r.state, r.country].filter(Boolean).join(", ")}` : ""}</div>
               <div class="runner-times">
-                <span class="time-pill ${timeMs ? 'highlight' : ''}">Mejor tiempo (PB): ${timeMs ? formatTime(timeMs) : "Pendiente"}</span>
-                <span class="time-pill">Km: ${(r.totalKm || 0).toFixed(2)}</span>
+                <span class="time-pill ${pts > 0 ? 'highlight' : ''}">🏆 ${pts} pts</span>
+                <span class="time-pill">Jornadas: ${sc}</span>
+                ${r.lastTierLabel ? `<span class="time-pill">Último: ${r.lastTierLabel}</span>` : ""}
               </div>
             </div>
             <div class="action-row">
-              <button class="btn btn-secondary btn-sm" onclick="shareRunner('${r.id}')" title="Compartir perfil">📤</button>
               ${canEditOrDelete ? `
-                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="${isOwner ? 'Editar Mi Perfil' : 'Editar Perfil (Admin)'}">✎</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="${isOwner ? 'Eliminar Mi Perfil' : 'Eliminar Perfil (Admin)'}">🗑️</button>
+                <button class="btn btn-secondary btn-sm" onclick="editRunner('${r.id}')" title="Editar">✎</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteRunner('${r.id}')" title="Eliminar">🗑️</button>
               ` : ""}
             </div>
           </div>
@@ -3446,189 +2103,58 @@
     }
 
     function renderRanking() {
+      renderOrganizerRankingCard();
       const el = document.getElementById("rankingList");
-      const sortByTime = (a, b) => {
-        const aTime = a.bestTimeMs ?? a.lastTimeMs ?? Infinity;
-        const bTime = b.bestTimeMs ?? b.lastTimeMs ?? Infinity;
-        if (aTime !== bTime) return aTime - bTime;
+      const competitive = state.runners.filter(r => !isOrganizerRunner(r));
+      const sortByPoints = (a, b) => {
+        if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
+        if ((b.sessionsCount || 0) !== (a.sessionsCount || 0)) return (b.sessionsCount || 0) - (a.sessionsCount || 0);
         return (a.joinedAt || 0) - (b.joinedAt || 0);
       };
+      const males = competitive.filter(r => normalizeGender(r.gender) === "M").sort(sortByPoints);
+      const females = competitive.filter(r => normalizeGender(r.gender) === "F").sort(sortByPoints);
 
-      const males = state.runners.filter(r => normalizeGender(r.gender) === "M").sort(sortByTime);
-      const females = state.runners.filter(r => normalizeGender(r.gender) === "F").sort(sortByTime);
-
-      if (state.runners.length === 0) {
-        el.innerHTML = `<div class="empty-state"><span class="emoji">🏆</span>Aún no hay runners registrados.</div>`;
+      if (competitive.length === 0) {
+        el.innerHTML = `<div class="empty-state"><span class="emoji">🏆</span>Aún no hay corredores inscritos en el ranking.</div>`;
         return;
       }
-
       if (rankingGenderFilter === "M") {
-        el.innerHTML = males.length
-          ? `<div class="section-head" style="margin-top:4px;"><h2>👨 Masculino</h2><p>${males.length} runners</p></div>` + males.map((r, i) => renderRankingCard(r, i + 1)).join("")
-          : `<div class="empty-state"><span class="emoji">👨</span>No hay corredores masculinos registrados.</div>`;
+        el.innerHTML = males.length ? males.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state">Sin corredores masculinos.</div>`;
         return;
       }
-
       if (rankingGenderFilter === "F") {
-        el.innerHTML = females.length
-          ? `<div class="section-head" style="margin-top:4px;"><h2>👩 Femenino</h2><p>${females.length} runners</p></div>` + females.map((r, i) => renderRankingCard(r, i + 1)).join("")
-          : `<div class="empty-state"><span class="emoji">👩</span>No hay corredoras femeninas registradas.</div>`;
+        el.innerHTML = females.length ? females.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state">Sin corredoras femeninas.</div>`;
         return;
       }
-
-      const maleHtml = `
+      el.innerHTML = `
         <div class="section-head" style="margin-top:4px;"><h2>👨 Ranking Masculino</h2><p>${males.length}</p></div>
         ${males.length ? males.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros masculinos aún.</div>`}
-      `;
-      const femaleHtml = `
         <div class="section-head"><h2>👩 Ranking Femenino</h2><p>${females.length}</p></div>
         ${females.length ? females.map((r, i) => renderRankingCard(r, i + 1)).join("") : `<div class="empty-state" style="padding:16px;">Sin registros femeninos aún.</div>`}
       `;
-      el.innerHTML = maleHtml + femaleHtml;
     }
 
     function renderRaces() {
-      const canManage = canManageRaces(false);
+      const canManage = canManageAdmin(false);
       const addBtn = document.querySelector('#view-carreras button[onclick="openNewRaceModal()"]');
       if (addBtn) addBtn.style.display = canManage ? "inline-flex" : "none";
       const el = document.getElementById("racesList");
       if (state.races.length === 0) {
-        el.innerHTML = `
-          <div class="empty-state">
-            <span class="emoji">🏁</span>
-            <strong style="color:var(--text); display:block; margin-bottom:4px;">Sin carreras registradas</strong>
-            <span>Usa el botón <strong>+ Agregar</strong> para publicar la próxima competencia del club.</span>
-          </div>`;
+        el.innerHTML = `<div class="empty-state"><span class="emoji">🏁</span><strong style="color:var(--text);display:block;margin-bottom:4px;">Sin carreras registradas</strong><span>Usa el botón <strong>+ Agregar</strong> para publicar la próxima competencia.</span></div>`;
         return;
       }
       el.innerHTML = state.races.map(r => `
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
             <div>
               <strong style="font-size:15px;">${r.name}</strong>
-              <div style="font-size:12px; color:var(--orange); font-weight:700; margin:4px 0;">📅 ${r.date} • ${r.dist}</div>
-              <div style="font-size:12px; color:var(--muted);">📍 ${r.place}</div>
+              <div style="font-size:12px;color:var(--orange);font-weight:700;margin:4px 0;">📅 ${r.date} • ${r.dist}</div>
+              <div style="font-size:12px;color:var(--muted);">📍 ${r.place}</div>
             </div>
-            ${canManage ? `
-            <div class="action-row">
-              <button class="btn btn-secondary btn-sm" onclick="editRace('${r.id}')" title="Editar">✎</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteRace('${r.id}')" title="Eliminar">🗑️</button>
-            </div>` : ""}
+            ${canManage ? `<div class="action-row"><button class="btn btn-secondary btn-sm" onclick="editRace('${r.id}')">✎</button><button class="btn btn-danger btn-sm" onclick="deleteRace('${r.id}')">🗑️</button></div>` : ""}
           </div>
         </div>
       `).join("");
-    }
-
-    function renderTimerSelect() {
-      const sel = document.getElementById("timerRunner");
-      if (!sel) return;
-      const current = sel.value;
-      const runners = Array.isArray(state.runners) ? state.runners : [];
-      const knownIds = new Set(runners.map(r => r.id));
-      const extraOptions = [];
-      for (const a of (state.activities || [])) {
-        if (a && a.runnerId && !knownIds.has(a.runnerId) && a.runnerName) {
-          knownIds.add(a.runnerId);
-          extraOptions.push(`<option value="${a.runnerId}">${a.runnerName}</option>`);
-        }
-      }
-      sel.innerHTML = runners.map(r => `<option value="${r.id}">${r.name}</option>`).join("") + extraOptions.join("");
-      if (current && Array.from(sel.options).some(o => o.value === current)) sel.value = current;
-      else if (myRunnerId && Array.from(sel.options).some(o => o.value === myRunnerId)) sel.value = myRunnerId;
-    }
-
-    function renderActivities() {
-      const el = document.getElementById("activitiesList");
-      const fullEl = document.getElementById("activitiesFullList");
-      if (state.activities.length === 0) {
-        const empty = `<div class="empty-state"><span class="emoji">📡</span>Aún no hay actividades grabadas con GPS.<br><span style="font-size:11px;">Todo lo que grabes quedará guardado en tu teléfono incluso sin datos.</span></div>`;
-        if (el) el.innerHTML = empty;
-        if (fullEl) fullEl.innerHTML = empty;
-        return;
-      }
-      const compactHtml = state.activities.map(a => {
-        const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
-        return `
-          <div class="card">
-            <div class="runner-row">
-              ${renderAvatar(runner)}
-              <div class="runner-info">
-                <div class="runner-name">
-                  <span>${a.runnerName}</span>
-                  <span class="badge badge-blue" style="font-size:10px;">${Number(a.distanceKm || 0).toFixed(2)} km</span>
-                </div>
-                <div class="runner-meta">🔒 GPS • ${a.pace} • ${a.date}</div>
-              </div>
-              <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
-                <div style="font-weight:900; font-size:15px; color:var(--green); font-variant-numeric:tabular-nums;">
-                  ${formatTime(a.durationMs)}
-                </div>
-                <div class="action-row">
-                  <button type="button" class="btn btn-secondary btn-sm" onclick="shareActivity('${a.id}')" title="Compartir actividad">📤</button>
-                  <button type="button" class="btn btn-orange btn-sm" onclick="openRouteVideo('${a.id}')" title="Ver ruta en video">🎬</button>
-                  ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const fullHtml = state.activities.map(a => {
-        const runner = state.runners.find(r => r.id === a.runnerId) || { name: a.runnerName, photo: "", cartoon: null };
-        const splitsHtml = (a.splits && a.splits.length)
-          ? `<div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">` +
-            a.splits.map(s => `<div class="split-row"><span><strong>Km ${s.km}</strong></span><span style="color:var(--orange); font-weight:700;">${formatCompactTime(s.splitMs)} /km</span><span style="color:var(--muted);">Total ${formatTime(s.totalMs)}</span></div>`).join("") +
-            `</div>`
-          : "";
-        return `
-          <div class="activity-card">
-            <div class="activity-header">
-              <div class="runner-row" style="gap:8px;">
-                ${renderAvatar(runner, true)}
-                <div>
-                  <div style="font-size:14px; font-weight:800;">${a.runnerName}</div>
-                  <div style="font-size:11px; color:var(--muted);">${a.date}</div>
-                </div>
-              </div>
-              <div class="action-row">
-                ${a.pendingSync ? `<span class="offline-pill">Offline</span>` : `<span class="badge badge-green" style="font-size:9px; padding:2px 6px;">Guardada</span>`}
-                ${a.runnerId === myRunnerId ? `<button class="btn btn-danger btn-sm" onclick="deleteActivity('${a.id}')" title="Eliminar">🗑️</button>` : ""}
-              </div>
-            </div>
-            <div class="activity-stats-row">
-              <div>
-                <div class="activity-stat-val" style="color:var(--blue);">${Number(a.distanceKm || 0).toFixed(2)} km</div>
-                <div class="activity-stat-lbl">Distancia</div>
-              </div>
-              <div>
-                <div class="activity-stat-val" style="color:var(--orange);">${a.pace || "--:-- /km"}</div>
-                <div class="activity-stat-lbl">Ritmo</div>
-              </div>
-              <div>
-                <div class="activity-stat-val" style="color:var(--green);">${formatTime(a.durationMs)}</div>
-                <div class="activity-stat-lbl">Tiempo</div>
-              </div>
-            </div>
-            ${splitsHtml}
-            ${renderActivityMediaStrip(a)}
-            <div class="activity-actions-grid" style="grid-template-columns: 1fr auto auto;">
-              <button type="button" class="btn btn-orange btn-sm" onclick="openRouteVideo('${a.id}')">
-                🎬 Ver ruta en video ${(a.routePoints && a.routePoints.length >= 2) ? "(GPS)" : "(Reconstruida)"}
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="shareActivity('${a.id}')" title="Compartir actividad">
-                📤 Compartir
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerActivityMediaUpload('${a.id}')">
-                📷 + Foto/Video
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      if (el) el.innerHTML = compactHtml;
-      if (fullEl) fullEl.innerHTML = fullHtml;
     }
 
     function syncRegistrationUI() {
@@ -3643,485 +2169,41 @@
         if (subEl) subEl.textContent = registered ? "Usa tu cédula como PIN" : "Inscríbete y crea tu perfil con cédula";
       }
       const heroRegBtn = document.getElementById("heroRegistroBtn");
-      if (heroRegBtn) {
-        heroRegBtn.textContent = registered ? "✏️ Editar Mi Perfil (Cédula)" : "📝 Registro y Perfil (Cédula)";
-      }
+      if (heroRegBtn) heroRegBtn.textContent = registered ? "✏️ Editar Mi Perfil (Cédula)" : "📝 Registro y Perfil (Cédula)";
     }
 
     function renderBirthdays() {
       const el = document.getElementById("birthdayBanner");
       if (!el) return;
       const vet = getVenezuelaNow();
-      const todayMonth = vet.month + 1;
-      const todayDay = vet.day;
-
       const celebrants = state.runners.filter(r => {
         if (!r.birthdate || typeof r.birthdate !== "string") return false;
-        const parts = r.birthdate.split("-");
-        if (parts.length !== 3) return false;
-        return Number(parts[1]) === todayMonth && Number(parts[2]) === todayDay;
+        const p = r.birthdate.split("-");
+        return p.length === 3 && Number(p[1]) === (vet.month + 1) && Number(p[2]) === vet.day;
       });
-
-      if (celebrants.length === 0) {
-        el.style.display = "none";
-        el.innerHTML = "";
-        return;
-      }
-
-      const isSingle = celebrants.length === 1;
-      const title = isSingle ? "🎉 ¡Cumpleañero del día!" : "🎉 ¡Cumpleañeros del día!";
-      const names = celebrants.map(r => r.name).join(", ");
-
+      if (!celebrants.length) { el.style.display = "none"; return; }
       el.style.display = "flex";
-      el.className = "birthday-banner";
-      el.innerHTML = `
-        <div class="bday-ico">🎂</div>
-        <div>
-          <div class="bday-title">${title}</div>
-          <div class="bday-names">${names}</div>
-        </div>
-      `;
-    }
-
-
-    async function shareTextHelper(title, text) {
-      const shareUrl = window.location.href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title, text, url: shareUrl });
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-      }
-      const fullText = `${text}\n${shareUrl}`;
-      try {
-        await navigator.clipboard.writeText(fullText);
-        showToast("📋 Copiado para compartir");
-      } catch (e) {
-        prompt("Copia este texto para compartir:", fullText);
-      }
-    }
-
-    function shareRunner(id) {
-      const r = state.runners.find(x => x.id === id);
-      if (!r) return;
-      const timeMs = r.bestTimeMs ?? r.lastTimeMs;
-      const pbStr = timeMs ? formatTime(timeMs) : "Pendiente";
-      const gLabel = getGenderLabel(r.gender);
-      const kmStr = Number(r.totalKm || 0).toFixed(2);
-      const text = `🏃 Perfil en Top Running Club\n👤 ${r.name} (${gLabel})${r.ig ? " • " + r.ig : ""}\n⏱️ Mejor tiempo (PB): ${pbStr}\n📍 Kilómetros totales: ${kmStr} km\nMaracay, VE 🇻🇪`;
-      shareTextHelper(`Perfil de ${r.name} | Top Running Club`, text);
-    }
-
-    // === Tarjeta editable de actividad con banner fijo de Top Running Club ===
-    let scActivity = null;
-    let scBannerImg = null;
-    let scBannerLoaded = false;
-    let scState = {
-      routeX: 540,
-      routeY: 640,
-      statsX: 540,
-      statsY: 1120,
-      scale: 1,
-      showRoute: true,
-      theme: "orange",
-      cardStyle: "glass"
-    };
-    let scDragTarget = null;
-    let scDragOffsetX = 0;
-    let scDragOffsetY = 0;
-    let scEventsBound = false;
-
-    function ensureShareBannerLoaded() {
-      if (scBannerImg) return;
-      scBannerImg = new Image();
-      scBannerImg.crossOrigin = "anonymous";
-      scBannerImg.onload = () => {
-        scBannerLoaded = true;
-        if (document.getElementById("modalShareCard").classList.contains("open")) {
-          drawShareCard();
-        }
-      };
-      scBannerImg.src = "banner.jpg";
-    }
-
-    function shareActivity(id) {
-      const a = (state.activities || []).find(x => x.id === id);
-      if (!a) return;
-      const hasRealGps = Array.isArray(a.routePoints) && a.routePoints.length >= 2;
-      const pts = hasRealGps ? a.routePoints : buildReconstructedRoute(a);
-      const distKm = Number.isFinite(Number(a.distanceKm)) ? Number(a.distanceKm) : 0;
-      const durationMs = Math.max(0, Number(a.durationMs) || 0);
-      scActivity = {
-        ...a,
-        distanceKm: distKm,
-        durationMs,
-        pace: a.pace || formatPace(durationMs, distKm),
-        routePoints: pts
-      };
-      resetShareCardLayout(false);
-      ensureShareBannerLoaded();
-      openModal("modalShareCard");
-      bindShareCardPointerEvents();
-      drawShareCard();
-    }
-
-    function closeShareCardModal() {
-      closeModal("modalShareCard");
-    }
-
-    function resetShareCardLayout(redraw = true) {
-      scState.routeX = 540;
-      scState.routeY = 630;
-      scState.statsX = 540;
-      scState.statsY = 1130;
-      scState.scale = 1;
-      scState.showRoute = true;
-      const scaleEl = document.getElementById("scScale");
-      const valEl = document.getElementById("scScaleVal");
-      const btnRoute = document.getElementById("btnScToggleRoute");
-      if (scaleEl) scaleEl.value = "1";
-      if (valEl) valEl.textContent = "100%";
-      if (btnRoute) btnRoute.textContent = "🗺️ Ruta: ON";
-      if (redraw) drawShareCard();
-    }
-
-    function toggleShareCardElement(which) {
-      if (which === "route") {
-        scState.showRoute = !scState.showRoute;
-        const btn = document.getElementById("btnScToggleRoute");
-        if (btn) btn.textContent = scState.showRoute ? "🗺️ Ruta: ON" : "🗺️ Ruta: OFF";
-      }
-      drawShareCard();
-    }
-
-    function updateShareCardFromUI() {
-      const scaleEl = document.getElementById("scScale");
-      const valEl = document.getElementById("scScaleVal");
-      const themeEl = document.getElementById("scTheme");
-      const styleEl = document.getElementById("scCardStyle");
-      if (scaleEl) {
-        scState.scale = Number(scaleEl.value) || 1;
-        if (valEl) valEl.textContent = Math.round(scState.scale * 100) + "%";
-      }
-      if (themeEl) scState.theme = themeEl.value;
-      if (styleEl) scState.cardStyle = styleEl.value;
-      drawShareCard();
-    }
-
-    function getShareCardPalette() {
-      if (scState.theme === "blue") return { c1: "#00a8ff", c2: "#38bdf8", accent: "#00a8ff" };
-      if (scState.theme === "green") return { c1: "#10b981", c2: "#34d399", accent: "#10b981" };
-      if (scState.theme === "white") return { c1: "#ffffff", c2: "#cbd5e1", accent: "#ffffff" };
-      return { c1: "#00a8ff", c2: "#ff6b00", accent: "#ff6b00" };
-    }
-
-    function getCanvasPointFromEvent(canvas, e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    function bindShareCardPointerEvents() {
-      if (scEventsBound) return;
-      const canvas = document.getElementById("shareCardCanvas");
-      if (!canvas) return;
-      scEventsBound = true;
-
-      const onDown = (e) => {
-        const pt = getCanvasPointFromEvent(canvas, e);
-        const s = scState.scale;
-        // Hit-test stats card first
-        const statsW = 900 * s, statsH = 310 * s;
-        if (
-          Math.abs(pt.x - scState.statsX) <= statsW / 2 &&
-          Math.abs(pt.y - scState.statsY) <= statsH / 2
-        ) {
-          scDragTarget = "stats";
-          scDragOffsetX = pt.x - scState.statsX;
-          scDragOffsetY = pt.y - scState.statsY;
-          e.preventDefault();
-          return;
-        }
-        // Hit-test route box
-        if (scState.showRoute) {
-          const rSize = 540 * s;
-          if (
-            Math.abs(pt.x - scState.routeX) <= rSize / 2 &&
-            Math.abs(pt.y - scState.routeY) <= rSize / 2
-          ) {
-            scDragTarget = "route";
-            scDragOffsetX = pt.x - scState.routeX;
-            scDragOffsetY = pt.y - scState.routeY;
-            e.preventDefault();
-          }
-        }
-      };
-
-      const onMove = (e) => {
-        if (!scDragTarget) return;
-        const pt = getCanvasPointFromEvent(canvas, e);
-        if (scDragTarget === "stats") {
-          scState.statsX = Math.max(120, Math.min(960, pt.x - scDragOffsetX));
-          scState.statsY = Math.max(200, Math.min(1300, pt.y - scDragOffsetY));
-        } else if (scDragTarget === "route") {
-          scState.routeX = Math.max(100, Math.min(980, pt.x - scDragOffsetX));
-          scState.routeY = Math.max(200, Math.min(1260, pt.y - scDragOffsetY));
-        }
-        drawShareCard();
-        e.preventDefault();
-      };
-
-      const onUp = () => { scDragTarget = null; };
-
-      canvas.addEventListener("mousedown", onDown);
-      window.addEventListener("mousemove", onMove);
-      window.addEventListener("mouseup", onUp);
-      canvas.addEventListener("touchstart", onDown, { passive: false });
-      window.addEventListener("touchmove", onMove, { passive: false });
-      window.addEventListener("touchend", onUp);
-    }
-
-    function drawShareCard() {
-      const canvas = document.getElementById("shareCardCanvas");
-      if (!canvas || !scActivity) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-      const pal = getShareCardPalette();
-      const s = scState.scale;
-
-      // 1. Fixed background: Top Running Club banner (inamovible)
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, "#070b14");
-      bgGrad.addColorStop(0.5, "#0d1629");
-      bgGrad.addColorStop(1, "#050811");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      if (scBannerLoaded && scBannerImg) {
-        // Draw banner centered & fixed in the upper/backdrop area while preserving aspect ratio
-        const imgAspect = scBannerImg.width / scBannerImg.height;
-        const drawW = W;
-        const drawH = drawW / imgAspect;
-        const drawY = 30;
-        ctx.drawImage(scBannerImg, 0, drawY, drawW, Math.min(drawH, 420));
-        // Soft gradient fade into the dark canvas below so overlay stays crisp
-        const fadeH = 120;
-        const fadeY = drawY + Math.min(drawH, 420) - fadeH;
-        const fadeGrad = ctx.createLinearGradient(0, fadeY, 0, fadeY + fadeH + 20);
-        fadeGrad.addColorStop(0, "rgba(7,11,20,0)");
-        fadeGrad.addColorStop(1, "rgba(7,11,20,0.92)");
-        ctx.fillStyle = fadeGrad;
-        ctx.fillRect(0, fadeY, W, fadeH + 40);
-      } else {
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "900 56px -apple-system, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("TOP RUNNING CLUB", W / 2, 170);
-        ctx.fillStyle = "#ff6b00";
-        ctx.font = "700 24px -apple-system, sans-serif";
-        ctx.fillText("MADE FOR RUNNING TIME • MARACAY, VE", W / 2, 215);
-      }
-
-      // 2. Draggable Route Overlay
-      if (scState.showRoute && Array.isArray(scActivity.routePoints) && scActivity.routePoints.length >= 2) {
-        const pts = scActivity.routePoints;
-        let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
-        for (const p of pts) {
-          if (p.lat < minLat) minLat = p.lat;
-          if (p.lat > maxLat) maxLat = p.lat;
-          if (p.lng < minLng) minLng = p.lng;
-          if (p.lng > maxLng) maxLng = p.lng;
-        }
-        const boxSize = 480 * s;
-        const spanLat = Math.max(0.0005, maxLat - minLat);
-        const spanLng = Math.max(0.0005, maxLng - minLng);
-        const scale = Math.min(boxSize / spanLng, boxSize / spanLat);
-        const offX = scState.routeX - (spanLng * scale) / 2;
-        const offY = scState.routeY - (spanLat * scale) / 2;
-
-        const proj = pts.map(p => ({
-          x: offX + (p.lng - minLng) * scale,
-          y: offY + (maxLat - p.lat) * scale
-        }));
-
-        ctx.save();
-        ctx.beginPath();
-        proj.forEach((p, i) => {
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
-        const grad = ctx.createLinearGradient(offX, offY, offX + boxSize, offY + boxSize);
-        grad.addColorStop(0, pal.c1);
-        grad.addColorStop(1, pal.c2);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = Math.max(8, 12 * s);
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.shadowColor = pal.accent;
-        ctx.shadowBlur = 18;
-        ctx.stroke();
-        ctx.restore();
-
-        // Start & finish dots
-        ctx.beginPath();
-        ctx.arc(proj[0].x, proj[0].y, 12 * s, 0, Math.PI * 2);
-        ctx.fillStyle = "#10b981";
-        ctx.fill();
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 3 * s;
-        ctx.stroke();
-
-        const last = proj[proj.length - 1];
-        ctx.beginPath();
-        ctx.arc(last.x, last.y, 12 * s, 0, Math.PI * 2);
-        ctx.fillStyle = "#ff2e4c";
-        ctx.fill();
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 3 * s;
-        ctx.stroke();
-      }
-
-      // 3. Draggable & Editable Activity Stats Card
-      const cardW = 900 * s;
-      const cardH = 310 * s;
-      const cardX = scState.statsX - cardW / 2;
-      const cardY = scState.statsY - cardH / 2;
-
-      if (scState.cardStyle !== "clear") {
-        ctx.fillStyle = scState.cardStyle === "solid" ? "rgba(15, 22, 38, 0.98)" : "rgba(15, 22, 38, 0.78)";
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
-        ctx.lineWidth = 3 * s;
-        ctx.beginPath();
-        ctx.roundRect(cardX, cardY, cardW, cardH, 28 * s);
-        ctx.fill();
-        ctx.stroke();
-      }
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = `800 ${Math.round(34 * s)}px -apple-system, sans-serif`;
-      ctx.fillText(scActivity.runnerName || "Runner TRC", scState.statsX, cardY + 58 * s);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = `600 ${Math.round(24 * s)}px -apple-system, sans-serif`;
-      ctx.fillText(`📅 ${scActivity.date || ""}`, scState.statsX, cardY + 98 * s);
-
-      const distVal = Number(scActivity.distanceKm || 0).toFixed(2);
-      const timeVal = formatTime(scActivity.durationMs);
-      const paceVal = (scActivity.pace || formatPace(scActivity.durationMs, scActivity.distanceKm)).replace(" /km", "");
-
-      const col1 = cardX + cardW * 0.2;
-      const col2 = cardX + cardW * 0.5;
-      const col3 = cardX + cardW * 0.8;
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = `700 ${Math.round(20 * s)}px -apple-system, sans-serif`;
-      ctx.fillText("DISTANCIA", col1, cardY + 158 * s);
-      ctx.fillText("TIEMPO", col2, cardY + 158 * s);
-      ctx.fillText("RITMO", col3, cardY + 158 * s);
-
-      ctx.fillStyle = pal.c1;
-      ctx.font = `900 ${Math.round(46 * s)}px -apple-system, sans-serif`;
-      ctx.fillText(distVal, col1, cardY + 216 * s);
-
-      ctx.fillStyle = "#10b981";
-      ctx.fillText(timeVal, col2, cardY + 216 * s);
-
-      ctx.fillStyle = pal.c2;
-      ctx.fillText(paceVal, col3, cardY + 216 * s);
-
-      ctx.fillStyle = "#64748b";
-      ctx.font = `700 ${Math.round(20 * s)}px -apple-system, sans-serif`;
-      ctx.fillText("km", col1, cardY + 248 * s);
-      ctx.fillText("h:m:s", col2, cardY + 248 * s);
-      ctx.fillText("min/km", col3, cardY + 248 * s);
-
-      // Fixed subtle footer watermark
-      ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
-      ctx.font = "700 22px -apple-system, sans-serif";
-      ctx.fillText("Top Running Club • Maracay, VE 🇻🇪", W / 2, H - 40);
-    }
-
-    function downloadShareActivityCard() {
-      const canvas = document.getElementById("shareCardCanvas");
-      if (!canvas) return;
-      drawShareCard();
-      const link = document.createElement("a");
-      link.download = `trc-actividad-${Date.now()}.png`;
-      link.href = canvas.toDataURL("image/png");
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      showToast("✅ Tarjeta descargada (PNG)");
-    }
-
-    async function shareGeneratedActivityCard() {
-      const canvas = document.getElementById("shareCardCanvas");
-      if (!canvas || !scActivity) return;
-      drawShareCard();
-      const distVal = Number(scActivity.distanceKm || 0).toFixed(2);
-      const timeVal = formatTime(scActivity.durationMs);
-      const paceVal = scActivity.pace || formatPace(scActivity.durationMs, scActivity.distanceKm);
-      const shareText = `🔥 ${scActivity.runnerName} • ${distVal} km en ${timeVal} (${paceVal}) • ${scActivity.date} • Top Running Club`;
-
-      try {
-        const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
-        if (blob && navigator.share && navigator.canShare) {
-          const file = new File([blob], "trc-actividad.png", { type: "image/png" });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: "Top Running Club", text: shareText, files: [file] });
-            return;
-          }
-        }
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
-      downloadShareActivityCard();
-      shareTextHelper("Actividad | Top Running Club", shareText);
-    }
-
-    function bindTimerRunnerChange() {
-      const sel = document.getElementById("timerRunner");
-      if (sel && !sel.dataset.boundStats) {
-        sel.dataset.boundStats = "1";
-        sel.addEventListener("change", () => renderStats());
-      }
+      el.innerHTML = `<div class="bday-ico">🎂</div><div><div class="bday-title">🎉 ¡Cumpleaños del día!</div><div class="bday-names">${celebrants.map(r => r.name).join(", ")}</div></div>`;
     }
 
     function renderAll() {
-      bindTimerRunnerChange();
+      recalculateRankingFromState(state);
       renderHero();
       renderBirthdays();
       renderStats();
+      renderCheckInView();
       renderWorkouts();
       renderRanking();
       renderRaces();
-      renderTimerSelect();
-      renderActivities();
       syncRegistrationUI();
     }
 
     renderAll();
-    restoreActiveRunDraft();
     initFloatingAvatars();
-    window.addEventListener("online", () => {
-      renderStats();
-      saveState();
-    });
-    window.addEventListener("offline", () => {
-      renderStats();
-    });
-    window.addEventListener("beforeunload", () => {
-      saveActiveRunDraft();
-    });
+    window.addEventListener("online", () => { renderStats(); saveState(); });
+    window.addEventListener("offline", () => { renderStats(); });
     setInterval(updateVenezuelaClock, 1000);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
     (async function syncBoot() {
       const latest = await loadSharedState();
@@ -4145,640 +2227,6 @@
         }
       }, 6000);
     })();
-
-
-    let pendingMediaActivityId = null;
-
-    function triggerActivityMediaUpload(actId) {
-      pendingMediaActivityId = actId;
-      const inp = document.getElementById("activityMediaInput");
-      if (inp) {
-        inp.value = "";
-        inp.click();
-      }
-    }
-
-    function renderActivityMediaStrip(act) {
-      const media = Array.isArray(act.media) ? act.media : [];
-      if (!media.length) return "";
-      const cards = media.map((m, idx) => {
-        const isVideo = m.type && m.type.startsWith("video/");
-        const content = isVideo
-          ? `<video src="${m.data}" controls playsinline preload="metadata"></video>`
-          : `<img src="${m.data}" alt="Media de actividad" />`;
-        const delBtn = act.runnerId === myRunnerId
-          ? `<button type="button" class="activity-media-del" onclick="removeActivityMedia('${act.id}', ${idx})" title="Quitar">×</button>`
-          : "";
-        return `<div class="activity-media-item">${content}${delBtn}</div>`;
-      }).join("");
-      return `<div class="activity-media-strip">${cards}</div>`;
-    }
-
-    function removeActivityMedia(actId, idx) {
-      const act = (state.activities || []).find(a => a.id === actId);
-      if (!act || !Array.isArray(act.media)) return;
-      act.media.splice(idx, 1);
-      saveState();
-      renderActivities();
-      showToast("🗑️ Archivo eliminado de la actividad");
-    }
-
-    function handleActivityMediaUpload(event) {
-      const files = Array.from(event.target.files || []);
-      const actId = pendingMediaActivityId;
-      pendingMediaActivityId = null;
-      if (!files.length || !actId) return;
-
-      const act = (state.activities || []).find(a => a.id === actId);
-      if (!act) return;
-      if (!Array.isArray(act.media)) act.media = [];
-
-      let added = 0;
-      let pending = files.length;
-
-      const doneOne = () => {
-        pending--;
-        if (pending === 0) {
-          if (added > 0) {
-            saveState();
-            renderActivities();
-            showToast(`✅ ${added} ${added === 1 ? "archivo agregado" : "archivos agregados"} a la actividad`);
-          }
-        }
-      };
-
-      files.forEach(file => {
-        const isVideo = file.type && file.type.startsWith("video/");
-        if (isVideo && file.size > 18 * 1024 * 1024) {
-          showToast("⚠️ Video muy pesado (máx. 18 MB para guardar local)");
-          doneOne();
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const rawData = e.target.result;
-          if (!isVideo) {
-            const img = new Image();
-            img.onload = () => {
-              const maxSide = 900;
-              let w = img.width, h = img.height;
-              if (w > maxSide || h > maxSide) {
-                if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
-                else { w = Math.round(w * maxSide / h); h = maxSide; }
-              }
-              const c = document.createElement("canvas");
-              c.width = w; c.height = h;
-              c.getContext("2d").drawImage(img, 0, 0, w, h);
-              act.media.push({ type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.82) });
-              added++;
-              doneOne();
-            };
-            img.onerror = doneOne;
-            img.src = rawData;
-          } else {
-            act.media.push({ type: file.type || "video/mp4", data: rawData });
-            added++;
-            doneOne();
-          }
-        };
-        reader.onerror = doneOne;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // === Route Video Replay & Export (TikTok / Reels style) ===
-    let rvAnimId = null;
-    let rvActivity = null;
-    let rvPlaying = false;
-    let rvProgress = 0; // 0 to 1
-    let rvSpeed = 2;
-    let rvLastFrame = 0;
-    let rvRecorder = null;
-    let rvChunks = [];
-
-    function setRouteSpeed(spd) {
-      rvSpeed = spd;
-      document.querySelectorAll("[data-rspeed]").forEach(btn => {
-        const active = Number(btn.getAttribute("data-rspeed")) === spd;
-        btn.classList.toggle("btn-primary", active);
-        btn.classList.toggle("btn-secondary", !active);
-        btn.style.width = active ? "auto" : "";
-      });
-    }
-
-    function openDemoRouteVideo(actId = "") {
-      const existing = actId ? (state.activities || []).find(a => a.id === actId) : null;
-      const basePts = [
-        { lat: 10.2469, lng: -67.5958 },
-        { lat: 10.2484, lng: -67.5934 },
-        { lat: 10.2512, lng: -67.5920 },
-        { lat: 10.2545, lng: -67.5932 },
-        { lat: 10.2571, lng: -67.5911 },
-        { lat: 10.2588, lng: -67.5876 },
-        { lat: 10.2564, lng: -67.5844 },
-        { lat: 10.2529, lng: -67.5855 },
-        { lat: 10.2498, lng: -67.5882 },
-        { lat: 10.2473, lng: -67.5915 },
-        { lat: 10.2469, lng: -67.5958 }
-      ];
-      const totalKm = existing ? (Number(existing.distanceKm) || 0) : 5.0;
-      const totalMs = existing ? Math.max(60000, Number(existing.durationMs) || 1380000) : 1380000;
-      const pts = basePts.map((p, i) => ({
-        lat: p.lat,
-        lng: p.lng,
-        t: Math.round((i / (basePts.length - 1)) * totalMs),
-        km: Number(((i / (basePts.length - 1)) * totalKm).toFixed(2))
-      }));
-      rvActivity = {
-        runnerName: existing ? existing.runnerName : "José Bravo",
-        date: existing ? existing.date : "Demo • Maracay, VE",
-        distanceKm: totalKm,
-        durationMs: totalMs,
-        pace: existing ? existing.pace : formatPace(totalMs, totalKm),
-        routePoints: pts
-      };
-      launchRouteVideoModal();
-    }
-
-    function buildReconstructedRoute(act) {
-      const rawDist = Number(act.distanceKm);
-      const distKm = Number.isFinite(rawDist) && rawDist >= 0 ? rawDist : 0;
-      const totalMs = Math.max(0, Number(act.durationMs) || 0);
-      const seedStr = String(act.id || act.date || act.runnerName || "trc");
-      let seed = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        seed = (seed * 31 + seedStr.charCodeAt(i)) % 100000;
-      }
-      const rand = () => {
-        seed = (seed * 1664525 + 1013904223) % 4294967296;
-        return seed / 4294967296;
-      };
-
-      const numPts = Math.min(80, Math.max(18, Math.round(distKm * 12)));
-      const centerLat = 10.252 + (rand() - 0.5) * 0.012;
-      const centerLng = -67.592 + (rand() - 0.5) * 0.014;
-      const radiusLat = distKm > 0 ? Math.min(0.012, Math.max(0.0012, distKm * 0.0011)) : 0.0012;
-      const radiusLng = radiusLat * 1.25;
-      const isLoop = distKm >= 1.5;
-      const phase = rand() * Math.PI * 2;
-      const wobble = 0.16 + rand() * 0.14;
-
-      const pts = [];
-      for (let i = 0; i < numPts; i++) {
-        const frac = i / (numPts - 1);
-        const angle = phase + frac * (isLoop ? Math.PI * 2 : Math.PI * 1.15);
-        const rMod = 1 + wobble * Math.sin(angle * 3 + phase) + (rand() - 0.5) * 0.08;
-        const lat = centerLat + Math.sin(angle) * radiusLat * rMod;
-        const lng = centerLng + Math.cos(angle) * radiusLng * rMod;
-        pts.push({
-          lat: Number(lat.toFixed(6)),
-          lng: Number(lng.toFixed(6)),
-          t: Math.round(frac * totalMs),
-          km: Number((frac * distKm).toFixed(3))
-        });
-      }
-      return pts;
-    }
-
-    function openRouteVideo(actId) {
-      const act = (state.activities || []).find(a => a.id === actId);
-      if (!act) {
-        openDemoRouteVideo(actId);
-        return;
-      }
-      const hasRealGps = Array.isArray(act.routePoints) && act.routePoints.length >= 2;
-      const pts = hasRealGps ? act.routePoints : buildReconstructedRoute(act);
-      const totalMs = Math.max(0, Number(act.durationMs) || 0);
-      const rawDist = Number(act.distanceKm);
-      const distKm = Number.isFinite(rawDist) && rawDist >= 0 ? rawDist : 0;
-      rvActivity = {
-        ...act,
-        runnerName: act.runnerName || "Runner",
-        date: hasRealGps ? (act.date || "GPS • Maracay, VE") : `${act.date || "Actividad"} • Ruta reconstruida`,
-        distanceKm: distKm,
-        durationMs: totalMs,
-        pace: formatPace(totalMs, distKm),
-        routePoints: pts
-      };
-      launchRouteVideoModal();
-    }
-
-    function launchRouteVideoModal() {
-      rvProgress = 0;
-      rvPlaying = true;
-      rvLastFrame = performance.now();
-      const btn = document.getElementById("btnRoutePlayPause");
-      if (btn) btn.textContent = "⏸ Pausar";
-      openModal("modalRouteVideo");
-      drawRouteFrame(0);
-      if (rvAnimId) cancelAnimationFrame(rvAnimId);
-      rvAnimId = requestAnimationFrame(stepRouteVideo);
-    }
-
-    function closeRouteVideoModal() {
-      rvPlaying = false;
-      if (rvAnimId) {
-        cancelAnimationFrame(rvAnimId);
-        rvAnimId = null;
-      }
-      if (rvRecorder && rvRecorder.state === "recording") {
-        try { rvRecorder.stop(); } catch (e) {}
-      }
-      closeModal("modalRouteVideo");
-    }
-
-    function toggleRoutePlayback() {
-      rvPlaying = !rvPlaying;
-      const btn = document.getElementById("btnRoutePlayPause");
-      if (btn) btn.textContent = rvPlaying ? "⏸ Pausar" : "▶ Reproducir";
-      if (rvPlaying) {
-        if (rvProgress >= 1) rvProgress = 0;
-        rvLastFrame = performance.now();
-        rvAnimId = requestAnimationFrame(stepRouteVideo);
-      }
-    }
-
-    function restartRoutePlayback() {
-      rvProgress = 0;
-      rvPlaying = true;
-      rvLastFrame = performance.now();
-      const btn = document.getElementById("btnRoutePlayPause");
-      if (btn) btn.textContent = "⏸ Pausar";
-      if (rvAnimId) cancelAnimationFrame(rvAnimId);
-      rvAnimId = requestAnimationFrame(stepRouteVideo);
-    }
-
-    function stepRouteVideo(now) {
-      if (!rvPlaying || !rvActivity) return;
-      const dt = (now - rvLastFrame) / 1000;
-      rvLastFrame = now;
-      const baseDurationSec = 10;
-      rvProgress += (dt * rvSpeed) / baseDurationSec;
-      if (rvProgress >= 1) {
-        rvProgress = 1;
-        rvPlaying = false;
-        const btn = document.getElementById("btnRoutePlayPause");
-        if (btn) btn.textContent = "▶ Reproducir";
-        drawRouteFrame(1);
-        if (rvRecorder && rvRecorder.state === "recording") {
-          setTimeout(() => {
-            try { rvRecorder.stop(); } catch (e) {}
-          }, 500);
-        }
-        return;
-      }
-      drawRouteFrame(rvProgress);
-      rvAnimId = requestAnimationFrame(stepRouteVideo);
-    }
-
-    function drawRouteFrame(progress) {
-      const canvas = document.getElementById("routeVideoCanvas");
-      if (!canvas || !rvActivity) return;
-      const ctx = canvas.getContext("2d");
-      const W = canvas.width;
-      const H = canvas.height;
-      const pts = rvActivity.routePoints;
-
-      // Background
-      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, "#050811");
-      bgGrad.addColorStop(0.5, "#0b1222");
-      bgGrad.addColorStop(1, "#060913");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Subtle athletic grid
-      ctx.strokeStyle = "rgba(0, 168, 255, 0.08)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x <= W; x += 48) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y <= H; y += 48) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
-
-      // Ambient glow
-      const glow = ctx.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H * 0.48, 320);
-      glow.addColorStop(0, "rgba(0, 168, 255, 0.14)");
-      glow.addColorStop(1, "rgba(0, 168, 255, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
-
-      // Project lat/lng to canvas area
-      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
-      for (const p of pts) {
-        if (p.lat < minLat) minLat = p.lat;
-        if (p.lat > maxLat) maxLat = p.lat;
-        if (p.lng < minLng) minLng = p.lng;
-        if (p.lng > maxLng) maxLng = p.lng;
-      }
-      const padX = 95;
-      const topArea = 220;
-      const botArea = 760;
-      const drawW = W - padX * 2;
-      const drawH = botArea - topArea;
-      const spanLat = Math.max(0.0005, maxLat - minLat);
-      const spanLng = Math.max(0.0005, maxLng - minLng);
-      const scale = Math.min(drawW / spanLng, drawH / spanLat);
-      const offX = padX + (drawW - spanLng * scale) / 2;
-      const offY = topArea + (drawH - spanLat * scale) / 2;
-
-      const proj = pts.map(p => ({
-        x: offX + (p.lng - minLng) * scale,
-        y: offY + (maxLat - p.lat) * scale,
-        t: p.t || 0,
-        km: p.km || 0
-      }));
-
-      // Full route ghost line
-      ctx.beginPath();
-      proj.forEach((p, i) => {
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      });
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
-      ctx.lineWidth = 8;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.stroke();
-
-      // Active route trail
-      const totalSegs = proj.length - 1;
-      const exactIdx = progress * totalSegs;
-      const fullIdx = Math.floor(exactIdx);
-      const frac = exactIdx - fullIdx;
-
-      const head = (fullIdx >= totalSegs)
-        ? proj[totalSegs]
-        : {
-            x: proj[fullIdx].x + (proj[fullIdx + 1].x - proj[fullIdx].x) * frac,
-            y: proj[fullIdx].y + (proj[fullIdx + 1].y - proj[fullIdx].y) * frac,
-            t: proj[fullIdx].t + (proj[fullIdx + 1].t - proj[fullIdx].t) * frac,
-            km: proj[fullIdx].km + (proj[fullIdx + 1].km - proj[fullIdx].km) * frac
-          };
-
-      const trailGrad = ctx.createLinearGradient(0, topArea, W, botArea);
-      trailGrad.addColorStop(0, "#00a8ff");
-      trailGrad.addColorStop(0.55, "#ff6b00");
-      trailGrad.addColorStop(1, "#ff2e4c");
-
-      ctx.save();
-      ctx.beginPath();
-      for (let i = 0; i <= fullIdx && i < proj.length; i++) {
-        if (i === 0) ctx.moveTo(proj[i].x, proj[i].y);
-        else ctx.lineTo(proj[i].x, proj[i].y);
-      }
-      ctx.lineTo(head.x, head.y);
-      ctx.strokeStyle = trailGrad;
-      ctx.lineWidth = 10;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.shadowColor = "rgba(255, 107, 0, 0.65)";
-      ctx.shadowBlur = 16;
-      ctx.stroke();
-      ctx.restore();
-
-      // Start marker
-      ctx.beginPath();
-      ctx.arc(proj[0].x, proj[0].y, 11, 0, Math.PI * 2);
-      ctx.fillStyle = "#10b981";
-      ctx.fill();
-      ctx.strokeStyle = "#fff";
-      ctx.lineWidth = 3;
-      ctx.stroke();
-
-      // Animated runner beacon
-      ctx.beginPath();
-      ctx.arc(head.x, head.y, 24, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 107, 0, 0.28)";
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(head.x, head.y, 11, 0, Math.PI * 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.fill();
-      ctx.strokeStyle = "#ff6b00";
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Única y exclusivamente los datos generados de ese día: kilómetros, tiempo y ritmo
-      ctx.textAlign = "center";
-      const cardX = 48;
-      const cardY = 820;
-      const cardW = W - 96;
-      const cardH = 190;
-      ctx.fillStyle = "rgba(15, 22, 38, 0.92)";
-      ctx.strokeStyle = "rgba(35, 48, 77, 1)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(cardX, cardY, cardW, cardH, 24);
-      ctx.fill();
-      ctx.stroke();
-
-      const exactKm = Number(rvActivity.distanceKm);
-      const safeKm = Number.isFinite(exactKm) && exactKm >= 0 ? exactKm : 0;
-      const curKm = progress * safeKm;
-      const curMs = progress * (Number(rvActivity.durationMs) || 0);
-
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "700 18px -apple-system, sans-serif";
-      ctx.fillText("DISTANCIA", W * 0.24, cardY + 54);
-      ctx.fillText("TIEMPO", W * 0.50, cardY + 54);
-      ctx.fillText("RITMO", W * 0.76, cardY + 54);
-
-      ctx.fillStyle = "#00a8ff";
-      ctx.font = "900 34px -apple-system, sans-serif";
-      ctx.fillText(`${curKm.toFixed(2)}`, W * 0.24, cardY + 104);
-
-      ctx.fillStyle = "#10b981";
-      ctx.fillText(formatCompactTime(curMs), W * 0.50, cardY + 104);
-
-      ctx.fillStyle = "#ff6b00";
-      ctx.font = "900 28px -apple-system, sans-serif";
-      const livePace = (curKm >= 0.02 && curMs >= 1000) ? formatPace(curMs, curKm).replace(" /km", "") : "--:--";
-      ctx.fillText(livePace, W * 0.76, cardY + 104);
-
-      ctx.fillStyle = "#64748b";
-      ctx.font = "600 15px -apple-system, sans-serif";
-      ctx.fillText("km", W * 0.24, cardY + 130);
-      ctx.fillText("h:m:s", W * 0.50, cardY + 130);
-      ctx.fillText("min/km", W * 0.76, cardY + 130);
-
-      const barX = cardX + 36;
-      const barY = cardY + 154;
-      const barW = cardW - 72;
-      ctx.fillStyle = "rgba(148, 163, 184, 0.2)";
-      ctx.fillRect(barX, barY, barW, 8);
-      ctx.fillStyle = "#ff6b00";
-      ctx.fillRect(barX, barY, barW * progress, 8);
-    }
-
-    function recordAndDownloadRouteVideo() {
-      const canvas = document.getElementById("routeVideoCanvas");
-      if (!canvas || !rvActivity) return;
-      if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
-        showToast("Tu navegador no soporta grabación directa. Usa captura de pantalla.");
-        return;
-      }
-      const badge = document.getElementById("routeRecBadge");
-      const btnDl = document.getElementById("btnRouteDownload");
-      const stream = canvas.captureStream(30);
-      const mimeTypes = ["video/mp4", "video/webm;codecs=vp9", "video/webm"];
-      const mimeType = mimeTypes.find(m => MediaRecorder.isTypeSupported(m)) || "";
-
-      rvChunks = [];
-      try {
-        rvRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-      } catch (e) {
-        showToast("No se pudo iniciar la grabación en este dispositivo.");
-        return;
-      }
-
-      rvRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) rvChunks.push(e.data);
-      };
-      rvRecorder.onstop = () => {
-        if (badge) badge.classList.remove("active");
-        if (btnDl) btnDl.disabled = false;
-        const blob = new Blob(rvChunks, { type: mimeType || "video/webm" });
-        const ext = (mimeType && mimeType.includes("mp4")) ? "mp4" : "webm";
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `trc-ruta-${Date.now()}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast(`✅ Video descargado (.${ext})`);
-      };
-
-      if (badge) badge.classList.add("active");
-      if (btnDl) btnDl.disabled = true;
-      rvSpeed = 2;
-      setRouteSpeed(2);
-      rvRecorder.start();
-      restartRoutePlayback();
-    }
-  
-    // === Notificación persistente en pantalla de bloqueo + Wake Lock + Modo OLED ===
-    let swReg = null;
-    let wakeLockObj = null;
-    let lastNotifUpdate = 0;
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").then(reg => {
-        swReg = reg;
-      }).catch(() => {});
-    }
-
-    async function requestWakeLock() {
-      if ("wakeLock" in navigator) {
-        try {
-          wakeLockObj = await navigator.wakeLock.request("screen");
-        } catch (e) {}
-      }
-    }
-
-    function releaseWakeLock() {
-      if (wakeLockObj) {
-        try { wakeLockObj.release(); } catch (e) {}
-        wakeLockObj = null;
-      }
-    }
-
-    function toggleOledMode(show) {
-      const ov = document.getElementById("oledOverlay");
-      if (!ov) return;
-      if (show) {
-        ov.classList.add("active");
-        requestWakeLock();
-        updateOledUI();
-      } else {
-        ov.classList.remove("active");
-        if (!running) releaseWakeLock();
-      }
-    }
-
-    function updateOledUI() {
-      const totalMs = elapsedMs + (running ? Date.now() - startTime : 0);
-      const dEl = document.getElementById("oledDist");
-      const pEl = document.getElementById("oledPace");
-      const tEl = document.getElementById("oledTime");
-      if (dEl) dEl.textContent = distanceKm.toFixed(2);
-      if (pEl) pEl.textContent = formatPace(totalMs, distanceKm).replace(" /km", "");
-      if (tEl) tEl.textContent = formatTime(totalMs);
-    }
-
-    async function ensureNotifPermission() {
-      if (!("Notification" in window)) return false;
-      if (Notification.permission === "granted") return true;
-      if (Notification.permission !== "denied") {
-        const res = await Notification.requestPermission();
-        return res === "granted";
-      }
-      return false;
-    }
-
-    function updateLockscreenNotification(force = false) {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const now = Date.now();
-      if (!force && now - lastNotifUpdate < 3000) return;
-      lastNotifUpdate = now;
-
-      const totalMs = elapsedMs + (running ? now - startTime : 0);
-      const title = `🏃 TRC: ${distanceKm.toFixed(2)} km • ${formatTime(totalMs)}`;
-      const body = `Ritmo: ${formatPace(totalMs, distanceKm)} • Toca para abrir el cronómetro`;
-      const options = {
-        body,
-        tag: "trc-live-run",
-        renotify: false,
-        silent: true,
-        requireInteraction: true
-      };
-
-      if (swReg && swReg.showNotification) {
-        swReg.showNotification(title, options).catch(() => {});
-      } else {
-        try { new Notification(title, options); } catch (e) {}
-      }
-    }
-
-    function clearLockscreenNotification() {
-      if (swReg && swReg.getNotifications) {
-        swReg.getNotifications({ tag: "trc-live-run" }).then(list => {
-          list.forEach(n => n.close());
-        }).catch(() => {});
-      }
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && running) {
-        requestWakeLock();
-      }
-    });
-
   </script>
-
-  <div id="oledOverlay" class="oled-overlay" ondblclick="toggleOledMode(false)">
-    <div style="font-size:11px; color:#475569; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:10px;">
-      TOP RUNNING CLUB • GPS ACTIVO
-    </div>
-    <div class="oled-metric">
-      <div class="oled-val blue" id="oledDist">0.00</div>
-      <div class="oled-lbl">Kilómetros</div>
-    </div>
-    <div class="oled-metric">
-      <div class="oled-val orange" id="oledPace">--:--</div>
-      <div class="oled-lbl">Ritmo (min/km)</div>
-    </div>
-    <div class="oled-metric">
-      <div class="oled-val" id="oledTime">00:00:00</div>
-      <div class="oled-lbl">Tiempo</div>
-    </div>
-    <div class="oled-exit-hint" onclick="toggleOledMode(false)">
-      Toca aquí o doble toque para volver
-    </div>
-  </div>
 </body>
 </html>
