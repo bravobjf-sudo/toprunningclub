@@ -649,7 +649,10 @@
         <form onsubmit="submitPinCheckIn(event)" style="margin-top:16px; text-align:left;">
           <div class="form-group">
             <label>Corredor</label>
-            <select id="checkinRunner"></select>
+            <input type="hidden" id="checkinRunner" value="" />
+            <div id="checkinRunnerCard" style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px;">
+              <span style="font-size:13px; color:var(--muted);">Cargando tu perfil...</span>
+            </div>
           </div>
           <div class="form-group">
             <label>Modalidad (solo informativa, vale igual)</label>
@@ -1189,7 +1192,8 @@
       const deletedWorkoutSet = new Set(deletedWorkoutIds);
 
       const mergedRunners = mergeById(remote.runners, local.runners)
-        .filter(r => r && r.id && !deletedRunnerSet.has(r.id));
+        .filter(r => r && r.id && !deletedRunnerSet.has(r.id))
+        .map(r => isOrganizerRunner(r) && /JF Bravo Room/i.test(r.name || "") ? { ...r, name: "JF Bravo Run" } : r);
       const mergedWorkouts = mergeById(remote.workouts, local.workouts)
         .filter(w => w && w.id && !deletedWorkoutSet.has(w.id))
         .map(w => ({ ...w, pinCode: w.pinCode || generateRandomPin() }));
@@ -1491,12 +1495,26 @@
       showToast(ci.status === "revoked" ? "🚫 Registro anulado y puntos recalculados" : "✅ Registro restaurado");
     }
 
+    function getCurrentEventKey() {
+      const next = getNextUpcomingEvent();
+      if (!next) return "";
+      return `${next.kind}|${next.title}|${next.place}`;
+    }
+
     function confirmarAsistencia() {
       const next = getNextUpcomingEvent();
       if (!next) { showToast("ℹ️ No hay ninguna próxima actividad agendada"); return; }
-      const me = state.runners.find(r => r.id === myRunnerId) || state.runners[0];
+      const eventKey = getCurrentEventKey();
+      const me = state.runners.find(r => r.id === myRunnerId);
       if (!me) { openNewRunnerModal(); return; }
-      me.confirmed = !me.confirmed;
+      const alreadyConfirmed = me.confirmed === true && me.confirmedEventKey === eventKey;
+      if (alreadyConfirmed) {
+        me.confirmed = false;
+        me.confirmedEventKey = "";
+      } else {
+        me.confirmed = true;
+        me.confirmedEventKey = eventKey;
+      }
       saveState();
       renderAll();
       showToast(me.confirmed ? "✅ Asistencia confirmada" : "Asistencia cancelada");
@@ -1891,7 +1909,8 @@
         document.getElementById("heroPlace").textContent = `📍 ${next.place}`;
       }
       const avatarsContainer = document.getElementById("heroAvatars");
-      const confirmed = state.runners.filter(r => r.confirmed && !isOrganizerRunner(r));
+      const currentEventKey = getCurrentEventKey();
+      const confirmed = state.runners.filter(r => r.confirmed === true && r.confirmedEventKey === currentEventKey && !isOrganizerRunner(r));
       avatarsContainer.innerHTML = `<div style="display:flex;align-items:center;">${confirmed.slice(0, 5).map(r => renderAvatar(r, true)).join("")}</div><span style="font-size:13px;color:#cbd5e1;"><strong>${confirmed.length}</strong> confirmados</span>`;
     }
 
@@ -1915,13 +1934,41 @@
     }
 
     function renderCheckInView() {
-      const competitive = state.runners.filter(r => !isOrganizerRunner(r));
-      const sel = document.getElementById("checkinRunner");
-      if (sel) {
-        const cur = sel.value;
-        sel.innerHTML = competitive.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-        if (cur && competitive.some(r => r.id === cur)) sel.value = cur;
-        else if (competitive[0]) sel.value = competitive[0].id;
+      const runnerInput = document.getElementById("checkinRunner");
+      const runnerCard = document.getElementById("checkinRunnerCard");
+      const me = state.runners.find(r => r.id === myRunnerId);
+      const isRegistered = hasRegisteredProfile() && me;
+      if (runnerCard && runnerInput) {
+        if (me && isOrganizerRunner(me)) {
+          runnerInput.value = me.id;
+          runnerCard.innerHTML = `
+            ${renderAvatar(me, true)}
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:800; font-size:14px; color:var(--text);">${me.name}</div>
+              <div style="font-size:11px; color:var(--orange);">Organizador / Desarrollador (fuera del ranking)</div>
+            </div>
+          `;
+        } else if (isRegistered) {
+          runnerInput.value = me.id;
+          const gLabel = getGenderLabel(me.gender);
+          const cityText = me.city ? ` • ${me.city}` : "";
+          runnerCard.innerHTML = `
+            ${renderAvatar(me, true)}
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:800; font-size:14px; color:var(--text);">${me.name}</div>
+              <div style="font-size:11px; color:var(--muted);">${gLabel}${cityText} • Perfil vinculado</div>
+            </div>
+            <span class="badge badge-green" style="font-size:9px;">Tú</span>
+          `;
+        } else {
+          runnerInput.value = "";
+          runnerCard.innerHTML = `
+            <div style="flex:1; font-size:12px; color:var(--muted);">
+              Aún no has vinculado tu perfil en este dispositivo.
+            </div>
+            <button type="button" class="btn btn-orange btn-sm" onclick="openNewRunnerModal()">Crear Perfil</button>
+          `;
+        }
       }
 
       const sess = state.activeSession;
@@ -2030,7 +2077,10 @@
     function renderOrganizerRankingCard() {
       const slot = document.getElementById("organizerRankingSlot");
       if (!slot) return;
-      const org = state.runners.find(isOrganizerRunner) || {
+      const foundOrg = state.runners.find(isOrganizerRunner);
+      const org = foundOrg
+        ? { ...foundOrg, name: (foundOrg.name || "").replace(/JF Bravo Room/gi, "JF Bravo Run") || "JF Bravo Run" }
+        : {
         id: "r_org",
         name: "JF Bravo Run",
         ig: "@jfbravo.run",
