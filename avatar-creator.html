@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Running Club | Creador de Avatar (Masculino y Femenino)</title>
+  <link rel="stylesheet" href="avatar-styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <div class="studio-header">
+      <div class="studio-brand"><span>⚡</span> TOP RUNNING CLUB</div>
+      <div class="studio-subtitle">Creador de Avatar • Estilo Pixar</div>
+      <h1 class="studio-title">Crea tu Avatar de Corredor</h1>
+      <div class="gender-toggle">
+        <button class="gender-btn active" id="btnMale" type="button">🏃 Masculino</button>
+        <button class="gender-btn" id="btnFemale" type="button">🏃‍♀️ Femenino</button>
+      </div>
+    </div>
+
+    <div class="studio-stage">
+      <div class="cat-col" id="leftCats">
+        <button class="cat-btn active" data-cat="skin">🎨 Piel</button>
+        <button class="cat-btn" data-cat="eyes">👁️ Ojos</button>
+        <button class="cat-btn" data-cat="hair">💇 Cabello / Peinado</button>
+      </div>
+
+      <div class="preview-pedestal">
+        <div class="preview-svg-box" id="avatarPreview"></div>
+        <div class="pedestal-disc"></div>
+      </div>
+
+      <div class="cat-col" id="rightCats">
+        <button class="cat-btn" data-cat="cap">🧢 Gorra / Visera</button>
+        <button class="cat-btn" data-cat="clothes">👕 Ropa y Shorts</button>
+        <button class="cat-btn" data-cat="shoes">👟 Calzado &amp; Accesorios</button>
+      </div>
+    </div>
+
+    <div class="swatches-bar">
+      <div class="swatches-title" id="panelTitle">Opciones de Piel</div>
+      <div id="panelContent"></div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn btn-primary" id="btnDownloadPng" type="button">💾 Descargar Avatar PNG</button>
+      <button class="btn btn-secondary" id="btnCopyConfig" type="button">🔗 Copiar Config JSON</button>
+    </div>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <script type="module">
+    import { DEFAULT_AVATAR_CONFIG, PALETTES, renderPixarStyleSVG, svgToPngDataUrl } from "./avatar-module.js";
+
+    const cfg = { ...DEFAULT_AVATAR_CONFIG };
+    let activeCat = "skin";
+
+    const previewEl = document.getElementById("avatarPreview");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelContent = document.getElementById("panelContent");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function updatePreview() {
+      previewEl.innerHTML = renderPixarStyleSVG(cfg);
+    }
+
+    function setStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => { if (statusMsg.textContent === msg) statusMsg.textContent = ""; }, 2800);
+    }
+
+    function renderPanel() {
+      panelContent.innerHTML = "";
+      if (activeCat === "skin") {
+        panelTitle.textContent = "Tono de piel";
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.skin.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.skin === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.skin = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      } else if (activeCat === "eyes") {
+        panelTitle.textContent = "Color de ojos";
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.eyes.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.eyeColor === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.eyeColor = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      } else if (activeCat === "hair") {
+        panelTitle.textContent = "Peinado y color de cabello";
+        if (cfg.gender === "F") {
+          const styles = document.createElement("div");
+          styles.className = "options-grid";
+          styles.style.marginBottom = "10px";
+          [["ponytail", "Cola alta"], ["bun", "Moño"], ["curly", "Rizado"], ["braids", "Trenzas"]].forEach(([val, label]) => {
+            const b = document.createElement("button");
+            b.className = "opt-btn" + (cfg.hairStyle === val ? " active" : "");
+            b.textContent = label;
+            b.onclick = () => { cfg.hairStyle = val; updatePreview(); renderPanel(); };
+            styles.appendChild(b);
+          });
+          panelContent.appendChild(styles);
+        }
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.hair.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.hairColor === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.hairColor = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      } else if (activeCat === "cap") {
+        panelTitle.textContent = "Gorra / Visera y color";
+        const styles = document.createElement("div");
+        styles.className = "options-grid";
+        styles.style.marginBottom = "10px";
+        [["none", "Sin gorra"], ["cap", "Gorra TRC"], ["visor", "Visera"]].forEach(([val, label]) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn" + (cfg.capStyle === val ? " active" : "");
+          b.textContent = label;
+          b.onclick = () => { cfg.capStyle = val; updatePreview(); renderPanel(); };
+          styles.appendChild(b);
+        });
+        panelContent.appendChild(styles);
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.clothes.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.capColor === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.capColor = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      } else if (activeCat === "clothes") {
+        panelTitle.textContent = "Tipo de prenda y color";
+        const styles = document.createElement("div");
+        styles.className = "options-grid";
+        styles.style.marginBottom = "10px";
+        [["singlet", "Singlet"], ["hoodie", "Sudadera"], ["jacket", "Chaqueta"]].forEach(([val, label]) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn" + (cfg.topStyle === val ? " active" : "");
+          b.textContent = label;
+          b.onclick = () => { cfg.topStyle = val; updatePreview(); renderPanel(); };
+          styles.appendChild(b);
+        });
+        panelContent.appendChild(styles);
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.clothes.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.topColor === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.topColor = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      } else if (activeCat === "shoes") {
+        panelTitle.textContent = "Zapatos running y accesorios";
+        const toggles = document.createElement("div");
+        toggles.className = "options-grid";
+        toggles.style.marginBottom = "10px";
+        const gBtn = document.createElement("button");
+        gBtn.className = "opt-btn" + (cfg.glasses === "yes" ? " active" : "");
+        gBtn.textContent = cfg.glasses === "yes" ? "🕶️ Lentes: SÍ" : "🕶️ Lentes: NO";
+        gBtn.onclick = () => { cfg.glasses = cfg.glasses === "yes" ? "no" : "yes"; updatePreview(); renderPanel(); };
+        const wBtn = document.createElement("button");
+        wBtn.className = "opt-btn" + (cfg.watch === "yes" ? " active" : "");
+        wBtn.textContent = cfg.watch === "yes" ? "⌚ Reloj GPS: SÍ" : "⌚ Reloj GPS: NO";
+        wBtn.onclick = () => { cfg.watch = cfg.watch === "yes" ? "no" : "yes"; updatePreview(); renderPanel(); };
+        toggles.appendChild(gBtn);
+        toggles.appendChild(wBtn);
+        panelContent.appendChild(toggles);
+        const grid = document.createElement("div");
+        grid.className = "swatch-grid";
+        PALETTES.clothes.forEach(hex => {
+          const b = document.createElement("button");
+          b.className = "swatch-btn" + (cfg.shoeColor === hex ? " active" : "");
+          b.style.background = hex;
+          b.onclick = () => { cfg.shoeColor = hex; updatePreview(); renderPanel(); };
+          grid.appendChild(b);
+        });
+        panelContent.appendChild(grid);
+      }
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderPanel();
+      });
+    });
+
+    document.getElementById("btnMale").onclick = () => {
+      cfg.gender = "M";
+      cfg.hairStyle = "short";
+      document.getElementById("btnMale").classList.add("active");
+      document.getElementById("btnFemale").classList.remove("active");
+      updatePreview();
+      renderPanel();
+    };
+
+    document.getElementById("btnFemale").onclick = () => {
+      cfg.gender = "F";
+      cfg.hairStyle = "ponytail";
+      document.getElementById("btnFemale").classList.add("active");
+      document.getElementById("btnMale").classList.remove("active");
+      updatePreview();
+      renderPanel();
+    };
+
+    document.getElementById("btnDownloadPng").onclick = async () => {
+      const svg = renderPixarStyleSVG(cfg);
+      const dataUrl = await svgToPngDataUrl(svg, 400);
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `trc-avatar-${cfg.gender.toLowerCase()}.png`;
+      a.click();
+      setStatus("✅ Avatar PNG descargado");
+    };
+
+    document.getElementById("btnCopyConfig").onclick = async () => {
+      await navigator.clipboard.writeText(JSON.stringify(cfg));
+      setStatus("✅ Configuración JSON copiada");
+    };
+
+    updatePreview();
+    renderPanel();
+  </script>
+</body>
+</html>
